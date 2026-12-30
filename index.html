@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chess Opening Study Hub</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-hover: #f1f5f9;
+      --border: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-fg: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-fg: #1e293b;
+      --badge-white-bg: #eff6ff;
+      --badge-white-fg: #1d4ed8;
+      --badge-both-bg: #f5f3ff;
+      --badge-both-fg: #6d28d9;
+      --badge-black-bg: #1e293b;
+      --badge-black-fg: #f8fafc;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --card-hover: #1f2937;
+        --border: #1f2937;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --primary-fg: #ffffff;
+        --secondary: #1e293b;
+        --secondary-fg: #e2e8f0;
+        --badge-white-bg: #172554;
+        --badge-white-fg: #93c5fd;
+        --badge-both-bg: #2e1065;
+        --badge-both-fg: #c4b5fd;
+        --badge-black-bg: #334155;
+        --badge-black-fg: #f8fafc;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-hover: #1f2937;
+      --border: #1f2937;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #1e293b;
+      --secondary-fg: #e2e8f0;
+      --badge-white-bg: #172554;
+      --badge-white-fg: #93c5fd;
+      --badge-both-bg: #2e1065;
+      --badge-both-fg: #c4b5fd;
+      --badge-black-bg: #334155;
+      --badge-black-fg: #f8fafc;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 24px 16px 48px;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      transition: background 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { background: var(--card-hover); }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .filter-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .filter-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .card.planned {
+      border-style: dashed;
+      opacity: 0.85;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge-white { background: var(--badge-white-bg); color: var(--badge-white-fg); }
+    .badge-both { background: var(--badge-both-bg); color: var(--badge-both-fg); }
+    .badge-black { background: var(--badge-black-bg); color: var(--badge-black-fg); }
+    .badge-muted { background: var(--secondary); color: var(--secondary-fg); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .card h2 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      font-weight: 750;
+    }
+
+    .moves {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+
+    .desc {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    footer {
+      margin-top: 36px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Chess Opening Study Hub</h1>
+        <p class="subtitle">Interactive move-by-move opening boards, illustrated notes, and importable PGNs</p>
+      </div>
+      <div class="header-actions">
+        <a class="btn" href="https://github.com/uncleskid/chess" target="_blank" rel="noopener">GitHub Repo</a>
+        <button id="theme-toggle" class="btn" onclick="toggleTheme()">Theme: Auto</button>
+      </div>
+    </header>
+
+    <div class="filters" role="group" aria-label="Filter openings by perspective">
+      <button class="filter-pill active" data-filter="all" onclick="setFilter('all')">All Openings</button>
+      <button class="filter-pill" data-filter="white" onclick="setFilter('white')">White Repertoire</button>
+      <button class="filter-pill" data-filter="black" onclick="setFilter('black')">Black Repertoire</button>
+      <button class="filter-pill" data-filter="both" onclick="setFilter('both')">Both Sides</button>
+    </div>
+
+    <main id="openings-grid" class="grid">
+      <!-- Sicilian Alapin & Delayed Alapin -->
+      <article class="card" data-side="white">
+        <div>
+          <div class="badges">
+            <span class="badge badge-white">White Repertoire</span>
+            <span class="badge badge-muted">ECO B22</span>
+          </div>
+          <h2>Sicilian Defense: Alapin &amp; Delayed Alapin</h2>
+          <p class="moves">1.e4 c5 2.c3 &nbsp;/&nbsp; 1.e4 c5 2.Nf3 ... 3.c3</p>
+          <p class="desc">
+            Complete guide to common Black responses against both the Immediate Alapin and Delayed Alapin, including the 4.Be2! Qa4+ tactical traps, IQP plans, and a side-by-side move-order comparison.
+          </p>
+        </div>
+        <div>
+          <div class="stats">
+            <span><strong>10</strong> response tabs</span>
+            <span><strong>29</strong> step-through lines</span>
+            <span><strong>10</strong> SVG diagrams</span>
+          </div>
+          <div class="card-actions" style="margin-top: 12px;">
+            <a class="btn btn-primary" href="openings/sicilian-alapin/index.html">Open Interactive Guide &rarr;</a>
+            <a class="btn" href="openings/sicilian-alapin/alapin-responses.pgn" download>PGN</a>
+            <a class="btn" href="https://github.com/uncleskid/chess/blob/main/openings/sicilian-alapin/01-common-black-responses.md" target="_blank" rel="noopener">Notes</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Planned: Caro-Kann Defense -->
+      <article class="card planned" data-side="both">
+        <div>
+          <div class="badges">
+            <span class="badge badge-both">White &amp; Black</span>
+            <span class="badge badge-muted">ECO B10–B19</span>
+            <span class="badge badge-muted">Up Next</span>
+          </div>
+          <h2>Caro-Kann Defense (Both Perspectives)</h2>
+          <p class="moves">1.e4 c6 2.d4 d5</p>
+          <p class="desc">
+            Planned study covering Classical, Advance, Exchange, Panov, and Two Knights variations from both White's and Black's perspectives with auto-flipped interactive boards.
+          </p>
+        </div>
+        <div>
+          <div class="stats">
+            <span>Configured in <code>AGENTS.md</code> for automatic setup</span>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span>Maintained in <a href="https://github.com/uncleskid/chess" target="_blank" rel="noopener">uncleskid/chess</a></span>
+      <span>Keyboard tip: use <strong>&larr;</strong> and <strong>&rarr;</strong> inside any interactive board guide</span>
+    </footer>
+  </div>
+
+  <script>
+    const THEME_KEY = "chess_study_theme";
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      if (mode === "light" || mode === "dark") {
+        root.setAttribute("data-theme", mode);
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      const label = mode === "dark" ? "Theme: Dark" : mode === "light" ? "Theme: Light" : "Theme: Auto";
+      document.getElementById("theme-toggle").textContent = label;
+    }
+
+    function toggleTheme() {
+      const cur = localStorage.getItem(THEME_KEY) || "auto";
+      const next = cur === "auto" ? "dark" : cur === "dark" ? "light" : "auto";
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    function setFilter(side) {
+      document.querySelectorAll(".filter-pill").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.filter === side);
+      });
+      document.querySelectorAll("#openings-grid .card").forEach(card => {
+        const cardSide = card.dataset.side;
+        const show = side === "all" || cardSide === side || (cardSide === "both" && (side === "white" || side === "black"));
+        card.style.display = show ? "flex" : "none";
+      });
+    }
+
+    applyTheme(localStorage.getItem(THEME_KEY) || "auto");
+  </script>
+</body>
+</html>
