@@ -24,7 +24,7 @@ chess/
 Whenever adding a new opening (e.g., Caro-Kann Defense) or expanding an existing one:
 1. Commit its self-contained interactive HTML tool at `openings/<opening-slug>/index.html`.
 2. Add or update its opening card in root `index.html` (the Opening Study Hub).
-3. Update the Openings Index table in root `README.md`.
+3. Update the Openings Index table in root `README.md` with a live GitHub Pages launch link (`https://uncleskid.github.io/chess/openings/<opening-slug>/`).
 
 ## Required Presentation Standard for Opening Studies
 

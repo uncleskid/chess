@@ -2,29 +2,28 @@
 
 Personal chess opening study hub with interactive move-by-move board tools, illustrated Markdown notes, verified SVG diagrams, and importable PGN studies.
 
-## Interactive Opening Study Hub
+## Launch Interactive Tools (Live Web App)
 
-- **Hub Page (all openings):** [`index.html`](index.html)
-- **Alapin & Delayed Alapin Board Tool:** [`openings/sicilian-alapin/index.html`](openings/sicilian-alapin/index.html)
-
-> **How to use the interactive `.html` tools:**
-> - **In your browser via GitHub Pages:** Once GitHub Pages is enabled for this repository (see below), open the live hub at `https://uncleskid.github.io/chess/` or go directly to `https://uncleskid.github.io/chess/openings/sicilian-alapin/`.
-> - **Locally (works 100% offline):** Clone or pull this repository and open `index.html` (or any `openings/<slug>/index.html`) directly in any browser—zero build step or internet connection required.
+- **[Open Chess Opening Study Hub →](https://uncleskid.github.io/chess/)** *(all openings, filters, and downloads)*
+- **[Sicilian Defense: Alapin & Delayed Alapin Interactive Guide →](https://uncleskid.github.io/chess/openings/sicilian-alapin/)** *(10 tabs, 29 step-through lines)*
 
 ## Openings Index
 
-| Opening | Perspective | Interactive Tool | Illustrated Notes | Importable PGN |
+| Opening | Perspective | Interactive Board Tool | Illustrated Notes | Importable PGN |
 | --- | --- | --- | --- | --- |
-| **Sicilian: Alapin & Delayed Alapin** (`ECO B22`) | White | [`index.html`](openings/sicilian-alapin/index.html) | [`01-common-black-responses.md`](openings/sicilian-alapin/01-common-black-responses.md) | [`alapin-responses.pgn`](openings/sicilian-alapin/alapin-responses.pgn) |
+| **Sicilian: Alapin & Delayed Alapin** (`ECO B22`) | White | [**Launch Interactive Guide →**](https://uncleskid.github.io/chess/openings/sicilian-alapin/) | [`01-common-black-responses.md`](openings/sicilian-alapin/01-common-black-responses.md) | [`alapin-responses.pgn`](openings/sicilian-alapin/alapin-responses.pgn) |
 | **Caro-Kann Defense** (`ECO B10–B19`) | White & Black | *Planned* | *Planned* | *Planned* |
+
+*(All HTML tools also work 100% offline—just clone/pull the repo and open [`index.html`](index.html) locally in any browser.)*
 
 ## Repository Layout
 
 ```text
 chess/
-├── index.html                                 # Opening Study Hub (links to all interactive tools)
+├── index.html                                 # Opening Study Hub (published at uncleskid.github.io/chess/)
 ├── README.md
 ├── AGENTS.md                                  # Project rules for Antigravity agents
+├── .nojekyll                                  # Direct static serving on GitHub Pages
 ├── openings/
 │   └── sicilian-alapin/
 │       ├── index.html                         # Self-contained interactive board guide (10 tabs, 29 lines)
