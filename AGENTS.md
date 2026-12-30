@@ -3,7 +3,8 @@
 ## Repository Overview
 - **Owner:** Scott Marks (`uncleskid`)
 - **Purpose:** Personal chess opening study hub with interactive move-by-move HTML tools, repertoire notes, verified board diagrams, and importable PGN studies.
-- **Repository:** `uncleskid/chess` (attached to the **Chess** project)
+- **Repository:** `uncleskid/chess` (public, attached to the **Chess** project)
+- **Live Hub (GitHub Pages):** `https://uncleskid.github.io/chess/` (deployed from `main /` with `.nojekyll`)
 
 ## Repository Conventions
 Organize each opening under `openings/<opening-slug>/` (e.g., `openings/sicilian-alapin/`, `openings/caro-kann/`):
@@ -27,6 +28,8 @@ Whenever adding a new opening (e.g., Caro-Kann Defense) or expanding an existing
 3. Update the Openings Index table in root `README.md` with a live GitHub Pages launch link (`https://uncleskid.github.io/chess/openings/<opening-slug>/`).
 
 ## Required Presentation Standard for Opening Studies
+
+> For the step-by-step build, move validation, screenshot verification, and GitHub Pages deployment runbook, activate the `chess-opening-study` skill.
 
 Whenever creating or expanding a chess opening study (from White's perspective, Black's perspective, or both):
 
@@ -52,4 +55,4 @@ Whenever creating or expanding a chess opening study (from White's perspective, 
 3. **GitHub Repository Sync:**
    - Generate crisp SVG board illustrations using `tools/render_boards.py` (or extend it cleanly for new openings, including optional Black-perspective rendering when needed).
    - Keep `index.html`, `openings/<slug>/index.html`, `openings/<slug>/...md`, and `openings/<slug>/...pgn` completely synced with every interactive branch.
-   - Commit with clear, structured messages and push to `origin main`.
+   - Commit with clear, structured messages, push to `origin main`, and confirm the GitHub Pages deployment reaches `status: "built"`.
