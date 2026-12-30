@@ -757,10 +757,121 @@ SCOTCH_DIAGRAMS: List[DiagramSpec] = [
 ]
 
 
+FRENCH_EXCHANGE_DIAGRAMS: List[DiagramSpec] = [
+    # Part 1: 4.c4 Monte Carlo Variation (Breaking Symmetry Immediately)
+    DiagramSpec(
+        filename="01-monte-carlo-nf6.svg",
+        title="Monte Carlo (4.c4): 4...Nf6 5.Nc3 Bb4 6.Bd3 O-O 7.Nge2",
+        subtitle="1.e4 e6 2.d4 d5 3.exd5 exd5 4.c4 Nf6 5.Nc3 Bb4 6.Bd3 O-O 7.Nge2",
+        uci_moves=[
+            "e2e4", "e7e6", "d2d4", "d7d5", "e4d5", "e6d5",
+            "c2c4", "g8f6", "b1c3", "f8b4", "f1d3", "e8g8", "g1e2",
+        ],
+        arrows=[("e1", "g1", "green"), ("c1", "g5", "green"), ("d5", "c4", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="02-monte-carlo-bb4.svg",
+        title="Monte Carlo vs 4...Bb4+ (5.Nc3 Qe7+ 6.Be2)",
+        subtitle="4.c4 Bb4+ 5.Nc3 Qe7+ 6.Be2 dxc4 7.Nf3 Nf6 8.O-O",
+        uci_moves=[
+            "e2e4", "e7e6", "d2d4", "d7d5", "e4d5", "e6d5",
+            "c2c4", "f8b4", "b1c3", "d8e7", "f1e2", "d5c4",
+            "g1f3", "g8f6", "e1g1",
+        ],
+        arrows=[("f1", "e1", "green"), ("e2", "c4", "green"), ("e8", "g8", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="03-monte-carlo-dxc4.svg",
+        title="Monte Carlo Accepted: 4...dxc4 5.Bxc4 Nf6 6.Qb3!",
+        subtitle="4.c4 dxc4 5.Bxc4 Nf6 6.Qb3 Qe7+ 7.Ne2",
+        uci_moves=[
+            "e2e4", "e7e6", "d2d4", "d7d5", "e4d5", "e6d5",
+            "c2c4", "d5c4", "f1c4", "g8f6", "d1b3", "d8e7", "g1e2",
+        ],
+        arrows=[("b3", "f7", "red"), ("b3", "b7", "green"), ("e1", "g1", "green")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="04-monte-carlo-sidelines.svg",
+        title="Monte Carlo vs 4...c6 (7.c5! Space Clamp)",
+        subtitle="4.c4 c6 5.Nc3 Nf6 6.Nf3 Be7 7.c5 O-O 8.Bd3",
+        uci_moves=[
+            "e2e4", "e7e6", "d2d4", "d7d5", "e4d5", "e6d5",
+            "c2c4", "c7c6", "b1c3", "g8f6", "g1f3", "f8e7",
+            "c4c5", "e8g8", "f1d3",
+        ],
+        arrows=[("e1", "g1", "green"), ("c1", "f4", "green"), ("b7", "b6", "blue")],
+        flipped=False,
+    ),
+    # Part 2: 4.Nf3, 4.Bd3 & Opposite-Side Castling (O-O-O) Attacks
+    DiagramSpec(
+        filename="05-nf3-bd6-trap.svg",
+        title="4.Nf3 Bd6 5.c4! Trap (5...Ne7? 6.c5!)",
+        subtitle="4.Nf3 Bd6 5.c4 Ne7? 6.c5! (Bishop Trapped on d6)",
+        uci_moves=[
+            "e2e4", "e7e6", "d2d4", "d7d5", "e4d5", "e6d5",
+            "g1f3", "f8d6", "c2c4", "g8e7", "c4c5",
+        ],
+        arrows=[("c5", "d6", "red"), ("f3", "e5", "green"), ("c1", "f4", "green")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="06-nf3-nf6-classical.svg",
+        title="Classical Piece Play: 4.Nf3 Nf6 5.Bd3 Bd6 6.O-O",
+        subtitle="4.Nf3 Nf6 5.Bd3 Bd6 6.O-O O-O 7.Bg5 Bg4 8.Nbd2 Nbd7 9.c3",
+        uci_moves=[
+            "e2e4", "e7e6", "d2d4", "d7d5", "e4d5", "e6d5",
+            "g1f3", "g8f6", "f1d3", "f8d6", "e1g1", "e8g8",
+            "c1g5", "c8g4", "b1d2", "b8d7", "c2c3",
+        ],
+        arrows=[("d1", "c2", "green"), ("f1", "e1", "green"), ("f3", "e5", "amber")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="07-nf3-nc6-bb5.svg",
+        title="4.Nf3 Nc6 5.Bb5! Pin + c4 Break",
+        subtitle="4.Nf3 Nc6 5.Bb5 Bd6 6.O-O Nge7 7.c4",
+        uci_moves=[
+            "e2e4", "e7e6", "d2d4", "d7d5", "e4d5", "e6d5",
+            "g1f3", "b8c6", "f1b5", "f8d6", "e1g1", "g8e7", "c2c4",
+        ],
+        arrows=[("c4", "d5", "green"), ("b5", "c6", "green"), ("d5", "c4", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="08-queenside-castle-attack.svg",
+        title="Opposite-Side Castling Attack (4.Nc3 + Bf4 + O-O-O)",
+        subtitle="4.Nc3 Nf6 5.Bf4 Bd6 6.Qd2 O-O 7.O-O-O c6 8.f3",
+        uci_moves=[
+            "e2e4", "e7e6", "d2d4", "d7d5", "e4d5", "e6d5",
+            "b1c3", "g8f6", "c1f4", "f8d6", "d1d2", "e8g8",
+            "e1c1", "c7c6", "f2f3",
+        ],
+        arrows=[("g2", "g4", "green"), ("h2", "h4", "green"), ("b7", "b5", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="09-bd3-qf3-setup.svg",
+        title="Flexible 4.Bd3 & GM 6.Qf3! Setup",
+        subtitle="4.Bd3 Nc6 5.c3 Bd6 6.Qf3 Nf6 7.h3 O-O 8.Ne2",
+        uci_moves=[
+            "e2e4", "e7e6", "d2d4", "d7d5", "e4d5", "e6d5",
+            "f1d3", "b8c6", "c2c3", "f8d6", "d1f3", "g8f6",
+            "h2h3", "e8g8", "g1e2",
+        ],
+        arrows=[("c1", "f4", "green"), ("e1", "g1", "green"), ("f8", "e8", "blue")],
+        flipped=False,
+    ),
+]
+
+
 OPENING_SUITES: Dict[str, List[DiagramSpec]] = {
     "sicilian-alapin": ALAPIN_DIAGRAMS,
     "caro-kann": CARO_KANN_DIAGRAMS,
     "scotch": SCOTCH_DIAGRAMS,
+    "french-exchange": FRENCH_EXCHANGE_DIAGRAMS,
 }
 
 

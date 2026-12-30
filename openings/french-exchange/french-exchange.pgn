@@ -1,0 +1,127 @@
+[Event "Exchange French Study 01: Monte Carlo (4.c4) vs 4...Nf6"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Exchange French Repertoire"]
+[Black "4.c4 Nf6 Main Line"]
+[Result "*"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. c4 {Monte Carlo Variation: breaks symmetry on move 4!}
+4... Nf6 5. Nc3 Bb4
+(5... Be7 6. Nf3 O-O 7. c5 b6 8. cxb6 axb6 9. Bd3 {Ambitious 7.c5! queenside space clamp.})
+(5... Nc6 6. Nf3 Bb4 7. cxd5 Nxd5 8. Bd2 O-O 9. Be2 {Active Panov-style piece play.})
+6. Bd3 O-O 7. Nge2 {Smart GM refinement: avoids ...Bg4 pins and reinforces c3.}
+7... dxc4 8. Bxc4 Nbd7 9. O-O {Dynamic IQP initiative with Bg5, Qd3, and Rad1 next.} *
+
+[Event "Exchange French Study 02: Monte Carlo (4.c4) vs 4...Bb4+"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Exchange French Repertoire"]
+[Black "4.c4 Bb4+ Check Defense"]
+[Result "*"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. c4 Bb4+
+5. Nc3 (5. Bd2 Bxd2+ 6. Nxd2 Nf6 7. Ngf3 O-O 8. Be2 {Clean positional swap of Black's good bishop.})
+5... Qe7+ (5... Nf6 6. Bd3 O-O 7. Nge2 dxc4 8. Bxc4 {Transposes to the ideal Nge2 IQP setup.})
+6. Be2 dxc4 7. Nf3 Nf6 8. O-O O-O 9. Bxc4 {White recovers the pawn with Re1 and Bg5 coming with tempo!} *
+
+[Event "Exchange French Study 03: Monte Carlo Accepted (4...dxc4)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "3"]
+[White "Exchange French Repertoire"]
+[Black "4.c4 dxc4 Accepted"]
+[Result "*"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. c4 dxc4 5. Bxc4 Nf6
+(5... Bb4+ 6. Nc3 Nf6 7. Nf3 O-O 8. O-O {Smooth development vs early check.})
+6. Qb3 (6. Nf3 Bd6 7. O-O O-O 8. Nc3 Nc6 9. Bg5 {Classical IQP attacking setup.})
+6... Qe7+ 7. Ne2 g6 8. Nbc3 Bg7 9. O-O {6.Qb3! forces Qe7, blocking Black's f8-bishop and giving White a huge lead.} *
+
+[Event "Exchange French Study 04: Monte Carlo vs Sidelines (4...c6, 4...Nc6, 4...Be6?)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "4"]
+[White "Exchange French Repertoire"]
+[Black "4.c4 Club Sidelines"]
+[Result "*"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. c4 c6
+(4... Nc6 5. Nc3 Nf6 6. Nf3 Bg4 7. cxd5 Nxd5 8. Bb5 Bb4 9. O-O {Pinning c6 and seizing the initiative.})
+(4... Be6 $2 5. c5 b6 6. b4 a5 7. Qa4+ {Punishing 4...Be6? with an immediate queenside clamp.})
+5. Nc3 Nf6 6. Nf3 Be7 7. c5 O-O 8. Bd3 {Seizing permanent queenside space against passive 4...c6.} *
+
+[Event "Exchange French Study 05: 4.Nf3 Bd6 (Nakamura 5.c4! & 6.c5! Bishop Trap)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "5"]
+[White "Exchange French Repertoire"]
+[Black "4.Nf3 Bd6"]
+[Result "*"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Bd6
+5. c4 (5. Bd3 Nf6 6. O-O O-O 7. Bg5 Bg4 8. Nbd2 Nbd7 9. c3 {Bacrot classical plan: Qc2, Rfe1, Ne5+f4.})
+5... Ne7 $4 (5... Nf6 6. c5 Be7 7. Nc3 O-O 8. Bd3 {Nakamura space squeeze gaining tempo on d6.})
+6. c5 Bxc5 7. dxc5 {Deadly club trap: 5...Ne7? blocks the bishop's only escape—White wins a clean piece!} *
+
+[Event "Exchange French Study 06: 4.Nf3 Nf6 (Bacrot Squeeze & vs Early 5...c5)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "6"]
+[White "Exchange French Repertoire"]
+[Black "4.Nf3 Nf6"]
+[Result "*"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nf6
+5. Bd3 (5. Bf4 Bd6 6. Bxd6 Qxd6 7. Bd3 O-O 8. O-O {Light-square domination after trading Black's good bishop.})
+5... Bd6 (5... c5 6. O-O Nc6 7. Re1+ Be7 8. dxc5 O-O 9. Nbd2 {6.O-O + 7.Re1+! leaves Black with a weak d5 IQP.})
+6. O-O O-O 7. Bg5 Bg4 8. Nbd2 Nbd7 9. c3 c6 10. Qc2 {Bacrot squeeze preparing Rae1, h3, and Ne5+f4.} *
+
+[Event "Exchange French Study 07: 4.Nf3 Nc6 (The 5.Bb5! Pin & c4 Break)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "7"]
+[White "Exchange French Repertoire"]
+[Black "4.Nf3 Nc6"]
+[Result "*"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nf3 Nc6 5. Bb5 Bd6
+(5... Nf6 6. O-O Be7 7. Ne5 Bd7 8. Nxd7 Qxd7 9. c3 {Winning the long-term bishop pair via 7.Ne5!.})
+(5... Bg4 6. h3 Bh5 7. O-O Bd6 8. Re1+ Nge7 9. c4 {Seizing the e-file with check before blasting the center.})
+6. O-O Nge7 7. c4 dxc4 8. Nc3 {Pinning c6 + timely c4 break punishes Black's blocked c-pawn.} *
+
+[Event "Exchange French Study 08: Opposite-Side Castling Attack (4.Nc3 + Bf4/Bg5 + O-O-O)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "8"]
+[White "Exchange French Repertoire"]
+[Black "Opposite-Side Castling Storm"]
+[Result "*"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Nc3 Nf6
+(4... c6 5. Bd3 Bd6 6. Qf3 Nf6 7. Bg5 Nbd7 8. O-O-O {Modern Qf3! + O-O-O avoiding ...Bg4 pins.})
+5. Bf4 (5. Bg5 Be7 6. Bd3 O-O 7. Qd2 c6 8. O-O-O {Svenonius O-O-O kingside storm.})
+5... Bd6 6. Qd2 O-O 7. O-O-O c6 8. f3 {Symmetry is dead: White launches g4-g5 and h4-h5 at Black's castled king!} *
+
+[Event "Exchange French Study 09: Flexible 4.Bd3 & GM 6.Qf3! Setup"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "9"]
+[White "Exchange French Repertoire"]
+[Black "4.Bd3 Flexible System"]
+[Result "*"]
+[ECO "C01"]
+
+1. e4 e6 2. d4 d5 3. exd5 exd5 4. Bd3 Nc6
+(4... Bd6 5. Ne2 Nf6 6. Bf4 O-O 7. O-O Re8 8. Nbc3 {Smart Ne2+Bf4 sidestepping ...Bg4 pins.})
+(4... c5 5. dxc5 Bxc5 6. Nf3 Nf6 7. O-O O-O 8. Nc3 {Clean play targeting Black's isolated d5-pawn.})
+5. c3 Bd6 6. Qf3 Nf6 7. h3 O-O 8. Ne2 {Carlsen / Wesley So setup: stops ...Nb4 and ...Bg4 with spotless piece play.} *
