@@ -1,8 +1,8 @@
 # Caro-Kann Defense: Exchange (`4.Bd3`), Fantasy (`3.f3`) & Black Repertoire (`3...Bf5` + `...c5!`)
 
-> **Repertoire Sides:** White (`4.Bd3` Exchange Variation & GM Naroditsky's `3.f3` Fantasy) + Black (`1...c6` Complete Defense featuring `3...Bf5` + fast `...c5!` vs. Advance)  
+> **Repertoire Sides:** White (`4.Bd3` Exchange Variation & GM Naroditsky's `3.f3` Fantasy) + Black (`1...c6` Complete Defense featuring `3...Bf5` + fast `...c5!` vs. Advance & dedicated Anti-Fantasy `3.f3` guide)  
 > **ECO Codes:** `B10–B19`  
-> **Interactive Board Tool:** [Launch Interactive Caro-Kann Guide →](https://uncleskid.github.io/chess/openings/caro-kann/) *(17 tabs, 55 step-through lines, auto-flipping board)*  
+> **Interactive Board Tool:** [Launch Interactive Caro-Kann Guide →](https://uncleskid.github.io/chess/openings/caro-kann/) *(22 tabs, 71 step-through lines, auto-flipping board)*  
 > **Reference:** GM Daniel Naroditsky's [*Top Theory Speedrun* Playlist](https://www.youtube.com/playlist?list=PLT1F2nOxLHOc80pNT3XH1xUDyeom46R3X) & Carlsbad / Advance Classical Theory
 
 ---
@@ -118,10 +118,44 @@ Your #1 faced Black line! Free your light-squared bishop with **`3...Bf5!`** bef
 
 ![Black vs Fantasy Variation (5...Be6!)](diagrams/11-caro-vs-fantasy.svg)
 
-- **Facing Fantasy (`3.f3`):** Neutralize cleanly with **`3...dxe4 4.fxe4 e5 5.Nf3 Be6!`**, solid `3...e6!`, or counter-punching `3...Qb6!` (punishing `8.Bc4?` with `8...Ne5! 9.Bb3 Bg4!`).
+- **Facing Fantasy (`3.f3`):** Quick summary in Black's main tab; see **Part 4** below (and the dedicated **Black: vs. Fantasy (3.f3)** tab in the interactive tool) for the full Black-perspective deep dive!
+
+---
+
+## Part 4: Black's Perspective — Dedicated Anti-Fantasy Guide (`1.e4 c6 2.d4 d5 3.f3`)
+
+*All diagrams below are rendered from **Black's perspective** (`h8` bottom-left, `a8` bottom-right).*
+
+### 1. Main Antidote (`3...dxe4 4.fxe4 e5 5.Nf3 Be6!`) & Active Pin (`5...Bg4`)
+
+![Black vs Fantasy: 5...Bg4 Active Pin](diagrams/18-caro-vs-fantasy-bg4.svg)
+
+- **Top Recommendation (`5...Be6!`):** Immediately stops `6.Bc4` and deletes every `f7` sacrifice on move 5. Against `6.c3 Nd7 7.Bd3 Ngf6 8.O-O Bd6`, meet `9.Ng5` calmly with `9...Qe7 10.Nxe6 Qxe6` and castle safely. Against `6.Nc3 Nd7 7.d5 cxd5 8.exd5`, swing `8...Bg4` and `10...Bc5+!` to dominate the dark squares.
+- **Punish Greed (`6.Nxe5??` or `5.dxe5??`):** Both walk straight into **`...Qh4+!`** (`g3 Qxe4+! Qe2 Qxh1` winning a full rook, or `Ke2 Qxe4+! Kf2 Bc5+! Kg3 h5!`).
+- **Active Pin (`5...Bg4 6.Bc4 Nd7!`):** Always play **`6...Nd7!`** first—never `6...exd4?` (`7.Bxf7+! Kxf7 8.Ne5+! Ke8 9.Nxg4`). After `7.c3 Ngf6 8.O-O Bd6 9.Qb3 O-O!`, `10.Qxb7` is met by `10...Bxf3 11.Rxf3 Nb6 12.Bb3 exd4 13.cxd4 c5!` with huge counterplay. Against `6.Be2 Nd7 7.O-O Ngf6 8.Nxe5`, recover cleanly via `8...Bxe2 9.Qxe2 Nxe5 10.dxe5 Qd4+!`.
+- **Trap to AVOID (`5...exd4?`):** Never capture `5...exd4?` before stopping `Bc4`—`6.Bc4! Bb4+ 7.c3 dxc3 8.Bxf7+! Ke7 9.Qb3! cxb2 10.Qxb4+ Kxf7 11.Bxb2` collapses Black's king.
+
+### 2. Rock-Solid Positional Shutdown (`3...e6!`)
+
+![Black vs Fantasy: 3...e6 Solid System](diagrams/19-caro-vs-fantasy-e6.svg)
+
+- **Main Positional (`4.Nc3 Bb4 5.Bd2 Ne7`):** Refuse to open the `f`-file! White's `f3`-pawn blocks `Nf3`. Castle fast (`6.a3 Ba5 7.Bd3 O-O 8.Nge2 Nd7 9.O-O`) and blow open the center with **`9...c5!`**.
+- **Punishing `5.a3` Greed (`5...Bxc3+! 6.bxc3 dxe4!`):** If White plays `7.fxe4??`, **`7...Qh4+! 8.Kd2 Qxe4`** wins a pawn and strands White's king.
+- **Against `5.Bf4` (`5...Ne7 6.Qd3 b6! 7.O-O-O Ba6!`):** Trade off White's strong light-squared bishop with tempo on the queen, then follow with `...Nd7` and `...c5` / `...O-O`.
+
+### 3. Dynamic Counter-Punchers (`3...Qb6!` & `3...g6!`)
+
+![Black vs Fantasy: 3...Qb6 Counterattack](diagrams/20-caro-vs-fantasy-qb6.svg)
+
+- **Counterattack (`3...Qb6! 4.Nc3 dxe4 5.fxe4 e5 6.Nf3 exd4 7.Nxd4 Nd7!`):** Taking on `d4` is now sound because `...Qb6` controls the `a7-g1` diagonal. Punish autopilot `8.Bc4?` with **`8...Ne5! 9.Bb3 Bg4! 10.Qd2 O-O-O`**, and meet accurate `8.Be2` with `8...Ngf6 9.O-O Ne5 10.Kh1 Bc5 11.Nf5 Bxf5 12.exf5 O-O`.
+
+![Black vs Fantasy: 3...g6 Hypermodern Fianchetto](diagrams/21-caro-vs-fantasy-g6.svg)
+
+- **Hypermodern Surprise (`3...g6! 4.Nc3 Bg7 5.Be3 dxe4 6.fxe4 Nf6 7.Nf3 O-O 8.Qd2 c5!`):** Castle fast, dodge every `f7` trick, and hit `d4` with `8...c5!` (`9.d5 Ng4 10.Bxc5 Nd7 11.Bd4 Nge5` with a dream dark-square blockade).
 
 ---
 
 ## Importable Study File
 
-Import [`caro-kann.pgn`](caro-kann.pgn) directly into **Lichess Studies** or **Chess.com Analysis** to drill all 17 chapters and 55 step-through variations!
+Import [`caro-kann.pgn`](caro-kann.pgn) directly into **Lichess Studies** or **Chess.com Analysis** to drill all 22 chapters and 71 step-through variations!
+

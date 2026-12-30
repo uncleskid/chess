@@ -6,7 +6,7 @@ Personal chess opening study hub with interactive move-by-move board tools, illu
 
 - **[Open Chess Opening Study Hub →](https://uncleskid.github.io/chess/)** *(all openings, filters, and downloads)*
 - **[Sicilian Defense: Alapin & Delayed Alapin Interactive Guide →](https://uncleskid.github.io/chess/openings/sicilian-alapin/)** *(10 tabs, 29 step-through lines)*
-- **[Caro-Kann Defense: Exchange (`4.Bd3`), Fantasy & Black Interactive Guide →](https://uncleskid.github.io/chess/openings/caro-kann/)** *(17 tabs, 55 step-through lines, White & Black perspectives)*
+- **[Caro-Kann Defense: Exchange (`4.Bd3`), Fantasy & Black Interactive Guide →](https://uncleskid.github.io/chess/openings/caro-kann/)** *(22 tabs, 71 step-through lines, White & Black perspectives incl. dedicated Black vs. Fantasy)*
 - **[Scotch Game & Scotch Gambit Interactive Guide →](https://uncleskid.github.io/chess/openings/scotch/)** *(13 tabs, 41 step-through lines, `4.Nxd4` & `4.Bc4`)*
 - **[French Defense: Exchange Variation Interactive Guide →](https://uncleskid.github.io/chess/openings/french-exchange/)** *(9 tabs, 27 step-through lines, `4.c4`, `4.Nf3/Bd3` & `O-O-O`)*
 - **[Modern Defense (vs `1.e4 g6`) Interactive Guide →](https://uncleskid.github.io/chess/openings/modern-defense/)** *(9 tabs, 27 step-through lines, 150 Attack `4.Be3`, Austrian `4.f4!` & Pterodactyl)*
@@ -38,10 +38,10 @@ chess/
 │   │   ├── alapin-responses.pgn               # Annotated PGN for Lichess / Chess.com import
 │   │   └── diagrams/                          # Crisp SVG board diagrams
 │   ├── caro-kann/
-│   │   ├── index.html                         # Both-perspectives interactive guide (17 tabs, 55 lines)
-│   │   ├── 01-fantasy-and-caro-kann-guide.md  # Illustrated Markdown guide (White 4.Bd3 & 3.f3 + Black)
-│   │   ├── caro-kann.pgn                      # Annotated 17-chapter PGN for Lichess / Chess.com import
-│   │   └── diagrams/                          # 17 verified SVG diagrams (White & Black perspectives)
+│   │   ├── index.html                         # Both-perspectives interactive guide (22 tabs, 71 lines)
+│   │   ├── 01-fantasy-and-caro-kann-guide.md  # Illustrated Markdown guide (White 4.Bd3 & 3.f3 + Black & vs. Fantasy)
+│   │   ├── caro-kann.pgn                      # Annotated 22-chapter PGN for Lichess / Chess.com import
+│   │   └── diagrams/                          # 21 verified SVG diagrams (White & Black perspectives)
 │   ├── scotch/
 │   │   ├── index.html                         # Self-contained interactive board guide (13 tabs, 41 lines)
 │   │   ├── 01-scotch-game-and-gambit.md       # Illustrated Markdown guide (4.Nxd4 & 4.Bc4)

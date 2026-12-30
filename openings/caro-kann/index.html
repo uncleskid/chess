@@ -525,13 +525,14 @@
       <div>
         <h1>Caro-Kann Defense: Exchange, Fantasy &amp; Black Repertoire</h1>
         <p class="subtitle">
-          Both perspectives: White's <span class="mono">4.Bd3</span> Exchange &amp; <span class="mono">3.f3</span> Fantasy + Black's <span class="mono">1...c6</span> (<span class="mono">3...Bf5</span> + <span class="mono">...c5</span>) repertoire
+          Both perspectives: White's <span class="mono">4.Bd3</span> Exchange &amp; <span class="mono">3.f3</span> Fantasy + Black's <span class="mono">1...c6</span> (<span class="mono">3...Bf5</span> + <span class="mono">...c5</span>) &amp; <span class="mono">vs. 3.f3 Fantasy</span> repertoire
         </p>
       </div>
       <div class="tabs" role="tablist">
         <button id="tab-white_exchange" class="tab-btn" role="tab" onclick="setSection('white_exchange')">White: Exchange (4.Bd3)</button>
         <button id="tab-white_fantasy" class="tab-btn" role="tab" onclick="setSection('white_fantasy')">White: Fantasy (3.f3)</button>
         <button id="tab-black" class="tab-btn" role="tab" onclick="setSection('black')">Black: Caro-Kann (1...c6)</button>
+        <button id="tab-black_fantasy" class="tab-btn" role="tab" onclick="setSection('black_fantasy')">Black: vs. Fantasy (3.f3)</button>
         <button id="tab-compare" class="tab-btn" role="tab" onclick="setSection('compare')">Repertoire Map</button>
       </div>
     </header>
@@ -675,6 +676,12 @@
                 <td class="mono">2.Nc3 d5 3.Nf3</td>
                 <td style="color:var(--muted);">Piece-driven struggle avoiding early d4 commitment.</td>
                 <td>Pin with <span class="mono">3...Bg4 4.h3 Bxf3 5.Qxf3 e6</span> or equalize cleanly via <span class="mono">3...dxe4 4.Nxe4 Nf6</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>vs. Fantasy (Black)</strong></td>
+                <td class="mono">3.f3 dxe4 / 3...e6 / 3...Qb6 / 3...g6</td>
+                <td style="color:var(--muted);">Sharp battle over f7 &amp; the e1-h4 diagonal; punish greedy White captures with <span class="mono">...Qh4+!</span>.</td>
+                <td>Shut down <span class="mono">Bc4</span> with <span class="mono">5...Be6!</span> or <span class="mono">5...Bg4 6.Bc4 Nd7!</span>, keep the f-file closed via <span class="mono">3...e6</span>, or counterpunch with <span class="mono">3...Qb6</span> / <span class="mono">3...g6</span>.</td>
               </tr>
             </tbody>
           </table>
@@ -2035,6 +2042,403 @@
           ],
           keyTip: "Golden rule when facing 3.f3 as Black: NEVER take 5...exd4?! after 3...dxe4 4.fxe4 e5 5.Nf3 unless you played 3...Qb6 first—otherwise 6.Bc4! destroys your f7 square!"
         }
+      ],
+      black_fantasy: [
+        {
+          id: "bf-be6",
+          label: "5...Be6! Main Antidote",
+          title: "Black vs. Fantasy: 3...dxe4 4.fxe4 e5 5.Nf3 Be6! (Main Antidote)",
+          freq: "Top Recommendation",
+          eco: "ECO B12",
+          branches: [
+            {
+              label: "vs. 6.c3 (Main Positional Setup)",
+              defaultStep: 10,
+              moves: [
+                ...P_FANTASY_E5,
+                { uci: "c8e6", san: "5...Be6!", note: "The cleanest, most reliable antidote to the Fantasy! Immediately stops 6.Bc4 and reinforces the a2-g8 diagonal and f7.", arrows: [["e6","c4","green"], ["b8","d7","green"]] },
+                { uci: "c2c3", san: "6.c3", note: "White's most solid move, reinforcing d4 and preparing Bd3 + O-O." },
+                { uci: "b8d7", san: "6...Nd7", note: "Develops flexibly while overprotecting e5 and keeping ...Ngf6 ready." },
+                { uci: "f1d3", san: "7.Bd3", note: "White develops naturally toward kingside castling." },
+                { uci: "g8f6", san: "7...Ngf6", note: "Smooth kingside development with pressure on e4." },
+                { uci: "e1g1", san: "8.O-O", note: "White castles into the open f-file." },
+                { uci: "f8d6", san: "8...Bd6", note: "Controls e5 and prepares ...O-O or ...Qc7." },
+                { uci: "f3g5", san: "9.Ng5", note: "White often tries to harass the e6-bishop for the bishop pair.", arrows: [["g5","e6","blue"]] },
+                { uci: "d8e7", san: "9...Qe7", note: "Calmly defends e6 and connects the rooks." },
+                { uci: "g5e6", san: "10.Nxe6", note: "White trades off the bishop." },
+                { uci: "e7e6", san: "10...Qxe6", note: "Zero f7 weaknesses! Black castles next move with active pieces and a rock-solid central foothold.", arrows: [["e8","g8","green"], ["e5","d4","amber"]] }
+              ]
+            },
+            {
+              label: "vs. 6.Nxe5?? Qh4+! (Punishing Greed)",
+              defaultStep: 12,
+              moves: [
+                ...P_FANTASY_E5,
+                { uci: "c8e6", san: "5...Be6!", note: "Note that 5...Be6! leaves the e5-pawn tactically poisoned!" },
+                { uci: "f3e5", san: "6.Nxe5??", note: "A frequent online blunder—White thinks e5 is free!", arrows: [["e5","f7","red"]] },
+                { uci: "d8h4", san: "6...Qh4+!", note: "The signature Fantasy punishment! White's f2-f3 push left the e1-h4 diagonal fatally open.", arrows: [["h4","e1","green"], ["h4","e4","green"]] },
+                { uci: "g2g3", san: "7.g3", note: "Blocking the check (7.Ke2 Qxe4+ 8.Kf2 Bc5 is even worse)." },
+                { uci: "h4e4", san: "7...Qxe4+!", note: "Forking the king on e1 and the rook on h1!", arrows: [["e4","e1","green"], ["e4","h1","green"]] },
+                { uci: "d1e2", san: "8.Qe2", note: "Forced to block check." },
+                { uci: "e4h1", san: "8...Qxh1", note: "Black wins a clean rook on move 8—game over!", arrows: [["h1","e4","green"]] }
+              ]
+            },
+            {
+              label: "vs. 6.Nc3 Nd7 7.d5 (Dark-Square Counterplay)",
+              defaultStep: 12,
+              moves: [
+                ...P_FANTASY_E5,
+                { uci: "c8e6", san: "5...Be6!", note: "Stopping Bc4 immediately." },
+                { uci: "b1c3", san: "6.Nc3", note: "White develops and prepares d4-d5." },
+                { uci: "b8d7", san: "6...Nd7", note: "Overprotecting e5 and keeping options open." },
+                { uci: "d4d5", san: "7.d5", note: "White pushes to gain space and kick the bishop.", arrows: [["d5","e6","blue"]] },
+                { uci: "c6d5", san: "7...cxd5", note: "Opening the c-file and clearing the c5-square for the dark-squared bishop." },
+                { uci: "e4d5", san: "8.exd5", note: "White recaptures, leaving an isolated d5-pawn." },
+                { uci: "e6g4", san: "8...Bg4", note: "Pinning the knight with tempo!", arrows: [["g4","f3","green"]] },
+                { uci: "f1e2", san: "9.Be2", note: "White unpins." },
+                { uci: "g8f6", san: "9...Ngf6", note: "Developing with pressure on d5." },
+                { uci: "e1g1", san: "10.O-O", note: "White castles." },
+                { uci: "f8c5", san: "10...Bc5+!", note: "Seizing the a7-g1 diagonal with check!" },
+                { uci: "g1h1", san: "11.Kh1", note: "King tucks away." },
+                { uci: "e8g8", san: "11...O-O", note: "Black has dream dark-square control and an easy target on d5.", arrows: [["c5","g1","green"], ["a8","c8","green"]] }
+              ]
+            }
+          ],
+          oppIdea: "Build a huge d4 + e4 center, open the f-file, and launch Bc4 + Bxf7+ tactics against an uncastled Black king.",
+          mainPlans: [
+            { text: "Default antidote (5...Be6! 6.c3 Nd7 7.Bd3 Ngf6 8.O-O Bd6): shut down Bc4 on move 5, meet 9.Ng5 calmly with 9...Qe7, and castle with zero f7 risk.", branchIdx: 0 },
+            { text: "Punish greedy 6.Nxe5?? immediately with 6...Qh4+! 7.g3 Qxe4+! winning the h1-rook.", branchIdx: 1 },
+            { text: "Against 6.Nc3 Nd7 7.d5 cxd5 8.exd5, swing 8...Bg4 and 10...Bc5+! to dominate the dark squares.", branchIdx: 2 }
+          ],
+          keyTip: "5...Be6! is the ultimate practical weapon against the Fantasy: it deletes White's Bc4 tricks on move 5 and secretly sets the 6.Nxe5?? Qh4+! fork."
+        },
+        {
+          id: "bf-bg4",
+          label: "5...Bg4 Active Pin",
+          title: "Black vs. Fantasy: 3...dxe4 4.fxe4 e5 5.Nf3 Bg4 (Active Pin)",
+          freq: "Active Main Line",
+          eco: "ECO B12",
+          branches: [
+            {
+              label: "vs. 6.Bc4 Nd7! (Solid Main Line)",
+              defaultStep: 12,
+              moves: [
+                ...P_FANTASY_E5,
+                { uci: "c8g4", san: "5...Bg4!", note: "Active alternative to 5...Be6: pin the f3-knight and fight for the center immediately.", arrows: [["g4","f3","green"]] },
+                { uci: "f1c4", san: "6.Bc4", note: "White's sharpest test, aiming straight at f7!", arrows: [["c4","f7","red"]] },
+                { uci: "b8d7", san: "6...Nd7!", note: "CRITICAL! Never take 6...exd4? here! 6...Nd7 protects e5, blocks the d-file, and prepares ...Ngf6 + ...Bd6.", arrows: [["g8","f6","green"], ["f8","d6","green"]] },
+                { uci: "c2c3", san: "7.c3", note: "White supports d4 and opens the d1-a4 diagonal for Qb3." },
+                { uci: "g8f6", san: "7...Ngf6", note: "Develops smoothly and pressures e4." },
+                { uci: "e1g1", san: "8.O-O", note: "White castles." },
+                { uci: "f8d6", san: "8...Bd6", note: "Solidly defends e5 and prepares ...O-O." },
+                { uci: "d1b3", san: "9.Qb3", note: "Double-attacking f7 and b7!", arrows: [["b3","f7","blue"], ["b3","b7","blue"]] },
+                { uci: "e8g8", san: "9...O-O!", note: "Calmly castles—b7 is a poisoned pawn if White gets greedy!" },
+                { uci: "b3b7", san: "10.Qxb7", note: "White grabs b7." },
+                { uci: "g4f3", san: "10...Bxf3", note: "Removing the defender of d4 and e4." },
+                { uci: "f1f3", san: "11.Rxf3", note: "White recaptures with the rook." },
+                { uci: "d7b6", san: "11...Nb6", note: "Attacking the c4-bishop and trapping the queen away from the kingside!", arrows: [["b6","c4","green"]] },
+                { uci: "c4b3", san: "12.Bb3", note: "Bishop retreats." },
+                { uci: "e5d4", san: "12...exd4", note: "Opening the center while White's queen is stranded on b7." },
+                { uci: "c3d4", san: "13.cxd4", note: "White recaptures." },
+                { uci: "c6c5", san: "13...c5!", note: "Blowing open White's center with huge initiative for the pawn!", arrows: [["c5","d4","green"], ["d8","h4","amber"]] }
+              ]
+            },
+            {
+              label: "vs. 6.c3 Nd7 7.Bc4 (Smooth Development)",
+              defaultStep: 12,
+              moves: [
+                ...P_FANTASY_E5,
+                { uci: "c8g4", san: "5...Bg4", note: "Pinning the knight." },
+                { uci: "c2c3", san: "6.c3", note: "White reinforces d4 first." },
+                { uci: "b8d7", san: "6...Nd7", note: "Always develop the knight to d7 before touching d4." },
+                { uci: "f1c4", san: "7.Bc4", note: "White brings the bishop to c4." },
+                { uci: "g8f6", san: "7...Ngf6", note: "Natural development." },
+                { uci: "e1g1", san: "8.O-O", note: "White castles." },
+                { uci: "f8e7", san: "8...Be7", note: "Extra-solid square avoiding Qb3/Ng5 annoyances." },
+                { uci: "b1d2", san: "9.Nbd2", note: "White develops the queenside knight." },
+                { uci: "e8g8", san: "9...O-O", note: "Black's king is completely safe." },
+                { uci: "d1e1", san: "10.Qe1", note: "White aims for Qg3." },
+                { uci: "d8c7", san: "10...Qc7", note: "Black is fully developed and ready for ...b5 or ...exd4 cxd4 c5!", arrows: [["b7","b5","green"], ["c6","c5","amber"]] }
+              ]
+            },
+            {
+              label: "vs. 6.Be2 Nd7 7.O-O (Tactical ...Qd4+!)",
+              defaultStep: 14,
+              moves: [
+                ...P_FANTASY_E5,
+                { uci: "c8g4", san: "5...Bg4", note: "Active pin." },
+                { uci: "f1e2", san: "6.Be2", note: "Quiet, solid choice by White." },
+                { uci: "b8d7", san: "6...Nd7", note: "Developing flexibly." },
+                { uci: "e1g1", san: "7.O-O", note: "White castles." },
+                { uci: "g8f6", san: "7...Ngf6", note: "Developing the kingside knight." },
+                { uci: "f3e5", san: "8.Nxe5", note: "White tries to grab a pawn in the center.", arrows: [["e5","d7","blue"]] },
+                { uci: "g4e2", san: "8...Bxe2", note: "First trade the light-squared bishops." },
+                { uci: "d1e2", san: "9.Qxe2", note: "White recaptures." },
+                { uci: "d7e5", san: "9...Nxe5", note: "Trading knights on e5." },
+                { uci: "d4e5", san: "10.dxe5", note: "White attacks the f6-knight." },
+                { uci: "d8d4", san: "10...Qd4+!", note: "In-between check! Forks the king and the e5-pawn!", arrows: [["d4","g1","green"], ["d4","e5","green"]] },
+                { uci: "g1h1", san: "11.Kh1", note: "King steps aside." },
+                { uci: "d4e5", san: "11...Qxe5", note: "Black wins the pawn back cleanly with a superior pawn structure!", arrows: [["f8","d6","green"], ["e8","g8","green"]] }
+              ]
+            },
+            {
+              label: "Trap to AVOID: 6.Bc4 exd4? 7.Bxf7+!",
+              defaultStep: 13,
+              moves: [
+                ...P_FANTASY_E5,
+                { uci: "c8g4", san: "5...Bg4", note: "The pin looks active, but you must respect f7!" },
+                { uci: "f1c4", san: "6.Bc4", note: "White aims at f7.", arrows: [["c4","f7","red"]] },
+                { uci: "e5d4", san: "6...exd4?", note: "MISTAKE! Taking on d4 drops f7 to a famous tactic!", arrows: [["c4","f7","red"]] },
+                { uci: "c4f7", san: "7.Bxf7+!", note: "Devastating sacrifice! Black's king is forced out.", arrows: [["f7","e8","red"]] },
+                { uci: "e8f7", san: "7...Kxf7", note: "Forced (7...Ke7 allows 8.O-O with a crushing attack)." },
+                { uci: "f3e5", san: "8.Ne5+!", note: "Royal fork of the king on f7 and the bishop on g4!", arrows: [["e5","f7","red"], ["e5","g4","red"]] },
+                { uci: "f7e8", san: "8...Ke8", note: "King retreats." },
+                { uci: "e5g4", san: "9.Nxg4", note: "White is up a clean pawn with Black's king stuck in the center. Always play 6...Nd7! instead!", arrows: [["e1","g1","red"]] }
+              ]
+            }
+          ],
+          oppIdea: "Answer 5...Bg4 with 6.Bc4 and punish premature 6...exd4? with 7.Bxf7+! Kxf7 8.Ne5+!, or target b7/f7 with Qb3.",
+          mainPlans: [
+            { text: "Against 6.Bc4, always play 6...Nd7! first—then 7...Ngf6, 8...Bd6, 9...O-O!, turning 10.Qxb7 into strong counterplay via 11...Nb6 and 13...c5!.", branchIdx: 0 },
+            { text: "Against 6.c3 Nd7 7.Bc4, develop smoothly with 7...Ngf6, 8...Be7, 9...O-O, and 10...Qc7.", branchIdx: 1 },
+            { text: "Against 6.Be2 Nd7 7.O-O Ngf6 8.Nxe5, recover the pawn with 8...Bxe2 9.Qxe2 Nxe5 10.dxe5 Qd4+!.", branchIdx: 2 },
+            { text: "Trap to AVOID: never play 6...exd4? against 6.Bc4—7.Bxf7+! Kxf7 8.Ne5+! wins on the spot.", branchIdx: 3 }
+          ],
+          keyTip: "After 5...Bg4 6.Bc4, your automatic move is 6...Nd7!—only consider ...exd4 after your king is safely castled."
+        },
+        {
+          id: "bf-tactics",
+          label: "Punish Blunders & Traps",
+          title: "Black vs. Fantasy: Punishing White's Blunders & Avoiding f7 Traps",
+          freq: "Must-Know Tactics",
+          eco: "ECO B12",
+          branches: [
+            {
+              label: "Punish 5.dxe5?? with 5...Qh4+! (6.g3)",
+              defaultStep: 10,
+              moves: [
+                ...P_FANTASY,
+                { uci: "d5e4", san: "3...dxe4", note: "Opening the center immediately." },
+                { uci: "f3e4", san: "4.fxe4", note: "White recaptures—leaving the e1-h4 diagonal wide open!" },
+                { uci: "e7e5", san: "4...e5!", note: "Striking the center immediately. Both 5.dxe5?? and 5.Nf3 Be6 6.Nxe5?? walk into ...Qh4+!", arrows: [["d8","h4","green"]] },
+                { uci: "d4e5", san: "5.dxe5??", note: "The #1 beginner blunder in the Fantasy! White grabs a pawn and forgets about the h4-e1 diagonal." },
+                { uci: "d8h4", san: "5...Qh4+!", note: "Boom! Checking the king and attacking e4 simultaneously.", arrows: [["h4","e1","green"], ["h4","e4","green"]] },
+                { uci: "g2g3", san: "6.g3", note: "Trying to block the check." },
+                { uci: "h4e4", san: "6...Qxe4+!", note: "Forking the king on e1 and the rook on h1!", arrows: [["e4","e1","green"], ["e4","h1","green"]] },
+                { uci: "d1e2", san: "7.Qe2", note: "Forced." },
+                { uci: "e4h1", san: "7...Qxh1", note: "Black wins a full rook on move 7!", arrows: [["h1","e4","green"]] }
+              ]
+            },
+            {
+              label: "Punish 5.dxe5?? Qh4+ 6.Ke2 Qxe4+!",
+              defaultStep: 12,
+              moves: [
+                ...P_FANTASY,
+                { uci: "d5e4", san: "3...dxe4", note: "Opening the center." },
+                { uci: "f3e4", san: "4.fxe4", note: "White recaptures." },
+                { uci: "e7e5", san: "4...e5!", note: "Striking d4 and eyeing h4." },
+                { uci: "d4e5", san: "5.dxe5??", note: "Blundering into ...Qh4+!" },
+                { uci: "d8h4", san: "5...Qh4+!", note: "Immediate check!", arrows: [["h4","e1","green"]] },
+                { uci: "e1e2", san: "6.Ke2", note: "White tries to save the h1-rook by stepping forward." },
+                { uci: "h4e4", san: "6...Qxe4+!", note: "Winning the e4-pawn with check and dragging the king out.", arrows: [["e4","e2","green"]] },
+                { uci: "e2f2", san: "7.Kf2", note: "Trying to run to g3." },
+                { uci: "f8c5", san: "7...Bc5+!", note: "Bringing another piece into the mating net with tempo!", arrows: [["c5","f2","green"]] },
+                { uci: "f2g3", san: "8.Kg3", note: "White's king is stranded in the middle of the board." },
+                { uci: "h7h5", san: "8...h5!", note: "Threatening ...h4# or ...Qg6+ with a decisive attack!", arrows: [["h5","h4","green"], ["c8","g4","green"]] },
+                { uci: "h2h3", san: "9.h3", note: "Stopping ...h4+." },
+                { uci: "e4g6", san: "9...Qg6+", note: "Black's attack is completely crushing—White's king has no shelter and the pieces on b1/c1/a1 are asleep!", arrows: [["g6","g3","green"]] }
+              ]
+            },
+            {
+              label: "Trap to AVOID: 5...exd4? 6.Bc4! (f7 Collapse)",
+              defaultStep: 12,
+              moves: [
+                ...P_FANTASY_E5,
+                { uci: "e5d4", san: "5...exd4?", note: "MISTAKE! Capturing on d4 before stopping Bc4 walks straight into White's dream Fantasy attack!", arrows: [["f1","c4","red"]] },
+                { uci: "f1c4", san: "6.Bc4!", note: "White ignores the d4-pawn and aims directly at f7!", arrows: [["c4","f7","red"]] },
+                { uci: "f8b4", san: "6...Bb4+", note: "Black tries to disrupt White with check." },
+                { uci: "c2c3", san: "7.c3", note: "White welcomes the check and opens lines." },
+                { uci: "d4c3", san: "7...dxc3", note: "Black grabs a second pawn." },
+                { uci: "c4f7", san: "8.Bxf7+!", note: "Boom! White's bishop tears open f7 (8...Kxf7 9.Qxd8 loses the queen!).", arrows: [["f7","e8","red"], ["d1","d8","red"]] },
+                { uci: "e8e7", san: "8...Ke7", note: "Forced to avoid losing the queen on d8." },
+                { uci: "d1b3", san: "9.Qb3!", note: "Attacking the b4-bishop and threatening Qxb4+.", arrows: [["b3","b4","red"]] },
+                { uci: "c3b2", san: "9...cxb2", note: "Black tries to counterattack a1." },
+                { uci: "b3b4", san: "10.Qxb4+", note: "Check! White rescues the queen with tempo." },
+                { uci: "e7f7", san: "10...Kxf7", note: "King takes the bishop." },
+                { uci: "c1b2", san: "11.Bxb2", note: "White is completely winning with O-O, Rf1, and a raging attack on Black's exposed king. Play 5...Be6! or 5...Bg4 instead!", arrows: [["e1","g1","red"], ["f3","e5","red"]] }
+              ]
+            }
+          ],
+          oppIdea: "Bait Black into grabbing 5...exd4? so White can unleash 6.Bc4! and 8.Bxf7+! against an uncastled king.",
+          mainPlans: [
+            { text: "Punish 5.dxe5?? immediately with 5...Qh4+! 6.g3 Qxe4+! 7.Qe2 Qxh1—winning a clean rook.", branchIdx: 0 },
+            { text: "If White plays 6.Ke2 after 5...Qh4+!, hunt the king down with 6...Qxe4+! 7.Kf2 Bc5+! 8.Kg3 h5!.", branchIdx: 1 },
+            { text: "Trap to AVOID: never play 5...exd4? (allowing 6.Bc4! and 8.Bxf7+!)—play 5...Be6! or 5...Bg4 first.", branchIdx: 2 }
+          ],
+          keyTip: "Memorize both halves of the Fantasy tactical coin: punish White's exposed e1-h4 diagonal with ...Qh4+!, and never expose your own f7 square with 5...exd4?."
+        },
+        {
+          id: "bf-e6",
+          label: "3...e6 Solid System",
+          title: "Black vs. Fantasy: 3...e6 (Rock-Solid Anti-Fantasy)",
+          freq: "Positional Antidote",
+          eco: "ECO B12",
+          branches: [
+            {
+              label: "4.Nc3 Bb4 5.Bd2 Ne7 (Main Positional)",
+              defaultStep: 10,
+              moves: [
+                ...P_FANTASY,
+                { uci: "e7e6", san: "3...e6!", note: "Refuse to open the f-file! White's f3-pawn now blocks their own knight on f3 and weakens e3/g3.", arrows: [["f8","b4","green"], ["c6","c5","amber"]] },
+                { uci: "b1c3", san: "4.Nc3", note: "White's most natural developing move." },
+                { uci: "f8b4", san: "4...Bb4", note: "Immediately pinning the c3-knight and pressuring e4." },
+                { uci: "c1d2", san: "5.Bd2", note: "White breaks the pin." },
+                { uci: "g8e7", san: "5...Ne7", note: "Flexible French-style knight—avoids e4-e5 tempo and eyes g6/f5." },
+                { uci: "a2a3", san: "6.a3", note: "White questions the bishop." },
+                { uci: "b4a5", san: "6...Ba5", note: "Keeping the bishop alive (6...Bxc3 7.Bxc3 O-O is also totally solid)." },
+                { uci: "f1d3", san: "7.Bd3", note: "Developing." },
+                { uci: "e8g8", san: "7...O-O", note: "Black castles safely while White's kingside is still undeveloped." },
+                { uci: "g1e2", san: "8.Nge2", note: "White develops the knight via e2 (since f3 is occupied!)." },
+                { uci: "b8d7", san: "8...Nd7", note: "Supporting the upcoming ...c5 break." },
+                { uci: "e1g1", san: "9.O-O", note: "White castles." },
+                { uci: "c6c5", san: "9...c5!", note: "Striking White's center on Black's terms with a rock-solid position!", arrows: [["c5","d4","green"]] }
+              ]
+            },
+            {
+              label: "vs. 5.a3 Bxc3+ 6.bxc3 dxe4! (7.fxe4?? Qh4+!)",
+              defaultStep: 14,
+              moves: [
+                ...P_FANTASY,
+                { uci: "e7e6", san: "3...e6", note: "Solid anti-Fantasy setup." },
+                { uci: "b1c3", san: "4.Nc3", note: "Developing." },
+                { uci: "f8b4", san: "4...Bb4", note: "Pinning c3." },
+                { uci: "a2a3", san: "5.a3", note: "White asks the bishop immediately." },
+                { uci: "b4c3", san: "5...Bxc3+!", note: "Doubling White's c-pawns and removing the defender of e4." },
+                { uci: "b2c3", san: "6.bxc3", note: "White recaptures." },
+                { uci: "d5e4", san: "6...dxe4!", note: "Now taking on e4 sets a lethal trap!", arrows: [["d8","h4","green"]] },
+                { uci: "f3e4", san: "7.fxe4??", note: "Greedy blunder! White had to play 7.Qe2 or 7.Nh3 instead." },
+                { uci: "d8h4", san: "7...Qh4+!", note: "The ...Qh4+! fork strikes again!", arrows: [["h4","e1","green"], ["h4","e4","green"]] },
+                { uci: "e1d2", san: "8.Kd2", note: "Forced to avoid 8.g3 Qxe4+ winning the h1-rook." },
+                { uci: "h4e4", san: "8...Qxe4", note: "Black is a clean pawn up with White's king stranded on d2!", arrows: [["g8","f6","green"], ["e8","g8","green"]] }
+              ]
+            },
+            {
+              label: "vs. 4.Nc3 Bb4 5.Bf4 (Trading Light Bishops)",
+              defaultStep: 12,
+              moves: [
+                ...P_FANTASY,
+                { uci: "e7e6", san: "3...e6", note: "Keeping the f-file shut." },
+                { uci: "b1c3", san: "4.Nc3", note: "White develops." },
+                { uci: "f8b4", san: "4...Bb4", note: "Pinning c3." },
+                { uci: "c1f4", san: "5.Bf4", note: "GM Naroditsky's main White recommendation against 3...e6, aiming for Qd3 and O-O-O.", arrows: [["f4","b8","blue"]] },
+                { uci: "g8e7", san: "5...Ne7", note: "Flexible development, keeping ...Ng6 and ...c5 ready." },
+                { uci: "d1d3", san: "6.Qd3", note: "Preparing O-O-O." },
+                { uci: "b7b6", san: "6...b6!", note: "Smart plan! Preparing ...Ba6 to trade off White's strong light-squared bishop.", arrows: [["c8","a6","green"]] },
+                { uci: "e1c1", san: "7.O-O-O", note: "White castles queenside." },
+                { uci: "c8a6", san: "7...Ba6!", note: "Activating the 'bad' Caro-Kann bishop with tempo on the queen!", arrows: [["a6","d3","green"], ["a6","f1","green"]] },
+                { uci: "d3e3", san: "8.Qe3", note: "Queen steps aside." },
+                { uci: "a6f1", san: "8...Bxf1", note: "Trading off White's light-squared bishop." },
+                { uci: "d1f1", san: "9.Rxf1", note: "White recaptures." },
+                { uci: "b8d7", san: "9...Nd7", note: "Black is completely solid and ready for ...O-O or ...c5 with great dark-square control!", arrows: [["c6","c5","green"], ["e8","g8","green"]] }
+              ]
+            }
+          ],
+          oppIdea: "Use the extra space from 3.f3 to develop Bf4, Qd3, O-O-O, and launch a kingside pawn storm.",
+          mainPlans: [
+            { text: "Against 4.Nc3 Bb4 5.Bd2, develop 5...Ne7, castle fast, and blow open White's center with 9...c5!.", branchIdx: 0 },
+            { text: "Against 5.a3, play 5...Bxc3+ 6.bxc3 dxe4!—punishing 7.fxe4?? immediately with 7...Qh4+!.", branchIdx: 1 },
+            { text: "Against 5.Bf4 (White's sharpest setup), play 5...Ne7, 6...b6!, and 7...Ba6! to trade off White's light-squared bishop.", branchIdx: 2 }
+          ],
+          keyTip: "3...e6 takes all the fun out of the Fantasy: White's f3-pawn can't open the f-file, blocks Nf3, and gives Black a clean French-Caro hybrid with ...Bb4 and ...Ba6!"
+        },
+        {
+          id: "bf-qb6-g6",
+          label: "3...Qb6 & 3...g6",
+          title: "Black vs. Fantasy: 3...Qb6 Counterattack & 3...g6 Hypermodern",
+          freq: "Dynamic Weapons",
+          eco: "ECO B12",
+          branches: [
+            {
+              label: "3...Qb6: Punish 8.Bc4? with 8...Ne5!",
+              defaultStep: 14,
+              moves: [
+                ...P_FANTASY,
+                { uci: "d8b6", san: "3...Qb6!", note: "Active dark-square counterattack—hitting b2 and controlling the a7-g1 diagonal!", arrows: [["b6","b2","green"], ["b6","g1","green"]] },
+                { uci: "b1c3", san: "4.Nc3", note: "White's main move (protecting d4 and indirectly defending b2)." },
+                { uci: "d5e4", san: "4...dxe4", note: "Opening the center." },
+                { uci: "f3e4", san: "5.fxe4", note: "Recapturing." },
+                { uci: "e7e5", san: "5...e5", note: "Striking d4 immediately." },
+                { uci: "g1f3", san: "6.Nf3", note: "Developing." },
+                { uci: "e5d4", san: "6...exd4", note: "Now completely sound because ...Qb6 controls the a7-g1 diagonal and stops Bc4 tricks!" },
+                { uci: "f3d4", san: "7.Nxd4", note: "White recaptures." },
+                { uci: "b8d7", san: "7...Nd7!", note: "Preparing the devastating ...Ne5 + ...Bg4 counterattack!", arrows: [["d7","e5","green"], ["c8","g4","green"]] },
+                { uci: "f1c4", san: "8.Bc4?", note: "White's #1 online mistake!" },
+                { uci: "d7e5", san: "8...Ne5!", note: "Wins a huge tempo on the bishop and plants a monster knight on e5.", arrows: [["e5","c4","green"]] },
+                { uci: "c4b3", san: "9.Bb3", note: "Bishop retreats." },
+                { uci: "c8g4", san: "9...Bg4!", note: "Attacking the queen and seizing the d-file!", arrows: [["g4","d1","green"], ["e8","c8","green"]] },
+                { uci: "d1d2", san: "10.Qd2", note: "Forced to defend." },
+                { uci: "e8c8", san: "10...O-O-O", note: "Black is completely taking over—the d4-knight is pinned and White's king is stuck in the center!", arrows: [["d8","d4","green"]] }
+              ]
+            },
+            {
+              label: "3...Qb6 vs. 8.Be2 (Sound Main Line)",
+              defaultStep: 14,
+              moves: [
+                ...P_FANTASY,
+                { uci: "d8b6", san: "3...Qb6!", note: "Active dark-square counterattack." },
+                { uci: "b1c3", san: "4.Nc3", note: "Developing." },
+                { uci: "d5e4", san: "4...dxe4", note: "Opening the center." },
+                { uci: "f3e4", san: "5.fxe4", note: "Recapturing." },
+                { uci: "e7e5", san: "5...e5", note: "Striking d4." },
+                { uci: "g1f3", san: "6.Nf3", note: "Developing." },
+                { uci: "e5d4", san: "6...exd4", note: "Opening the center." },
+                { uci: "f3d4", san: "7.Nxd4", note: "Recapturing." },
+                { uci: "b8d7", san: "7...Nd7", note: "Headed for e5." },
+                { uci: "f1e2", san: "8.Be2", note: "White's correct move, avoiding 8.Bc4? Ne5!." },
+                { uci: "g8f6", san: "8...Ngf6", note: "Developing rapidly." },
+                { uci: "e1g1", san: "9.O-O", note: "White castles." },
+                { uci: "d7e5", san: "9...Ne5", note: "Locking down the e5-outpost." },
+                { uci: "g1h1", san: "10.Kh1", note: "Stepping off the a7-g1 diagonal." },
+                { uci: "f8c5", san: "10...Bc5", note: "Pressuring the d4-knight immediately.", arrows: [["c5","d4","green"]] },
+                { uci: "d4f5", san: "11.Nf5", note: "White jumps in to trade." },
+                { uci: "c8f5", san: "11...Bxf5", note: "Trading cleanly." },
+                { uci: "e4f5", san: "12.exf5", note: "White recaptures." },
+                { uci: "e8g8", san: "12...O-O", note: "Black has great piece activity, a monster e5-knight, and easy play down the d-file!", arrows: [["a8","d8","green"]] }
+              ]
+            },
+            {
+              label: "3...g6! (Hypermodern Fianchetto + ...c5!)",
+              defaultStep: 14,
+              moves: [
+                ...P_FANTASY,
+                { uci: "g7g6", san: "3...g6!", note: "Hypermodern sideline—fianchettoing the bishop to pressure d4 and take White out of Fantasy book!", arrows: [["f8","g7","green"], ["c6","c5","amber"]] },
+                { uci: "b1c3", san: "4.Nc3", note: "White develops naturally." },
+                { uci: "f8g7", san: "4...Bg7", note: "Aiming straight at the d4-pawn." },
+                { uci: "c1e3", san: "5.Be3", note: "White supports d4." },
+                { uci: "d5e4", san: "5...dxe4", note: "Opening the center." },
+                { uci: "f3e4", san: "6.fxe4", note: "White recaptures." },
+                { uci: "g8f6", san: "6...Nf6", note: "Developing with tempo ideas like ...Ng4." },
+                { uci: "g1f3", san: "7.Nf3", note: "White develops." },
+                { uci: "e8g8", san: "7...O-O", note: "Black's king is tucked away before any f7 tactics can exist." },
+                { uci: "d1d2", san: "8.Qd2", note: "White prepares Bh6 or O-O-O." },
+                { uci: "c6c5", san: "8...c5!", note: "Classic Grünfeld/Benoni strike at White's center!", arrows: [["c5","d4","green"]] },
+                { uci: "d4d5", san: "9.d5", note: "White pushes past." },
+                { uci: "f6g4", san: "9...Ng4", note: "Harassing the e3-bishop and clearing the g7-diagonal!" },
+                { uci: "e3c5", san: "10.Bxc5", note: "White grabs the c5-pawn." },
+                { uci: "b8d7", san: "10...Nd7", note: "Developing with tempo on the c5-bishop." },
+                { uci: "c5d4", san: "11.Bd4", note: "White retreats to trade dark-squared bishops." },
+                { uci: "g4e5", san: "11...Nge5", note: "Black gets a dream dark-square blockade on e5 and active play against White's uncastled king!", arrows: [["e5","f3","green"], ["d8","a5","amber"]] }
+              ]
+            }
+          ],
+          oppIdea: "Use the open f-file and d4+e4 center to seize a space advantage and attack before Black's pieces coordinate.",
+          mainPlans: [
+            { text: "3...Qb6! counterattack: punish autopilot 8.Bc4? with 8...Ne5! 9.Bb3 Bg4! 10.Qd2 O-O-O!.", branchIdx: 0 },
+            { text: "Against White's accurate 8.Be2, develop fast with 8...Ngf6, 9...Ne5, 10...Bc5, and 12...O-O.", branchIdx: 1 },
+            { text: "Surprise weapon 3...g6! 4...Bg7: castle fast, dodge every f7 trick, and blow up White's center with 8...c5!.", branchIdx: 2 }
+          ],
+          keyTip: "Both 3...Qb6! and 3...g6! flip the script on Fantasy players who only know Bc4 + Bxf7+ attacks—forcing them onto dark-square defense."
+        }
       ]
     };
 
@@ -2178,7 +2582,7 @@
     }
 
     function renderAll() {
-      ["white_exchange", "white_fantasy", "black", "compare"].forEach(sec => {
+      ["white_exchange", "white_fantasy", "black", "black_fantasy", "compare"].forEach(sec => {
         document.getElementById("tab-" + sec).classList.toggle("active", state.section === sec);
       });
 
@@ -2187,7 +2591,7 @@
       document.getElementById("compare-view").classList.toggle("hidden", !isCompare);
       if (isCompare) return;
 
-      const isBlackMode = state.section === "black";
+      const isBlackMode = state.section === "black" || state.section === "black_fantasy";
       const list = LINES[state.section];
       document.getElementById("line-selector").innerHTML = list.map((item, idx) =>
         `<button onclick="selectLine(${idx})" class="line-pill ${idx === state.lineIdx ? 'active' : ''}">${item.label}</button>`
@@ -2249,7 +2653,7 @@
       if (sec !== "compare") {
         state.lineIdx = 0;
         state.branchIdx = 0;
-        state.flipped = (sec === "black");
+        state.flipped = (sec === "black" || sec === "black_fantasy");
         const br = currentBranch();
         state.step = br.defaultStep ?? br.moves.length;
       }

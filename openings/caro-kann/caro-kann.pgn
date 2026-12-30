@@ -248,3 +248,78 @@
 (3... e6 4. Nc3 Bb4 5. Bd2 Ne7 6. a3 Ba5 7. Bd3 O-O {Rock-solid Anti-Fantasy keeping the f-file closed and preparing ...c5.})
 (3... Qb6 4. Nc3 dxe4 5. fxe4 e5 6. Nf3 exd4 7. Nxd4 Nd7 8. Bc4 Ne5 9. Bb3 Bg4 {Active dark-square counterplay punishing 8.Bc4?.})
 4. fxe4 e5 5. Nf3 Be6 6. c3 Nd7 7. Bd3 Ngf6 8. O-O Bd6 {Cleanest modern antidote: 5...Be6! shuts down Bc4 and avoids all f7 traps.} *
+
+[Event "Caro-Kann Study 18: Black vs Fantasy — 5...Be6! Main Antidote"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "18"]
+[White "Fantasy Variation (3.f3)"]
+[Black "Black vs Fantasy Repertoire"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 5. Nf3 Be6 6. c3
+(6. Nxe5 Qh4+ 7. g3 Qxe4+ 8. Qe2 Qxh1 {Punishing greedy 6.Nxe5?? with the signature ...Qh4+! fork!})
+(6. Nc3 Nd7 7. d5 cxd5 8. exd5 Bg4 9. Be2 Ngf6 10. O-O Bc5+ 11. Kh1 O-O {Dark-square counterplay against White's isolated d5-pawn.})
+6... Nd7 7. Bd3 Ngf6 8. O-O Bd6 9. Ng5 Qe7 10. Nxe6 Qxe6 {Zero f7 weaknesses and smooth castling next move.} *
+
+[Event "Caro-Kann Study 19: Black vs Fantasy — 5...Bg4 Active Pin"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "19"]
+[White "Fantasy Variation (3.f3)"]
+[Black "Black vs Fantasy Repertoire"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 5. Nf3 Bg4 6. Bc4
+(6. c3 Nd7 7. Bc4 Ngf6 8. O-O Be7 9. Nbd2 O-O 10. Qe1 Qc7 {Smooth, healthy development preparing ...b5 or ...c5.})
+(6. Be2 Nd7 7. O-O Ngf6 8. Nxe5 Bxe2 9. Qxe2 Nxe5 10. dxe5 Qd4+ 11. Kh1 Qxe5 {Clean tactical recovery via 10...Qd4+!.})
+6... Nd7
+(6... exd4 7. Bxf7+ Kxf7 8. Ne5+ Ke8 9. Nxg4 {TRAP TO AVOID! Never take 6...exd4? before 6...Nd7!.})
+7. c3 Ngf6 8. O-O Bd6 9. Qb3 O-O 10. Qxb7 Bxf3 11. Rxf3 Nb6 12. Bb3 exd4 13. cxd4 c5 {Huge central counterplay while White's queen is stranded on b7.} *
+
+[Event "Caro-Kann Study 20: Black vs Fantasy — Punishing 5.dxe5?? & Avoiding 5...exd4?"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "20"]
+[White "Fantasy Variation (3.f3)"]
+[Black "Black vs Fantasy Repertoire"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 5. dxe5
+(5. Nf3 exd4 6. Bc4 Bb4+ 7. c3 dxc3 8. Bxf7+ Ke7 9. Qb3 cxb2 10. Qxb4+ Kxf7 11. Bxb2 {TRAP TO AVOID! Never play 5...exd4? before stopping Bc4.})
+5... Qh4+ 6. g3
+(6. Ke2 Qxe4+ 7. Kf2 Bc5+ 8. Kg3 h5 9. h3 Qg6+ {Dragging White's king into a mating net!})
+6... Qxe4+ 7. Qe2 Qxh1 {Winning a full rook on move 7!} *
+
+[Event "Caro-Kann Study 21: Black vs Fantasy — 3...e6 Solid System"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "21"]
+[White "Fantasy Variation (3.f3)"]
+[Black "Black vs Fantasy Repertoire"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4 5. Bd2
+(5. a3 Bxc3+ 6. bxc3 dxe4 7. fxe4 Qh4+ 8. Kd2 Qxe4 {Punishing 7.fxe4?? with the ...Qh4+! fork!})
+(5. Bf4 Ne7 6. Qd3 b6 7. O-O-O Ba6 8. Qe3 Bxf1 9. Rxf1 Nd7 {Trading off White's strong light-squared bishop with tempo.})
+5... Ne7 6. a3 Ba5 7. Bd3 O-O 8. Nge2 Nd7 9. O-O c5 {Keeping the f-file shut and striking White's center on Black's terms.} *
+
+[Event "Caro-Kann Study 22: Black vs Fantasy — 3...Qb6 Counterattack & 3...g6 Hypermodern"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "22"]
+[White "Fantasy Variation (3.f3)"]
+[Black "Black vs Fantasy Repertoire"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 Qb6
+(3... g6 4. Nc3 Bg7 5. Be3 dxe4 6. fxe4 Nf6 7. Nf3 O-O 8. Qd2 c5 9. d5 Ng4 10. Bxc5 Nd7 11. Bd4 Nge5 {Hypermodern fianchetto + fast ...c5! and e5 blockade.})
+4. Nc3 dxe4 5. fxe4 e5 6. Nf3 exd4 7. Nxd4 Nd7 8. Bc4
+(8. Be2 Ngf6 9. O-O Ne5 10. Kh1 Bc5 11. Nf5 Bxf5 12. exf5 O-O {Healthy dark-square piece play against accurate 8.Be2.})
+8... Ne5 9. Bb3 Bg4 10. Qd2 O-O-O {Punishing autopilot 8.Bc4? and taking over the d-file!} *
+

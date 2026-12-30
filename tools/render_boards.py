@@ -601,6 +601,53 @@ CARO_KANN_DIAGRAMS: List[DiagramSpec] = [
         arrows=[("c5", "d4", "green"), ("h7", "h5", "green"), ("h2", "h4", "red")],
         flipped=True,
     ),
+    # Part 5: Black Perspective — Dedicated vs. Fantasy Variation (3.f3)
+    DiagramSpec(
+        filename="18-caro-vs-fantasy-bg4.svg",
+        title="Black vs Fantasy: 5...Bg4 Active Pin",
+        subtitle="3.f3 dxe4 4.fxe4 e5 5.Nf3 Bg4 6.Bc4 Nd7",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "f2f3", "d5e4",
+            "f3e4", "e7e5", "g1f3", "c8g4", "f1c4", "b8d7",
+        ],
+        arrows=[("g8", "f6", "green"), ("f8", "d6", "green"), ("c4", "f7", "red")],
+        flipped=True,
+    ),
+    DiagramSpec(
+        filename="19-caro-vs-fantasy-e6.svg",
+        title="Black vs Fantasy: Solid 3...e6 & 4...Bb4",
+        subtitle="3.f3 e6 4.Nc3 Bb4 5.Bd2 Ne7",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "f2f3", "e7e6",
+            "b1c3", "f8b4", "c1d2", "g8e7",
+        ],
+        arrows=[("c6", "c5", "green"), ("e8", "g8", "green"), ("a2", "a3", "blue")],
+        flipped=True,
+    ),
+    DiagramSpec(
+        filename="20-caro-vs-fantasy-qb6.svg",
+        title="Black vs Fantasy: 3...Qb6 Counterpunch",
+        subtitle="3.f3 Qb6 4.Nc3 dxe4 5.fxe4 e5 6.Nf3 exd4 7.Nxd4 Nd7 8.Bc4? Ne5!",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "f2f3", "d8b6",
+            "b1c3", "d5e4", "f3e4", "e7e5", "g1f3", "e5d4",
+            "f3d4", "b8d7", "f1c4", "d7e5",
+        ],
+        arrows=[("e5", "c4", "green"), ("c8", "g4", "green"), ("b6", "d4", "amber")],
+        flipped=True,
+    ),
+    DiagramSpec(
+        filename="21-caro-vs-fantasy-g6.svg",
+        title="Black vs Fantasy: Hypermodern 3...g6",
+        subtitle="3.f3 g6 4.Nc3 Bg7 5.Be3 dxe4 6.fxe4 Nf6 7.Nf3 O-O 8.Qd2 c5!",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "f2f3", "g7g6",
+            "b1c3", "f8g7", "c1e3", "d5e4", "f3e4", "g8f6",
+            "g1f3", "e8g8", "d1d2", "c6c5",
+        ],
+        arrows=[("c5", "d4", "green"), ("g7", "d4", "green"), ("e3", "h6", "blue")],
+        flipped=True,
+    ),
 ]
 
 
