@@ -181,17 +181,20 @@ class Board:
         return "/".join(rows)
 
 
-def sq_to_xy(sq: str, sq_size: int) -> Tuple[int, int]:
+def sq_to_xy(sq: str, sq_size: int, flipped: bool = False) -> Tuple[int, int]:
     col = FILES.index(sq[0])
     row = RANKS.index(sq[1])
+    if flipped:
+        col = 7 - col
+        row = 7 - row
     return col * sq_size, row * sq_size
 
 
 def render_arrow(
-    src: str, dst: str, color: str, sq_size: int, ox: int, oy: int
+    src: str, dst: str, color: str, sq_size: int, ox: int, oy: int, flipped: bool = False
 ) -> str:
-    x1, y1 = sq_to_xy(src, sq_size)
-    x2, y2 = sq_to_xy(dst, sq_size)
+    x1, y1 = sq_to_xy(src, sq_size, flipped)
+    x2, y2 = sq_to_xy(dst, sq_size, flipped)
     cx1, cy1 = ox + x1 + sq_size / 2, oy + y1 + sq_size / 2
     cx2, cy2 = ox + x2 + sq_size / 2, oy + y2 + sq_size / 2
 
@@ -231,6 +234,7 @@ def render_svg(
     title: str,
     subtitle: str,
     arrows: List[Tuple[str, str, str]],
+    flipped: bool = False,
 ) -> str:
     sq = 52
     pad = 12
@@ -255,10 +259,14 @@ def render_svg(
     ]
 
     # Squares + edge coordinates
-    for r_idx, r in enumerate(RANKS):
-        for c_idx, f in enumerate(FILES):
+    for r_idx in range(8):
+        for c_idx in range(8):
+            board_r = 7 - r_idx if flipped else r_idx
+            board_c = 7 - c_idx if flipped else c_idx
+            f = FILES[board_c]
+            r = RANKS[board_r]
             sq_name = f"{f}{r}"
-            is_light = (r_idx + c_idx) % 2 == 0
+            is_light = (board_r + board_c) % 2 == 0
             if sq_name in last_sqs:
                 fill = hi_light if is_light else hi_dark
             else:
@@ -280,14 +288,14 @@ def render_svg(
     # Pieces
     scale = sq / 45.0
     for sq_name, piece in board.grid.items():
-        x, y = sq_to_xy(sq_name, sq)
+        x, y = sq_to_xy(sq_name, sq, flipped)
         parts.append(
             f'  <g transform="translate({ox + x},{oy + y}) scale({scale:.4f})">{PIECE_SVG[piece]}</g>'
         )
 
     # Arrows on top
     for src, dst, color in arrows:
-        parts.append("  " + render_arrow(src, dst, color, sq, ox, oy))
+        parts.append("  " + render_arrow(src, dst, color, sq, ox, oy, flipped))
 
     parts.append("</svg>")
     return "\n".join(parts) + "\n"
@@ -300,9 +308,10 @@ class DiagramSpec:
     subtitle: str
     uci_moves: List[str]
     arrows: List[Tuple[str, str, str]] = field(default_factory=list)
+    flipped: bool = False
 
 
-DIAGRAMS: List[DiagramSpec] = [
+ALAPIN_DIAGRAMS: List[DiagramSpec] = [
     DiagramSpec(
         filename="01-alapin-start.svg",
         title="The Immediate Alapin Sicilian",
@@ -405,19 +414,151 @@ DIAGRAMS: List[DiagramSpec] = [
 ]
 
 
+CARO_KANN_DIAGRAMS: List[DiagramSpec] = [
+    # Part 1: White Perspective — GM Naroditsky's Fantasy Variation (3.f3)
+    DiagramSpec(
+        filename="01-fantasy-start.svg",
+        title="Caro-Kann: Fantasy Variation (3.f3)",
+        subtitle="1.e4 c6 2.d4 d5 3.f3 (Dream Center + f-File)",
+        uci_moves=["e2e4", "c7c6", "d2d4", "d7d5", "f2f3"],
+        arrows=[("f3", "e4", "green"), ("d5", "e4", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="02-fantasy-e5-trap.svg",
+        title="Fantasy Main Line: 5...exd4? 6.Bc4! Trap",
+        subtitle="1.e4 c6 2.d4 d5 3.f3 dxe4 4.fxe4 e5 5.Nf3 exd4 6.Bc4",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "f2f3", "d5e4",
+            "f3e4", "e7e5", "g1f3", "e5d4", "f1c4",
+        ],
+        arrows=[("c4", "f7", "red"), ("f3", "g5", "amber"), ("d1", "d8", "red")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="03-fantasy-e6.svg",
+        title="Fantasy vs 3...e6 (Solid Anti-Fantasy)",
+        subtitle="1.e4 c6 2.d4 d5 3.f3 e6 4.Nc3 Bb4 5.Bf4",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "f2f3", "e7e6",
+            "b1c3", "f8b4", "c1f4",
+        ],
+        arrows=[("d1", "d3", "green"), ("g1", "e2", "green"), ("c6", "c5", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="04-fantasy-qb6.svg",
+        title="Fantasy vs 3...Qb6 (Dark-Square Test)",
+        subtitle="1.e4 c6 2.d4 d5 3.f3 Qb6 4.Nc3 dxe4 5.fxe4 e5 6.Nf3 exd4 7.Nxd4",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "f2f3", "d8b6",
+            "b1c3", "d5e4", "f3e4", "e7e5", "g1f3", "e5d4", "f3d4",
+        ],
+        arrows=[("f1", "e2", "green"), ("b6", "b2", "blue"), ("b8", "d7", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="05-fantasy-sidelines.svg",
+        title="Twisted Fantasy Sideline: 3...e5",
+        subtitle="1.e4 c6 2.d4 d5 3.f3 e5 4.dxe5 Bc5 5.Nc3",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "f2f3", "e7e5",
+            "d4e5", "f8c5", "b1c3",
+        ],
+        arrows=[("c3", "a4", "green"), ("d8", "b6", "blue")],
+        flipped=False,
+    ),
+    # Part 2: Black Perspective — Complete Caro-Kann Defense (1...c6)
+    DiagramSpec(
+        filename="06-caro-advance.svg",
+        title="Black vs Advance Variation (3.e5)",
+        subtitle="1.e4 c6 2.d4 d5 3.e5 Bf5 4.Nf3 e6 5.Be2 c5",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "e4e5", "c8f5",
+            "g1f3", "e7e6", "f1e2", "c6c5",
+        ],
+        arrows=[("c5", "d4", "green"), ("b8", "c6", "green"), ("g8", "e7", "amber")],
+        flipped=True,
+    ),
+    DiagramSpec(
+        filename="07-caro-classical.svg",
+        title="Black vs Classical Variation (3.Nc3)",
+        subtitle="1.e4 c6 2.d4 d5 3.Nc3 dxe4 4.Nxe4 Bf5 5.Ng3 Bg6 6.h4 h6",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "b1c3", "d5e4",
+            "c3e4", "c8f5", "e4g3", "f5g6", "h2h4", "h7h6",
+        ],
+        arrows=[("g6", "h7", "green"), ("b8", "d7", "green"), ("h4", "h5", "blue")],
+        flipped=True,
+    ),
+    DiagramSpec(
+        filename="08-caro-exchange.svg",
+        title="Black vs Exchange Variation (3.exd5)",
+        subtitle="1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Qb3 Qd7",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "e4d5", "c6d5",
+            "f1d3", "b8c6", "c2c3", "g8f6", "c1f4", "c8g4", "d1b3", "d8d7",
+        ],
+        arrows=[("e7", "e6", "green"), ("b7", "b5", "amber"), ("b3", "b7", "blue")],
+        flipped=True,
+    ),
+    DiagramSpec(
+        filename="09-caro-panov.svg",
+        title="Black vs Panov Attack (4.c4)",
+        subtitle="1.e4 c6 2.d4 d5 3.exd5 cxd5 4.c4 Nf6 5.Nc3 e6 6.Nf3 Bb4 7.cxd5 Nxd5",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "e4d5", "c6d5",
+            "c2c4", "g8f6", "b1c3", "e7e6", "g1f3", "f8b4", "c4d5", "f6d5",
+        ],
+        arrows=[("d5", "c3", "green"), ("b8", "c6", "green"), ("d4", "d5", "blue")],
+        flipped=True,
+    ),
+    DiagramSpec(
+        filename="10-caro-two-knights.svg",
+        title="Black vs Two Knights Attack (2.Nc3 / 3.Nf3)",
+        subtitle="1.e4 c6 2.Nc3 d5 3.Nf3 Bg4 4.h3 Bxf3 5.Qxf3 e6 6.d3 Nf6",
+        uci_moves=[
+            "e2e4", "c7c6", "b1c3", "d7d5", "g1f3", "c8g4",
+            "h2h3", "g4f3", "d1f3", "e7e6", "d2d3", "g8f6",
+        ],
+        arrows=[("f8", "b4", "green"), ("b8", "d7", "green"), ("f3", "g3", "blue")],
+        flipped=True,
+    ),
+    DiagramSpec(
+        filename="11-caro-vs-fantasy.svg",
+        title="Black vs Fantasy Variation (5...Be6!)",
+        subtitle="1.e4 c6 2.d4 d5 3.f3 dxe4 4.fxe4 e5 5.Nf3 Be6",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "f2f3", "d5e4",
+            "f3e4", "e7e5", "g1f3", "c8e6",
+        ],
+        arrows=[("e6", "c4", "green"), ("b8", "d7", "green"), ("f1", "d3", "blue")],
+        flipped=True,
+    ),
+]
+
+
+OPENING_SUITES: Dict[str, List[DiagramSpec]] = {
+    "sicilian-alapin": ALAPIN_DIAGRAMS,
+    "caro-kann": CARO_KANN_DIAGRAMS,
+}
+
+
 def main() -> None:
     repo_root = Path(__file__).resolve().parent.parent
-    out_dir = repo_root / "openings" / "sicilian-alapin" / "diagrams"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    for slug, specs in OPENING_SUITES.items():
+        out_dir = repo_root / "openings" / slug / "diagrams"
+        out_dir.mkdir(parents=True, exist_ok=True)
 
-    for spec in DIAGRAMS:
-        board = Board()
-        for uci in spec.uci_moves:
-            board.move_uci(uci)
-        svg = render_svg(board, spec.title, spec.subtitle, spec.arrows)
-        target = out_dir / spec.filename
-        target.write_text(svg, encoding="utf-8")
-        print(f"Generated {spec.filename}: {board.to_fen_placement()}")
+        for spec in specs:
+            board = Board()
+            for uci in spec.uci_moves:
+                board.move_uci(uci)
+            svg = render_svg(board, spec.title, spec.subtitle, spec.arrows, flipped=spec.flipped)
+            target = out_dir / spec.filename
+            target.write_text(svg, encoding="utf-8")
+            orient = "Black" if spec.flipped else "White"
+            print(f"[{slug}] Generated {spec.filename} ({orient}): {board.to_fen_placement()}")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,161 @@
+[Event "Caro-Kann Study 01: White Fantasy Core Idea (3.f3, 3...g6, 3...Nf6)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Fantasy Variation (3.f3)"]
+[Black "Core Idea & Early Sidelines"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 {GM Naroditsky's Fantasy Variation: White keeps a full center after ...dxe4 fxe4 and opens the f-file for O-O.}
+3... dxe4
+(3... g6 4. Nc3 Bg7 5. Be3 dxe4 6. fxe4 Nf6 7. Nf3 O-O 8. Qd2 {Clean kingside attack setup preparing Bh6 and O-O/O-O-O.})
+(3... Nf6 4. e5 Nfd7 5. f4 e6 6. Nf3 c5 7. c3 {Space grab reaching a dream French pawn chain.})
+4. fxe4 e5 5. Nf3 Bg4 6. Bc4 Nd7 7. O-O {Dream Fantasy setup: full center, active c4-bishop, and open f-file aimed at f7.} *
+
+[Event "Caro-Kann Study 02: White Fantasy Main Line (3...dxe4 4.fxe4 e5)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Fantasy Variation (3.f3)"]
+[Black "3...dxe4 4.fxe4 e5"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 dxe4 4. fxe4 e5 5. Nf3 {Essential! Never play 5.dxe5?? because of 5...Qh4+.}
+5... exd4
+(5... Bg4 6. Bc4 Nd7 (6... exd4 7. Bxf7+ Kxf7 8. Ne5+ Ke8 9. Nxg4 {Classic Fantasy fork tactic winning the g4-bishop and stripping castling!}) 7. c3 Ngf6 8. O-O Bd6 9. Bg5 {Harmonious development with open f-file pressure.})
+(5... Be6 6. c3 Nd7 7. Bd3 Ngf6 8. O-O Bd6 9. Kh1 {Solid modern test: White smoothly switches to Bd3 and f-file pressure.})
+6. Bc4 Bb4+ 7. c3 dxc3 8. Bxf7+ Kxf7 9. Qxd8 {Lethal Queen Trap! Deflecting the king wins Black's undefended queen on d8.} *
+
+[Event "Caro-Kann Study 03: White Fantasy vs 3...e6 (Solid Anti-Fantasy)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "3"]
+[White "Fantasy Variation (3.f3)"]
+[Black "3...e6 Anti-Fantasy"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 e6 4. Nc3 Bb4
+(4... Nf6 5. e5 Nfd7 6. f4 c5 7. Nf3 Nc6 8. Be3 {Dream Steinitz French where White already has f4-e5-d4 ready.})
+5. Bf4
+(5. a3 Bxc3+ 6. bxc3 dxe4 7. Nh3 exf3 8. Qxf3 {Sharp gambit sidestepping ...Qh4+ for the bishop pair and open f-file!})
+5... Ne7 6. Qd3 b6 7. Nge2 Ba6 8. Qe3 {Clean structure avoiding doubled pawns and preparing O-O-O.} *
+
+[Event "Caro-Kann Study 04: White Fantasy vs 3...Qb6 (Dark-Square Test)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "4"]
+[White "Fantasy Variation (3.f3)"]
+[Black "3...Qb6 Counterplay"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 Qb6 4. Nc3 dxe4
+(4... e6 5. a3 Nf6 6. Nge2 Be7 7. Be3 {Bans ...Bb4 permanently; 7...Qxb2?? 8.Na4 traps Black's queen!})
+5. fxe4 e5 6. Nf3 exd4 7. Nxd4 Nd7 8. Be2
+(8. Bc4 Ne5 9. Bb3 Bg4 {Trap to avoid as White! Autopilot 8.Bc4? loses control to 8...Ne5! and 9...Bg4!.})
+{Calm GM accuracy: 8.Be2 prevents ...Bg4 pins and denies ...Ne5 tempo.} *
+
+[Event "Caro-Kann Study 05: White Fantasy vs 3...e5 & 4...Nf6 Sidelines"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "5"]
+[White "Fantasy Variation (3.f3)"]
+[Black "3...e5 Twisted Fantasy & 4...Nf6"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 e5
+(3... dxe4 4. fxe4 Nf6 5. e5 Nd5 6. Nf3 Bg4 7. Be2 e6 8. O-O {Space advantage + open f-file when Black misses 4...e5.})
+4. dxe5 Bc5
+(4... dxe4 5. Qxd8+ Kxd8 6. Nc3 exf3 7. Nxf3 {Dominant development lead in a queenless middlegame.})
+5. Nc3 Qb6 6. Na4 Qa5+ 7. c3 {Key Nc3-a4 maneuver eliminating Black's dangerous c5-bishop while staying a pawn up.} *
+
+[Event "Caro-Kann Study 06: Black vs Advance Variation (3.e5)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "6"]
+[White "Advance Variation (3.e5)"]
+[Black "Caro-Kann Repertoire"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. e5 Bf5
+(3... c5 4. c3 Nc6 5. Nf3 Bg4 6. Be2 e6 7. O-O cxd4 8. cxd4 Nge7 {Botvinnik-Carls strike: sidesteps 4.h4 and pressures d4 immediately.})
+4. Nf3
+(4. h4 h5 5. Bd3 Bxd3 6. Qxd3 e6 7. Bg5 Qb6 {Tal Attack defense: 4...h5! stops 5.g4/h5 bishop traps cold.})
+4... e6 5. Be2 c5 6. Be3 cxd4 7. Nxd4 Ne7 8. O-O Nbc6 {Classic Advance setup: bishop outside the chain + immediate ...c5 counterstrike.} *
+
+[Event "Caro-Kann Study 07: Black vs Classical Variation (3.Nc3)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "7"]
+[White "Classical Variation (3.Nc3)"]
+[Black "Caro-Kann Repertoire"]
+[Result "*"]
+[ECO "B18"]
+
+1. e4 c6 2. d4 d5 3. Nc3 dxe4 4. Nxe4 Bf5
+(4... Nf6 5. Nxf6+ exf6 6. c3 Bd6 7. Bd3 O-O 8. Qc2 Re8+ {Modern Tartakower: rapid development and open e-file.})
+(4... Nd7 5. Qe2 Ngf6 6. Nd6# {Smothered mate trap to avoid! Always play 5...e6! first in the 4...Nd7 Karpov.})
+5. Ng3 Bg6 6. h4 h6 7. Nf3 Nd7 8. h5 Bh7 9. Bd3 Bxd3 10. Qxd3 e6 {Capablanca main line: 6...h6 creates the h7 shelter before trading bishops.} *
+
+[Event "Caro-Kann Study 08: Black vs Exchange Variation (3.exd5 cxd5)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "8"]
+[White "Exchange Variation (3.exd5)"]
+[Black "Caro-Kann Repertoire"]
+[Result "*"]
+[ECO "B13"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. Bd3
+(4. Nf3 Nc6 5. Bb5 Bg4 6. O-O e6 7. h3 Bh5 8. c3 Bd6 {Active pin mirroring White's development.})
+4... Nc6 5. c3 Nf6 6. Bf4 Bg4 7. Qb3
+(7. Nf3 e6 8. O-O Bd6 9. Bxd6 Qxd6 10. Nbd2 O-O {Trading off White's f4-bishop before launching the ...b5-b4 minority attack.})
+7... Qd7 8. Nd2 e6 {Calmly meeting 7.Qb3 with 7...Qd7! and preparing the Carlsbad queenside minority attack.} *
+
+[Event "Caro-Kann Study 09: Black vs Panov-Botvinnik Attack (4.c4)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "9"]
+[White "Panov Attack (4.c4)"]
+[Black "Caro-Kann Repertoire"]
+[Result "*"]
+[ECO "B14"]
+
+1. e4 c6 2. d4 d5 3. exd5 cxd5 4. c4 Nf6 5. Nc3 e6
+(5... Nc6 6. Nf3 Bg4 7. cxd5 Nxd5 8. Qb3 Bxf3 9. gxf3 e6 {Sharp counterplay: 10.Qxb7? Nxd4! crushes White.})
+(5... g6 6. Nf3 Bg7 7. cxd5 Nxd5 8. Qb3 Nxc3 9. bxc3 O-O {Hypermodern fianchetto training the g7-bishop onto d4.})
+6. Nf3 Bb4 7. cxd5 Nxd5 8. Qc2 Nc6 9. Bd3 O-O {Iron d5-blockade against White's Isolated Queen's Pawn.} *
+
+[Event "Caro-Kann Study 10: Black vs Two Knights Attack (2.Nc3 / 3.Nf3) & 2.Bc4"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "10"]
+[White "Two Knights Attack"]
+[Black "Caro-Kann Repertoire"]
+[Result "*"]
+[ECO "B11"]
+
+1. e4 c6 2. Nc3
+(2. Bc4 d5 3. Bb3 dxe4 4. Qh5 g6 5. Qh4 Bf5 6. Nc3 Nf6 {Refuting the club Hillbilly / Scholar's Mate try a clean pawn up!})
+2... d5 3. Nf3 Bg4
+(3... dxe4 4. Nxe4 Nf6 5. Nxf6+ exf6 6. Bc4 Bd6 7. O-O O-O {Zero-theory equalizer merging into the Tartakower.})
+4. h3 Bxf3 5. Qxf3 e6 6. d3 Nf6 7. g3 Bb4 {Unbreakable light-square pawn shell with active ...Bb4 and ...d4 counterplay.} *
+
+[Event "Caro-Kann Study 11: Black vs Fantasy Variation (3.f3)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "11"]
+[White "Fantasy Variation (3.f3)"]
+[Black "Caro-Kann Repertoire"]
+[Result "*"]
+[ECO "B12"]
+
+1. e4 c6 2. d4 d5 3. f3 dxe4
+(3... e6 4. Nc3 Bb4 5. Bd2 Ne7 6. a3 Ba5 7. Bd3 O-O {Rock-solid Anti-Fantasy keeping the f-file closed and preparing ...c5.})
+(3... Qb6 4. Nc3 dxe4 5. fxe4 e5 6. Nf3 exd4 7. Nxd4 Nd7 8. Bc4 Ne5 9. Bb3 Bg4 {Active dark-square counterplay punishing 8.Bc4?.})
+4. fxe4 e5 5. Nf3 Be6 6. c3 Nd7 7. Bd3 Ngf6 8. O-O Bd6 {Cleanest modern antidote: 5...Be6! shuts down Bc4 and avoids all f7 traps.} *
