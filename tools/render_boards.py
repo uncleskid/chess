@@ -535,6 +535,72 @@ CARO_KANN_DIAGRAMS: List[DiagramSpec] = [
         arrows=[("e6", "c4", "green"), ("b8", "d7", "green"), ("f1", "d3", "blue")],
         flipped=True,
     ),
+    # Part 3: White Perspective — Exchange Variation (4.Bd3)
+    DiagramSpec(
+        filename="12-exchange-w-start.svg",
+        title="White Exchange Variation: 4.Bd3 Setup",
+        subtitle="1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3",
+        uci_moves=["e2e4", "c7c6", "d2d4", "d7d5", "e4d5", "c6d5", "f1d3"],
+        arrows=[("c2", "c3", "green"), ("c1", "f4", "green"), ("b8", "c6", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="13-exchange-w-qb3.svg",
+        title="White 4.Bd3 Main Test: 7.Qb3!",
+        subtitle="4.Bd3 Nc6 5.c3 Nf6 6.Bf4 Bg4 7.Qb3",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "e4d5", "c6d5",
+            "f1d3", "b8c6", "c2c3", "g8f6", "c1f4", "c8g4", "d1b3",
+        ],
+        arrows=[("b3", "b7", "green"), ("b1", "d2", "green"), ("d8", "d7", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="14-exchange-w-qc7.svg",
+        title="White 4.Bd3 vs 5...Qc7! (Anti-Bf4)",
+        subtitle="4.Bd3 Nc6 5.c3 Qc7 6.h3",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "e4d5", "c6d5",
+            "f1d3", "b8c6", "c2c3", "d8c7", "h2h3",
+        ],
+        arrows=[("g1", "f3", "green"), ("e1", "g1", "green"), ("c8", "g4", "red")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="15-exchange-w-nf6.svg",
+        title="White 4.Bd3 vs Early 4...Nf6 5.c3 Bg4",
+        subtitle="4.Bd3 Nf6 5.c3 Bg4 6.Qb3 Qc7 7.Ne2",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "e4d5", "c6d5",
+            "f1d3", "g8f6", "c2c3", "c8g4", "d1b3", "d8c7", "g1e2",
+        ],
+        arrows=[("c1", "f4", "green"), ("b1", "d2", "green"), ("e7", "e6", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="16-exchange-w-g6.svg",
+        title="White 4.Bd3 vs ...g6 Fianchetto",
+        subtitle="4.Bd3 Nc6 5.c3 Nf6 6.Bf4 g6 7.Nd2 Bg7 8.Ngf3",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "e4d5", "c6d5",
+            "f1d3", "b8c6", "c2c3", "g8f6", "c1f4", "g7g6",
+            "b1d2", "f8g7", "g1f3",
+        ],
+        arrows=[("e1", "g1", "green"), ("f3", "e5", "amber"), ("f6", "h5", "blue")],
+        flipped=False,
+    ),
+    # Part 4: Black Perspective — Sharp Advance (Shirov 4.Nc3 / 5.g4)
+    DiagramSpec(
+        filename="17-caro-advance-sharp.svg",
+        title="Black vs Shirov Attack (4.Nc3 e6 5.g4)",
+        subtitle="3.e5 Bf5 4.Nc3 e6 5.g4 Bg6 6.Nge2 c5!",
+        uci_moves=[
+            "e2e4", "c7c6", "d2d4", "d7d5", "e4e5", "c8f5",
+            "b1c3", "e7e6", "g2g4", "f5g6", "g1e2", "c6c5",
+        ],
+        arrows=[("c5", "d4", "green"), ("h7", "h5", "green"), ("h2", "h4", "red")],
+        flipped=True,
+    ),
 ]
 
 

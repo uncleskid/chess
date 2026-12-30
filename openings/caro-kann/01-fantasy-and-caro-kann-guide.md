@@ -1,154 +1,127 @@
-# Caro-Kann Defense & Fantasy Variation — Complete Both-Perspectives Study Guide
+# Caro-Kann Defense: Exchange (`4.Bd3`), Fantasy (`3.f3`) & Black Repertoire (`3...Bf5` + `...c5!`)
 
-> **Repertoire Sides:** White (`3.f3` Fantasy Variation) & Black (`1...c6` Complete Defense)  
+> **Repertoire Sides:** White (`4.Bd3` Exchange Variation & GM Naroditsky's `3.f3` Fantasy) + Black (`1...c6` Complete Defense featuring `3...Bf5` + fast `...c5!` vs. Advance)  
 > **ECO Codes:** `B10–B19`  
-> **Interactive Board Tool:** [Launch Interactive Caro-Kann Guide →](https://uncleskid.github.io/chess/openings/caro-kann/) *(11 tabs, 34 step-through lines, auto-flipping board)*  
-> **Reference:** GM Daniel Naroditsky's [*Top Theory Speedrun* Playlist](https://www.youtube.com/playlist?list=PLT1F2nOxLHOc80pNT3XH1xUDyeom46R3X) (Fantasy Variation Crash Course & Caro-Kann Theory)
+> **Interactive Board Tool:** [Launch Interactive Caro-Kann Guide →](https://uncleskid.github.io/chess/openings/caro-kann/) *(17 tabs, 55 step-through lines, auto-flipping board)*  
+> **Reference:** GM Daniel Naroditsky's [*Top Theory Speedrun* Playlist](https://www.youtube.com/playlist?list=PLT1F2nOxLHOc80pNT3XH1xUDyeom46R3X) & Carlsbad / Advance Classical Theory
 
 ---
 
-## Part 1: White's Perspective — GM Naroditsky's Fantasy Variation (`1.e4 c6 2.d4 d5 3.f3`)
+## Part 1: White's Perspective — Exchange Variation (`1.e4 c6 2.d4 d5 3.exd5 cxd5 4.Bd3`)
+
+![White Exchange Variation: 4.Bd3 Setup](diagrams/12-exchange-w-start.svg)
+
+With **`4.Bd3!`**, White sets up a **Queen's Gambit Exchange Carlsbad formation with colors reversed and an extra tempo**—and immediately stops Black from playing `...Bf5` cleanly. Your winning plan lives on the **kingside (`Bf4`, `Nd2`, `Ngf3`, `O-O`, `Rae1`, `Ne5`, `Qh3`/`Re3-g3`)**, which arrives faster than Black's queenside minority attack (`...b5-b4`) as long as you keep minor pieces on the board.
+
+### 1. Core Main Test vs. `4...Nc6 5.c3 Nf6 6.Bf4 Bg4`: `7.Qb3!`
+
+![White 4.Bd3 Main Test: 7.Qb3!](diagrams/13-exchange-w-qb3.svg)
+
+- **Main Line (`7.Qb3 Qd7 8.Nd2 e6 9.Ngf3 Bxf3 10.Nxf3 Bd6 11.Bxd6 Qxd6 12.O-O O-O 13.Rae1`):** Always play `8.Nd2` before `Ngf3` so `...Bxf3` never doubles your pawns, and **skip the greedy `12.Qxb7?! Rb8` grab**. White keeps a lasting risk-free edge with the better light-squared bishop, `Rae1`, and `Ne5`.
+- **Attacking Plan (`...Be7 10.O-O O-O 11.Rae1 Bh5 12.Ne5!`):** Don't drift in symmetry—plant `12.Ne5!` supported by `Rae1` and launch kingside pressure (`Re3-g3`, `Qh3`, `f4`).
+- **Punishing Club Inaccuracies:** Meet `7...Na5?` with **`8.Qa4+! Bd7 9.Qc2!`** (stranding Black's knight on the rim while building a `Qc2 + Bd3` battery on `h7`), and meet passive `7...Qc8` calmly with `8.Nd2`, `9.Ngf3`, `10.O-O`, `11.Rae1`.
+
+---
+
+### 2. Black's Toughest Modern Reply: `4...Nc6 5.c3 Qc7!` (Anti-`Bf4`)
+
+![White 4.Bd3 vs 5...Qc7! (Anti-Bf4)](diagrams/14-exchange-w-qc7.svg)
+
+- **GM Main Move (`6.h3! Nf6 7.Nf3 g6 8.O-O Bf5 9.Re1! Bxd3 10.Qxd3 Bg7 11.Nbd2 O-O`):** Prevents `...Bg4` cleanly without weakening `f3`, seizes the `e`-file with `9.Re1!`, and keeps a rock-solid initiative.
+- **#1 Trap to Avoid as White:** Do **NOT** force `Bf4` with `6.Ne2?! Bg4 7.f3?! Bd7 8.Bf4`—Black blasts open the center with **`8...e5!`** and takes over the initiative!
+- **Positional Alternative (`6.Na3! a6 7.Nc2 Nf6 8.Ne2 Bg4 9.O-O e6 10.Qe1`):** Provokes `...a6`, reroutes `Na3-c2-e3`, and sidesteps the pin with `Qe1` without weakening `f3`.
+
+---
+
+### 3. Against Early `4...Nf6` (`5...Bg4` & `5...g6`) and Quiet Club Lines
+
+![White 4.Bd3 vs Early 4...Nf6 5.c3 Bg4](diagrams/15-exchange-w-nf6.svg)
+
+- **Early `4...Nf6 5.c3 Bg4`:** Hit `b7` immediately with **`6.Qb3! Qc7 7.Ne2! e6 8.Bf4!`** (without `...Nc6`, Black has no `...e5` counterstrike, so `Bf4` hits Black's queen with tempo!).
+- **Against `4...Nf6 5.c3 g6 6.Bf4 Bg7 7.Nd2 Nc6 8.Ngf3 O-O 9.O-O`:** If Black tries `9...Bf5?!`, wreck their kingside with **`10.Bxf5 gxf5`**!
+- **Against `6...g6` (`7.Nd2 Bg7 8.Ngf3 O-O 9.O-O Nh5`):** Stay active with **`10.Bg5! h6 11.Be3`** to create a kingside target.
+
+![White 4.Bd3 vs ...g6 Fianchetto](diagrams/16-exchange-w-g6.svg)
+
+- **Against Passive `4...e6?!`:** Black locks in the `c8`-bishop for free! Build **`5.Nf3 Nc6 6.c3 Bd6 7.O-O Nge7 8.Re1 O-O 9.Nbd2`** (`Nd2-f1-g3`, `Ne5`, kingside attack).
+
+---
+
+## Part 2: White's Alternative Weapon — GM Naroditsky's Fantasy Variation (`3.f3`)
 
 ![Caro-Kann: Fantasy Variation (3.f3)](diagrams/01-fantasy-start.svg)
 
-Most Caro-Kann players want quiet, structurally solid middlegames and favorable endgames. With **`3.f3!`**, White changes the battlefield on move 3:
-- If Black captures **`3...dxe4 4.fxe4`**, White keeps a towering **`d4 + e4` center** AND opens the **`f`-file** for an immediate kingside attack after `O-O`.
-- Unlike playing `3.f3?` against the French Defense (`1.e4 e6`), Black cannot play `...Qh4+` right away because Black's `e7`-pawn still blocks the `d8-h4` diagonal!
-
-### Quick Reference Matrix (White: Fantasy `3.f3`)
-
-| Black's 3rd Move | Character of Game | White's Core Reply & Plan |
-| --- | --- | --- |
-| **`3...dxe4 4.fxe4 e5`** | Critical Main Line (tactical fireworks) | `5.Nf3!` — punish `5...exd4?!` with `6.Bc4!` (`Bxf7+` traps); meet `5...Bg4` with `6.Bc4 Nd7 7.c3`; meet `5...Be6` with `6.c3 Nd7 7.Bd3` |
-| **`3...e6`** | Solid Anti-Fantasy (French hybrid) | `4.Nc3 Bb4 5.Bf4 Ne7 6.Qd3`, or sharp gambit `5.a3! Bxc3+ 6.bxc3 dxe4 7.Nh3!`, or `4...Nf6 5.e5! Nfd7 6.f4` |
-| **`3...Qb6`** | Tricky Dark-Square Counterplay | `4.Nc3 dxe4 5.fxe4 e5 6.Nf3 exd4 7.Nxd4 Nd7 8.Be2!` (avoid `8.Bc4? Ne5! 9.Bb3 Bg4!`) |
-| **`3...g6`** | Hypermodern Fianchetto | `4.Nc3 Bg7 5.Be3 dxe4 6.fxe4 Nf6 7.Nf3 O-O 8.Qd2` (preparing `Bh6` and `O-O`/`O-O-O`) |
-| **`3...e5?!`** | Twisted Fantasy Counter-Gambit | `4.dxe5! Bc5 5.Nc3! Qb6 6.Na4! Qa5+ 7.c3` (or `4...dxe4 5.Qxd8+ Kxd8 6.Nc3`) |
-| **`3...Nf6?!`** | Passive Space Concession | `4.e5! Nfd7 5.f4! e6 6.Nf3 c5 7.c3` (dream French pawn chain) |
-
----
-
-### 1. Critical Main Line: `3...dxe4 4.fxe4 e5` & The `6.Bc4!` Traps
+Featured throughout GM Daniel Naroditsky's *Top Theory Speedrun*, **`3.f3!`** turns the Caro-Kann into a tactical open-`f`-file fight:
+- **Critical `3...dxe4 4.fxe4 e5 5.Nf3!`:** Never play `5.dxe5??` (`5...Qh4+`). Punish greedy **`5...exd4?! 6.Bc4!`** (`6...Bb4+ 7.c3 dxc3? 8.Bxf7+! Kxf7 9.Qxd8`), meet `5...Bg4 6.Bc4 exd4?` with **`7.Bxf7+! Kxf7 8.Ne5+! Ke8 9.Nxg4`**, and answer solid `5...Be6!` with `6.c3 Nd7 7.Bd3 Ngf6 8.O-O Bd6 9.Kh1`.
 
 ![Fantasy Main Line: 5...exd4? 6.Bc4! Trap](diagrams/02-fantasy-e5-trap.svg)
 
-- **Key Sequence:** `1.e4 c6 2.d4 d5 3.f3 dxe4 4.fxe4 e5 5.Nf3!`
-- **Black's Idea:** Immediately challenge `d4` before White finishes developing. *(Watch out: NEVER play `5.dxe5??`—that walks into `5...Qh4+`!)*
-- **White's Main Weapons:**
-  - **The Famous Queen Trap (`5...exd4?! 6.Bc4!`):** Ignore `d4` and aim straight at `f7`. After `6...Bb4+ 7.c3 dxc3?`, **`8.Bxf7+! Kxf7 9.Qxd8`** wins Black's queen on move 9! (And `8...Ke7 9.Qb3` is also crushing.)
-  - **Main Battle (`5...Bg4 6.Bc4 Nd7 7.c3 Ngf6 8.O-O Bd6 9.Bg5`):** Harmonious development with an open `f`-file and strong center.
-  - **The `7.Bxf7+!` Fork Trap (`5...Bg4 6.Bc4 exd4?`):** Black thinks `Nf3` is pinned—it's NOT! **`7.Bxf7+! Kxf7 8.Ne5+! Ke8 9.Nxg4`** strips Black's castling rights and wins back the `g4`-bishop with a huge advantage.
-  - **Modern Solid Test (`5...Be6!`):** Black stops `Bc4`, so White switches smoothly to **`6.c3 Nd7 7.Bd3 Ngf6 8.O-O Bd6 9.Kh1`**, keeping lasting central and `f`-file pressure.
-
----
-
-### 2. Solid Anti-Fantasy: `3...e6`
+- **Against `3...e6`:** Play `4.Nc3 Bb4 5.Bf4 Ne7 6.Qd3` (classical), `5.a3! Bxc3+ 6.bxc3 dxe4 7.Nh3!` (sharp gambit dodging `...Qh4+`), or `4...Nf6 5.e5! Nfd7 6.f4` (dream Steinitz French).
 
 ![Fantasy vs 3...e6](diagrams/03-fantasy-e6.svg)
 
-- **Key Sequence:** `1.e4 c6 2.d4 d5 3.f3 e6 4.Nc3`
-- **Black's Idea:** Refuse to open White's `f`-file, pin the `c3`-knight with `4...Bb4`, and break with `...c5`.
-- **White's Main Plans:**
-  - **Flexible Classical (`4...Bb4 5.Bf4 Ne7 6.Qd3 b6 7.Nge2 Ba6 8.Qe3`):** Avoids doubled `c`-pawns, keeps the center intact, and prepares `O-O-O`.
-  - **Sharp Gambit (`4...Bb4 5.a3! Bxc3+ 6.bxc3 dxe4 7.Nh3! exf3 8.Qxf3`):** Sidesteps `...Qh4+` completely and unleashes the bishop pair + open `f`-file!
-  - **Steinitz French Space Grab (`4...Nf6 5.e5! Nfd7 6.f4 c5 7.Nf3 Nc6 8.Be3`):** Because `f3` is already played, `f4` locks in a dream Steinitz French attack in one move.
-
----
-
-### 3. Dark-Square Test: `3...Qb6`
+- **Against `3...Qb6`:** Play `4.Nc3 dxe4 5.fxe4 e5 6.Nf3 exd4 7.Nxd4 Nd7 8.Be2!` (avoid autopilot `8.Bc4? Ne5! 9.Bb3 Bg4!`), or meet `4...e6` with `5.a3! Nf6 6.Nge2 Be7 7.Be3`.
 
 ![Fantasy vs 3...Qb6](diagrams/04-fantasy-qb6.svg)
 
-- **Key Sequence:** `1.e4 c6 2.d4 d5 3.f3 Qb6 4.Nc3 dxe4 5.fxe4 e5 6.Nf3 exd4 7.Nxd4`
-- **Black's Idea:** Attack `b2` and exploit the weakened `a7-g1` diagonal so `...exd4` becomes playable.
-- **White's Key Plans & Must-Know Watch-Out:**
-  - **Accurate GM Continuation (`7...Nd7 8.Be2!`):** Stay calm! Protect against `...Bg4` and develop smoothly with `O-O` and `Be3`.
-  - **Trap to Avoid (`8.Bc4?`):** Autopilot `8.Bc4?` loses control immediately to **`8...Ne5! 9.Bb3 Bg4!`** (hitting the queen and setting up `...O-O-O`).
-  - **Against Quiet `4...e6`:** Play **`5.a3! Nf6 6.Nge2 Be7 7.Be3`**—permanently banning `...Bb4` (and `7...Qxb2?? 8.Na4` traps Black's queen!).
-
----
-
-### 4. Sharp Sidelines: `3...e5?!` (Twisted Fantasy) & `4...Nf6?!`
+- **Against `3...e5?!` (Twisted Fantasy):** Accept `4.dxe5! Bc5 5.Nc3! Qb6 6.Na4! Qa5+ 7.c3`, eliminating Black's dangerous `c5`-bishop a pawn ahead.
 
 ![Twisted Fantasy Sideline: 3...e5](diagrams/05-fantasy-sidelines.svg)
 
-- **Against `3...e5?! 4.dxe5! Bc5`:** Play **`5.Nc3! Qb6 6.Na4! Qa5+ 7.c3`**, eliminating Black's dangerous `c5`-bishop while keeping the extra pawn!
-- **Against `3...e5?! 4.dxe5 dxe4`:** Swap queens **`5.Qxd8+ Kxd8 6.Nc3 exf3 7.Nxf3`** for an overwhelming development lead.
-- **Against `3...dxe4 4.fxe4 Nf6?!`:** Grab space immediately with **`5.e5! Nd5 6.Nf3 Bg4 7.Be2 e6 8.O-O`**—an upgraded Alapin with an open `f`-file!
-
 ---
 
-## Part 2: Black's Perspective — Complete Caro-Kann Defense (`1.e4 c6`)
+## Part 3: Black's Perspective — Complete Caro-Kann Defense (`1.e4 c6`)
 
 *All diagrams below are rendered from **Black's perspective** (`h8` bottom-left, `a8` bottom-right).*
 
-### 1. Black vs. Advance Variation (`3.e5`)
+### 1. Black vs. Advance Variation (`3.e5`) — Positional Lines (`3...Bf5` + Fast `...c5!`)
 
 ![Black vs Advance Variation (3.e5)](diagrams/06-caro-advance.svg)
 
-- **Core Strategy:** Free your `c8`-bishop before locking the chain with `...e6`, then chip away at White's `d4` base with **`...c5!`**.
-- **Three Step-Through Plans:**
-  1. **Classical Main Line (`3...Bf5 4.Nf3 e6 5.Be2 c5! 6.Be3 cxd4 7.Nxd4 Ne7 8.O-O Nbc6`):** Clean, rock-solid equality pressuring `d4` and `e5`.
-  2. **Botvinnik-Carls Direct Strike (`3...c5! 4.c3 Nc6 5.Nf3 Bg4! 6.Be2 e6 7.O-O cxd4 8.cxd4 Nge7`):** Sidesteps the `4.h4` Tal Attack completely and targets `d4` with `...Nf5`.
-  3. **Must-Know Tal Attack Survival (`3...Bf5 4.h4 h5!`):** ALWAYS play `4...h5!` (or `4...h6`) against `4.h4`—playing slow `4...e6?` allows `5.g4 Be4 6.f3 Bg6 7.h5` trapping your bishop!
+Your #1 faced Black line! Free your light-squared bishop with **`3...Bf5!`** before playing `...e6`, then blast open the base of White's pawn chain with **`...c5!`** as quickly as possible:
+1. **Short System `6.Be3` (`4.Nf3 e6 5.Be2 c5! 6.Be3 cxd4 7.Nxd4 Ne7 8.O-O Nbc6`):** Clean c-file counterplay hammering both `d4` and `e5`.
+2. **Short System `6.O-O` (`4.Nf3 e6 5.Be2 c5! 6.O-O Nc6 7.c3 cxd4 8.cxd4 Nge7 9.Nc3 Bg4`):** Classic `...Nge7-f5` pressure on `d4`.
+3. **Club `4.Bd3` (`4.Bd3 Bxd3 5.Qxd3 e6 6.Nf3 c5! 7.c3 Nc6 8.O-O Qb6!`):** Happily trade off your light-squared bishop, then strike `d4` with `6...c5!` and `8...Qb6!`.
+4. **Slow `4.c3` (`4.c3 e6 5.Nf3 c5! 6.Be2 Nc6 7.O-O Qb6 8.dxc5 Bxc5`):** Active piece play targeting `d4` and `f2`.
 
 ---
 
-### 2. Black vs. Classical Variation (`3.Nc3` / `3.Nd2`)
+### 2. Black vs. Sharp Advance Attacks (Shirov `4.Nc3 / 5.g4` & Tal `4.h4`)
+
+![Black vs Shirov Attack (4.Nc3 e6 5.g4)](diagrams/17-caro-advance-sharp.svg)
+
+- **Shirov / Van der Wiel Bayonet (`4.Nc3 e6 5.g4 Bg6 6.Nge2 c5! 7.h4 h5! 8.Nf4 Bh7 9.Nxh5 Nc6`):** Meet White's flank storm in the center IMMEDIATELY with **`6...c5!`** and secure your bishop's `h7` escape with **`7...h5!`**. White's kingside is overextended while `...Nc6` and `...cxd4` destroy `d4`.
+- **Tal Variation (`4.h4 h5!`):** ALWAYS play **`4...h5!`** (or `4...h6`) before `...e6`—then trade on `d3`, counterattack `b2` with **`...Qb6!`**, and fire **`...c5!`** right on cue (`4.h4 h5! 5.Bd3 Bxd3 6.Qxd3 e6 7.Bg5 Qb6 8.Nd2 c5!`).
+- **Tal `5.Bg5` Move Order:** Meet `5.Bg5` with `5...Qb6!` and trade cleanly (`6.Bd3 Bxd3 7.Qxd3 e6 8.Nd2 c5!`) instead of risky `...Qxb2?` pawn grabs.
+- **Trap to Avoid (`4.h4 e6??`):** Slow `4...e6??` loses the bishop on the spot to **`5.g4! Be4 6.f3! Bg6 7.h5!`**.
+- **Bonus Sideline (`3...c5! 4.dxc5 e6 5.Nf3 Bxc5 6.Bd3 Ne7 7.O-O Nbc6`):** Ready whenever you want to mix in immediate `3...c5!`.
+
+---
+
+### 3. Black vs. Classical (`3.Nc3` / `3.Nd2`), Exchange (`3.exd5`), Panov (`4.c4`), Two Knights & Fantasy
 
 ![Black vs Classical Variation (3.Nc3)](diagrams/07-caro-classical.svg)
 
-- **Core Strategy:** Trade on `e4` immediately (`3...dxe4 4.Nxe4`) and choose between two elite setups:
-  1. **Capablanca Main Line (`4...Bf5 5.Ng3 Bg6 6.h4 h6! 7.Nf3 Nd7 8.h5 Bh7 9.Bd3 Bxd3 10.Qxd3 e6`):** Always play **`6...h6!`** to build the `h7` escape square, trade light-squared bishops, and play `...c5`.
-  2. **Modern Tartakower (`4...Nf6! 5.Nxf6+ exf6! 6.c3 Bd6 7.Bd3 O-O 8.Qc2 Re8+`):** Low theory, fast development, open `e`-file, and rock-solid endgame prospects.
-  3. **#1 Trap to Avoid (`4...Nd7 5.Qe2 Ngf6?? 6.Nd6#`):** If you play the Karpov `4...Nd7`, NEVER answer `5.Qe2` with `5...Ngf6??`—the `e7`-pawn is pinned to your king and `6.Nd6#` is smothered mate! Always play `5...e6!` first.
-
----
-
-### 3. Black vs. Exchange Variation (`3.exd5 cxd5`)
+- **Classical (`3.Nc3 dxe4 4.Nxe4`):** Choose Capablanca **`4...Bf5 5.Ng3 Bg6 6.h4 h6!`** (creating `h7` Luft) or modern Tartakower **`4...Nf6! 5.Nxf6+ exf6! 6.c3 Bd6 7.Bd3 O-O 8.Qc2 Re8+`**. Never fall for `4...Nd7 5.Qe2 Ngf6?? 6.Nd6#`!
 
 ![Black vs Exchange Variation (3.exd5)](diagrams/08-caro-exchange.svg)
 
-- **Core Strategy:** You hold a reversed Queen's Gambit Declined **Carlsbad structure** with the half-open `c`-file and the queenside minority attack (`...b5-b4`)!
-- **Three Step-Through Plans:**
-  1. **Handling `7.Qb3` (`4.Bd3 Nc6! 5.c3 Nf6 6.Bf4 Bg4! 7.Qb3 Qd7! 8.Nd2 e6`):** Always develop `...Bg4` before `...e6`, and answer `Qb3` calmly with `...Qd7!`.
-  2. **Active Pin (`4.Nf3 Nc6 5.Bb5 Bg4! 6.O-O e6 7.h3 Bh5 8.c3 Bd6`):** Effortless harmony and easy `...Nge7` + `...O-O`.
-  3. **Minority Attack (`...Bd6! Bxd6 Qxd6 Nbd2 O-O`):** Neutralize White's `f4`-bishop, then push `...Rab8` and `...b5-b4` to shatter `c3`.
-
----
-
-### 4. Black vs. Panov-Botvinnik Attack (`3.exd5 cxd5 4.c4`)
+- **Exchange (`3.exd5 cxd5`):** Play `...Nc6`, `...Nf6`, `...Bg4!` before `...e6`, meet `7.Qb3` calmly with **`7...Qd7!`**, trade off White's `f4`-bishop with `...Bd6!`, and launch the Carlsbad minority attack (`...b5-b4`).
 
 ![Black vs Panov Attack (4.c4)](diagrams/09-caro-panov.svg)
 
-- **Core Strategy:** Plant a concrete blockade on **`d5`** in front of White's Isolated Queen's Pawn (IQP) and trade minor pieces toward a winning endgame!
-- **Three Step-Through Plans:**
-  1. **Classical Blockade (`4...Nf6 5.Nc3 e6 6.Nf3 Bb4 7.cxd5 Nxd5! 8.Qc2 Nc6 9.Bd3 O-O`):** Iron control over `d5` and fast castling.
-  2. **Sharp `5...Nc6` (`5...Nc6! 6.Nf3 Bg4! 7.cxd5 Nxd5 8.Qb3 Bxf3! 9.gxf3 e6`):** Wrecking White's kingside—`10.Qxb7? Nxd4!` crushes White.
-  3. **Hypermodern Fianchetto (`5...g6! 6.Nf3 Bg7 7.cxd5 Nxd5 8.Qb3 Nxc3 9.bxc3 O-O`):** The `g7`-bishop fires straight at `d4` while Black follows up with `...c5` and `...Nc6`.
-
----
-
-### 5. Black vs. Two Knights Attack (`2.Nc3 d5 3.Nf3`) & Club `2.Bc4?!`
+- **Panov Attack (`4.c4`):** Blockade White's IQP on `d5` via **`4...Nf6 5.Nc3 e6 6.Nf3 Bb4 7.cxd5 Nxd5!`**, sharp `5...Nc6 6.Nf3 Bg4!`, or hypermodern `5...g6 + 6...Bg7`.
 
 ![Black vs Two Knights Attack](diagrams/10-caro-two-knights.svg)
 
-- **Main Line (`3...Bg4! 4.h3 Bxf3 5.Qxf3 e6 6.d3 Nf6 7.g3 Bb4`):** Don't fear trading your light-squared bishop—your `c6-d5-e6` pawns sit on light squares, making your dark-squared bishop a monster!
-- **Zero-Theory Equalizer (`3...dxe4 4.Nxe4 Nf6! 5.Nxf6+ exf6 6.Bc4 Bd6 7.O-O O-O`):** Transposes straight into your comfortable Tartakower setup.
-- **Crushing Club `2.Bc4?!` (`2...d5! 3.Bb3 dxe4 4.Qh5 g6! 5.Qh4 Bf5 6.Nc3 Nf6`):** Cold-blooded refutation winning a clean central pawn with tempo!
-
----
-
-### 6. Black vs. Fantasy Variation (`3.f3`)
+- **Two Knights (`2.Nc3 d5 3.Nf3`):** Pin with **`3...Bg4! 4.h3 Bxf3 5.Qxf3 e6 6.d3 Nf6 7.g3 Bb4`** or simplify via `3...dxe4 4.Nxe4 Nf6!`. Crush club `2.Bc4?!` with `2...d5! 3.Bb3 dxe4 4.Qh5 g6!`.
 
 ![Black vs Fantasy Variation (5...Be6!)](diagrams/11-caro-vs-fantasy.svg)
 
-- **Cleanest Antidote (`3...dxe4 4.fxe4 e5 5.Nf3 Be6! 6.c3 Nd7 7.Bd3 Ngf6 8.O-O Bd6`):** Immediately stops `6.Bc4`, dodges every `Bxf7+` trap, and reaches harmonious equality.
-- **Rock-Solid Anti-Fantasy (`3...e6! 4.Nc3 Bb4 5.Bd2 Ne7 6.a3 Ba5 7.Bd3 O-O`):** Keeps the `f`-file closed and strikes with `...c5` on Black's terms.
-- **Active Counter-Punch (`3...Qb6! 4.Nc3 dxe4 5.fxe4 e5 6.Nf3 exd4 7.Nxd4 Nd7!`):** Punishes autopilot `8.Bc4?` on the spot with **`8...Ne5! 9.Bb3 Bg4!`**.
+- **Facing Fantasy (`3.f3`):** Neutralize cleanly with **`3...dxe4 4.fxe4 e5 5.Nf3 Be6!`**, solid `3...e6!`, or counter-punching `3...Qb6!` (punishing `8.Bc4?` with `8...Ne5! 9.Bb3 Bg4!`).
 
 ---
 
 ## Importable Study File
 
-Import [`caro-kann.pgn`](caro-kann.pgn) directly into **Lichess Studies** or **Chess.com Analysis** to drill all 11 chapters and 34 variations side by side!
+Import [`caro-kann.pgn`](caro-kann.pgn) directly into **Lichess Studies** or **Chess.com Analysis** to drill all 17 chapters and 55 step-through variations!

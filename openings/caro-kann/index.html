@@ -523,13 +523,14 @@
     <!-- Header -->
     <header>
       <div>
-        <h1>Caro-Kann Defense &amp; Fantasy Variation</h1>
+        <h1>Caro-Kann Defense: Exchange, Fantasy &amp; Black Repertoire</h1>
         <p class="subtitle">
-          Both perspectives: GM Naroditsky's <span class="mono">3.f3</span> Fantasy weapon as White + complete <span class="mono">1.e4 c6</span> repertoire as Black
+          Both perspectives: White's <span class="mono">4.Bd3</span> Exchange &amp; <span class="mono">3.f3</span> Fantasy + Black's <span class="mono">1...c6</span> (<span class="mono">3...Bf5</span> + <span class="mono">...c5</span>) repertoire
         </p>
       </div>
       <div class="tabs" role="tablist">
-        <button id="tab-white" class="tab-btn" role="tab" onclick="setSection('white')">White: Fantasy (3.f3)</button>
+        <button id="tab-white_exchange" class="tab-btn" role="tab" onclick="setSection('white_exchange')">White: Exchange (4.Bd3)</button>
+        <button id="tab-white_fantasy" class="tab-btn" role="tab" onclick="setSection('white_fantasy')">White: Fantasy (3.f3)</button>
         <button id="tab-black" class="tab-btn" role="tab" onclick="setSection('black')">Black: Caro-Kann (1...c6)</button>
         <button id="tab-compare" class="tab-btn" role="tab" onclick="setSection('compare')">Repertoire Map</button>
       </div>
@@ -620,7 +621,7 @@
       <div class="card">
         <h2 class="board-title" style="margin-top:0;">Caro-Kann Defense: Complete Pawn-Structure &amp; Repertoire Map</h2>
         <p class="subtitle" style="margin-bottom:14px;">
-          Understanding both sides of <span class="mono">1.e4 c6 2.d4 d5</span> sharpens your instincts—whether you are launching GM Naroditsky's <span class="mono">3.f3</span> Fantasy attack as White or defending every major White weapon as Black.
+          Understanding both sides of <span class="mono">1.e4 c6 2.d4 d5</span>—your <span class="mono">4.Bd3</span> Exchange repertoire &amp; GM Naroditsky's <span class="mono">3.f3</span> Fantasy as White, plus your <span class="mono">3...Bf5</span> + fast <span class="mono">...c5</span> Black defense.
         </p>
         <div class="table-wrap">
           <table>
@@ -634,6 +635,12 @@
             </thead>
             <tbody>
               <tr>
+                <td><strong>Exchange (White)</strong></td>
+                <td class="mono">3.exd5 cxd5 4.Bd3</td>
+                <td style="color:var(--muted);">Reversed QGD Carlsbad with an extra tempo; clean kingside initiative.</td>
+                <td>Set up <span class="mono">c3</span>, <span class="mono">Bf4</span>, <span class="mono">Qb3</span>, <span class="mono">Nd2</span>, <span class="mono">Ngf3</span>, <span class="mono">Rae1</span>, <span class="mono">Ne5</span>; meet <span class="mono">5...Qc7!</span> with <span class="mono">6.h3!</span> (avoid <span class="mono">7.f3?! ...e5!</span>).</td>
+              </tr>
+              <tr>
                 <td><strong>Fantasy (White)</strong></td>
                 <td class="mono">3.f3</td>
                 <td style="color:var(--muted);">Sharp, open f-file, full d4+e4 center vs. dark-square counterplay.</td>
@@ -641,9 +648,9 @@
               </tr>
               <tr>
                 <td><strong>Advance (Black)</strong></td>
-                <td class="mono">3.e5</td>
-                <td style="color:var(--muted);">Locked French-style pawn chain with Black's c8-bishop free outside.</td>
-                <td>Play <span class="mono">3...Bf5</span> (with <span class="mono">4...h5</span> vs. <span class="mono">4.h4</span>) or <span class="mono">3...c5!</span> to undermine d4.</td>
+                <td class="mono">3.e5 Bf5 (...c5!)</td>
+                <td style="color:var(--muted);">Locked pawn chain with Black's c8-bishop active outside before <span class="mono">...e6</span>.</td>
+                <td>Hit d4 fast with <span class="mono">...c5!</span> vs. Short (<span class="mono">4.Nf3</span>), <span class="mono">4.Bd3</span>, &amp; Shirov (<span class="mono">5.g4</span>); always meet <span class="mono">4.h4</span> with <span class="mono">4...h5!</span>.</td>
               </tr>
               <tr>
                 <td><strong>Classical (Black)</strong></td>
@@ -655,7 +662,7 @@
                 <td><strong>Exchange (Black)</strong></td>
                 <td class="mono">3.exd5 cxd5</td>
                 <td style="color:var(--muted);">Reversed Carlsbad structure with half-open c-file for Black.</td>
-                <td>Develop <span class="mono">...Bg4</span> before <span class="mono">...e6</span>, meet <span class="mono">Qb3</span> with <span class="mono">...Qd7</span>, then push <span class="mono">...b5-b4</span>.</td>
+                <td>Develop <span class="mono">...Bg4</span> before <span class="mono">...e6</span>, meet <span class="mono">Qb3</span> with <span class="mono">...Qd7</span>, trade bishops, and push <span class="mono">...b5-b4</span>.</td>
               </tr>
               <tr>
                 <td><strong>Panov Attack (Black)</strong></td>
@@ -676,15 +683,15 @@
 
       <div class="compare-cards">
         <div class="card">
-          <h3 class="board-title" style="margin-top:0;font-size:0.95rem;">Playing the Fantasy as White (Naroditsky Style)</h3>
+          <h3 class="board-title" style="margin-top:0;font-size:0.95rem;">Your White Repertoire: Exchange 4.Bd3 (plus 3.f3 Fantasy)</h3>
           <p class="note-text" style="color:var(--muted);">
-            Featured across GM Daniel Naroditsky's <a class="inline-link" href="https://www.youtube.com/playlist?list=PLT1F2nOxLHOc80pNT3XH1xUDyeom46R3X" target="_blank" rel="noopener">Top Theory Speedrun</a>, <span class="mono">3.f3</span> drags Caro-Kann players out of quiet positional waters into concrete tactics. Memorize the <span class="mono">5...exd4 6.Bc4!</span> and <span class="mono">7.Bxf7+!</span> motifs, know <span class="mono">5.Bf4</span> / <span class="mono">5.a3</span> vs. <span class="mono">3...e6</span>, and avoid <span class="mono">8.Bc4?</span> against <span class="mono">3...Qb6</span>.
+            In <strong>White: Exchange (4.Bd3)</strong>, don't drift in symmetry: keep minor pieces on the board and attack on the kingside (<span class="mono">Bf4</span>, <span class="mono">Qb3</span>, <span class="mono">Rae1</span>, <span class="mono">Ne5</span>) before Black launches <span class="mono">...b5-b4</span>. Against the critical <span class="mono">5...Qc7!</span>, play <span class="mono">6.h3!</span> instead of weakening f3. You can also switch to GM Naroditsky's <span class="mono">3.f3</span> Fantasy tab anytime for a sharp surprise weapon.
           </p>
         </div>
         <div class="card">
-          <h3 class="board-title" style="margin-top:0;font-size:0.95rem;">Playing the Caro-Kann as Black</h3>
+          <h3 class="board-title" style="margin-top:0;font-size:0.95rem;">Your Black Repertoire: Advance 3...Bf5 + Fast ...c5!</h3>
           <p class="note-text" style="color:var(--muted);">
-            The Caro-Kann's superpower is structural durability: you get the c8-bishop outside the pawn chain before playing <span class="mono">...e6</span> and reach comfortable middlegames and superior endgames. Switch to the <strong>Black: Caro-Kann (1...c6)</strong> tab—the board auto-flips to Black's view for every major White weapon, including how to neutralize the Fantasy itself with <span class="mono">5...Be6!</span>, <span class="mono">3...e6</span>, or <span class="mono">3...Qb6</span>.
+            Against the Advance (<span class="mono">3.e5</span>)—the line you see most as Black—get your light-squared bishop out with <span class="mono">3...Bf5</span> and strike White's d4 base with <span class="mono">...c5!</span> as early as safely possible: move 5 vs. Short (<span class="mono">4.Nf3</span>), move 6 vs. <span class="mono">4.Bd3</span>, move 6 vs. Shirov (<span class="mono">4.Nc3 e6 5.g4 Bg6 6.Nge2 c5!</span>), and right after <span class="mono">4...h5!</span> + <span class="mono">...Qb6</span> against the Tal Attack (<span class="mono">4.h4</span>).
           </p>
         </div>
       </div>
@@ -757,8 +764,380 @@
       { uci: "c6d5", san: "3...cxd5", note: "Black recaptures toward the center, opening the c-file for queenside counterplay." }
     ];
 
+    const P_EXCH_BD3 = [
+      ...P_EXCHANGE,
+      { uci: "f1d3", san: "4.Bd3!", note: "Your signature Exchange setup! White claims the b1-h7 diagonal immediately, preventing Black from playing ...Bf5 cleanly and preparing c3 + Bf4.", arrows: [["c2","c3","green"], ["c1","f4","green"], ["b8","c6","blue"]] }
+    ];
+
+    const P_EXCH_MAIN = [
+      ...P_EXCH_BD3,
+      { uci: "b8c6", san: "4...Nc6", note: "Black develops actively and puts immediate pressure on d4." },
+      { uci: "c2c3", san: "5.c3", note: "Solidifies d4 and locks in a reversed QGD Carlsbad structure with an extra tempo!" },
+      { uci: "g8f6", san: "5...Nf6", note: "Standard development." },
+      { uci: "c1f4", san: "6.Bf4", note: "Seizes the h2-b8 diagonal and controls e5 before Black plays ...Qc7.", arrows: [["f4","b8","green"], ["d1","b3","amber"]] }
+    ];
+
     const LINES = {
-      white: [
+      white_exchange: [
+        {
+          id: "we-start",
+          label: "4.Bd3 Core Idea",
+          title: "White Exchange Variation: 4.Bd3 Core Setup",
+          freq: "Starting Tabiya",
+          eco: "ECO B13",
+          branches: [
+            {
+              label: "Classic Carlsbad Setup",
+              defaultStep: 7,
+              moves: [
+                ...P_EXCH_MAIN,
+                { uci: "c8g4", san: "6...Bg4", note: "Black develops the light-squared bishop before ...e6." },
+                { uci: "d1b3", san: "7.Qb3!", note: "Most testing move—pressuring b7 and disrupting Black's queenside harmony.", arrows: [["b3","b7","green"], ["b1","d2","green"]] },
+                { uci: "d8d7", san: "7...Qd7", note: "Black's safest reply defending b7." },
+                { uci: "b1d2", san: "8.Nd2", note: "Developing flexibly so Ngf3 can recapture cleanly if Black plays ...Bxf3." },
+                { uci: "e7e6", san: "8...e6", note: "Black prepares ...Be7 and ...O-O." },
+                { uci: "g1f3", san: "9.Ngf3", note: "Harmonious kingside development." },
+                { uci: "f8e7", san: "9...Be7", note: "Solid bishop placement." },
+                { uci: "e1g1", san: "10.O-O", note: "White castles cleanly." },
+                { uci: "e8g8", san: "10...O-O", note: "Black castles." },
+                { uci: "a1e1", san: "11.Rae1", note: "White's dream Carlsbad formation: control of e5, active bishops, and faster kingside play than Black's ...b5-b4!", arrows: [["f3","e5","green"], ["e1","e3","amber"]] }
+              ]
+            },
+            {
+              label: "Ne5 Kingside Attack Plan",
+              defaultStep: 15,
+              moves: [
+                ...P_EXCH_MAIN,
+                { uci: "c8g4", san: "6...Bg4", note: "Black develops the bishop." },
+                { uci: "d1b3", san: "7.Qb3!", note: "Pressuring b7." },
+                { uci: "d8d7", san: "7...Qd7", note: "Defending b7." },
+                { uci: "b1d2", san: "8.Nd2", note: "Smooth development." },
+                { uci: "e7e6", san: "8...e6", note: "Solidifying the center." },
+                { uci: "g1f3", san: "9.Ngf3", note: "Developing." },
+                { uci: "f8e7", san: "9...Be7", note: "Preparing castling." },
+                { uci: "e1g1", san: "10.O-O", note: "Castling." },
+                { uci: "e8g8", san: "10...O-O", note: "Black castles." },
+                { uci: "a1e1", san: "11.Rae1", note: "Taking the e-file to support Ne5." },
+                { uci: "g4h5", san: "11...Bh5", note: "Black tries to keep the bishop active (avoiding giving up the bishop pair)." },
+                { uci: "f3e5", san: "12.Ne5!", note: "The signature Exchange attacking jump! Plants a monster outpost and clears the path for Re3-g3 or Qh3.", arrows: [["e5","d7","green"], ["e1","e3","green"]] },
+                { uci: "c6e5", san: "12...Nxe5", note: "If Black trades..." },
+                { uci: "f4e5", san: "13.Bxe5", note: "White's bishops slice straight toward Black's king (Re3-g3, f4, and Bxf6 ideas next!).", arrows: [["e5","f6","green"], ["e1","e3","amber"]] }
+              ]
+            },
+            {
+              label: "Why 4.Bd3 Stops ...Bf5",
+              defaultStep: 10,
+              moves: [
+                ...P_EXCH_MAIN,
+                { uci: "e7e6", san: "6...e6", note: "Notice Black could NEVER play ...Bf5 freely because 4.Bd3 already controlled f5!" },
+                { uci: "b1d2", san: "7.Nd2", note: "Smooth development." },
+                { uci: "f8d6", san: "7...Bd6", note: "Black tries to trade off the f4-bishop." },
+                { uci: "f4d6", san: "8.Bxd6", note: "Trade on your terms." },
+                { uci: "d8d6", san: "8...Qxd6", note: "Black recaptures." },
+                { uci: "g1f3", san: "9.Ngf3", note: "Developing." },
+                { uci: "e8g8", san: "9...O-O", note: "Black castles." },
+                { uci: "e1g1", san: "10.O-O", note: "White keeps the far superior light-squared bishop (Black's c8-bishop is stuck behind e6!) plus Re1 + Ne5!", arrows: [["f1","e1","green"], ["f3","e5","green"]] }
+              ]
+            }
+          ],
+          oppIdea: "Aim for a quiet symmetrical game, trade off minor pieces, and eventually push ...b5-b4 (the minority attack) against White's c3-pawn.",
+          mainPlans: [
+            { text: "Build the classic Carlsbad formation (4.Bd3, 5.c3, 6.Bf4, 7.Qb3, 8.Nd2, 9.Ngf3, 10.O-O, 11.Rae1) for an effortless positional pull.", branchIdx: 0 },
+            { text: "Don't drift in symmetry: plant 12.Ne5! supported by Rae1 and swing into a kingside attack (Re3-g3 / Qh3 / f4) before Black starts ...b5-b4.", branchIdx: 1 },
+            { text: "Appreciate why 4.Bd3 works so well: it shuts down ...Bf5 on move 4, leaving Black's c8-bishop passive behind ...e6.", branchIdx: 2 }
+          ],
+          keyTip: "Key strategic rule in 4.Bd3: keep at least two minor pieces on the board! Piece trades help Black's ...b5-b4 minority attack, whereas keeping pieces fuels White's Ne5 + kingside attack."
+        },
+        {
+          id: "we-qb3",
+          label: "4...Nc6 5.c3 Nf6 (7.Qb3)",
+          title: "Main Test vs 6...Bg4: 7.Qb3!",
+          freq: "Most Common",
+          eco: "ECO B13",
+          branches: [
+            {
+              label: "7...Qd7 8.Nd2 e6 9.Ngf3 Bxf3",
+              defaultStep: 13,
+              moves: [
+                ...P_EXCH_MAIN,
+                { uci: "c8g4", san: "6...Bg4", note: "Black's #1 classical reply—getting the light-squared bishop outside the pawn chain." },
+                { uci: "d1b3", san: "7.Qb3!", note: "Hits b7 immediately and asks Black an awkward question.", arrows: [["b3","b7","green"], ["b1","d2","green"]] },
+                { uci: "d8d7", san: "7...Qd7", note: "Best defense—protecting b7 while staying connected." },
+                { uci: "b1d2", san: "8.Nd2", note: "Essential move order! Keeps f3 supported so 9...Bxf3 never doubles White's pawns." },
+                { uci: "e7e6", san: "8...e6", note: "Opening the f8-bishop." },
+                { uci: "g1f3", san: "9.Ngf3", note: "Challenging the g4-bishop and preparing O-O." },
+                { uci: "g4f3", san: "9...Bxf3", note: "Black trades to ease pressure on e5." },
+                { uci: "d2f3", san: "10.Nxf3", note: "White grabs the bishop pair cleanly!" },
+                { uci: "f8d6", san: "10...Bd6", note: "Black challenges White's f4-bishop." },
+                { uci: "f4d6", san: "11.Bxd6", note: "Clean trade." },
+                { uci: "d7d6", san: "11...Qxd6", note: "Queen recaptures (note: 12.Qxb7? Rb8 gives Black too much counterplay—skip the pawn grab!)." },
+                { uci: "e1g1", san: "12.O-O", note: "Safe king." },
+                { uci: "e8g8", san: "12...O-O", note: "Black castles." },
+                { uci: "a1e1", san: "13.Rae1", note: "White enjoys a lasting risk-free edge: strong d3-bishop, e5 control, and Ne5 coming next!", arrows: [["f3","e5","green"], ["d3","b1","amber"]] }
+              ]
+            },
+            {
+              label: "Punishing 7...Na5?",
+              defaultStep: 14,
+              moves: [
+                ...P_EXCH_MAIN,
+                { uci: "c8g4", san: "6...Bg4", note: "Black plays the main line." },
+                { uci: "d1b3", san: "7.Qb3!", note: "Attacking b7." },
+                { uci: "c6a5", san: "7...Na5?", note: "Common club mistake! Trying to chase the queen puts Black's knight offside on the rim." },
+                { uci: "b3a4", san: "8.Qa4+", note: "Winning a tempo with check!", arrows: [["a4","e8","green"], ["a4","a5","green"]] },
+                { uci: "g4d7", san: "8...Bd7", note: "Black must retreat the bishop to block." },
+                { uci: "a4c2", san: "9.Qc2!", note: "The queen retreats to an ideal battery square with Bd3 aiming straight at h7!", arrows: [["c2","h7","green"], ["d3","h7","green"]] },
+                { uci: "e7e6", san: "9...e6", note: "Black develops." },
+                { uci: "g1f3", san: "10.Nf3", note: "Smooth development." },
+                { uci: "a8c8", san: "10...Rc8", note: "Black tries to activate the rook." },
+                { uci: "e1g1", san: "11.O-O", note: "White has a dream position: Black's a5-knight is stranded while White plays Nbd2, Ne5, and attacks h7!", arrows: [["f3","e5","green"], ["b1","d2","green"]] }
+              ]
+            },
+            {
+              label: "Against 7...Qc8",
+              defaultStep: 14,
+              moves: [
+                ...P_EXCH_MAIN,
+                { uci: "c8g4", san: "6...Bg4", note: "Active bishop." },
+                { uci: "d1b3", san: "7.Qb3!", note: "Pressuring b7." },
+                { uci: "d8c8", san: "7...Qc8", note: "Passive club defense—guards b7 but disconnects Black's rooks!" },
+                { uci: "b1d2", san: "8.Nd2", note: "Smooth development." },
+                { uci: "e7e6", san: "8...e6", note: "Preparing ...Be7." },
+                { uci: "g1f3", san: "9.Ngf3", note: "Completing kingside development." },
+                { uci: "f8e7", san: "9...Be7", note: "Black prepares to castle." },
+                { uci: "e1g1", san: "10.O-O", note: "White castles." },
+                { uci: "e8g8", san: "10...O-O", note: "Black castles." },
+                { uci: "a1e1", san: "11.Rae1", note: "White is fully coordinated while Black's queen on c8 clogs the queenside; Ne5 and h3 follow with a clear edge!", arrows: [["f3","e5","green"], ["h2","h3","amber"]] }
+              ]
+            }
+          ],
+          oppIdea: "Play 6...Bg4 before ...e6 so the light-squared bishop stays active, then defend b7 with 7...Qd7 and trade pieces.",
+          mainPlans: [
+            { text: "Against 7...Qd7: play 8.Nd2 e6 9.Ngf3 (not 12.Qxb7? after ...Bd6), keeping a clean positional edge with Rae1 and Ne5.", branchIdx: 0 },
+            { text: "Punish 7...Na5? immediately with 8.Qa4+! Bd7 9.Qc2!—stranding Black's knight on a5 while building a Qc2+Bd3 battery.", branchIdx: 1 },
+            { text: "Against passive 7...Qc8: calmly develop 8.Nd2, 9.Ngf3, 10.O-O, and 11.Rae1 to exploit Black's uncoordinated rooks.", branchIdx: 2 }
+          ],
+          keyTip: "After 7.Qb3 Qd7 8.Nd2 e6 9.Ngf3 Bxf3 10.Nxf3 Bd6 11.Bxd6 Qxd6, resist the greedy pawn grab 12.Qxb7?! Rb8—Black gets way too much activity. Just castle (12.O-O) and dominate!"
+        },
+        {
+          id: "we-qc7",
+          label: "5...Qc7! (Anti-Bf4)",
+          title: "Black's Toughest Test: 5...Qc7!",
+          freq: "Critical Modern Test",
+          eco: "ECO B13",
+          branches: [
+            {
+              label: "GM Main Move: 6.h3!",
+              defaultStep: 11,
+              moves: [
+                ...P_EXCH_BD3,
+                { uci: "b8c6", san: "4...Nc6", note: "Pressuring d4." },
+                { uci: "c2c3", san: "5.c3", note: "Solidifying the center." },
+                { uci: "d8c7", san: "5...Qc7!", note: "Black's sharpest modern anti-Exchange move! Immediately stops 6.Bf4? and eyes e5.", arrows: [["c7","f4","blue"], ["e7","e5","blue"]] },
+                { uci: "h2h3", san: "6.h3!", note: "The GM recommendation! Prevents ...Bg4 cleanly without weakening f3 or e4.", arrows: [["g1","f3","green"], ["e1","g1","green"]] },
+                { uci: "g8f6", san: "6...Nf6", note: "Black develops smoothly." },
+                { uci: "g1f3", san: "7.Nf3", note: "Simple, flexible development." },
+                { uci: "g7g6", san: "7...g6", note: "Black prepares ...Bf5 and ...Bg7." },
+                { uci: "e1g1", san: "8.O-O", note: "Fast castling." },
+                { uci: "c8f5", san: "8...Bf5", note: "Black tries to trade light-squared bishops." },
+                { uci: "f1e1", san: "9.Re1!", note: "Seizing the e-file with tempo on e7/e5 before recapturing on d3!", arrows: [["e1","e7","green"]] },
+                { uci: "f5d3", san: "9...Bxd3", note: "Black trades." },
+                { uci: "d1d3", san: "10.Qxd3", note: "Queen recaptures actively." },
+                { uci: "f8g7", san: "10...Bg7", note: "Completing development." },
+                { uci: "b1d2", san: "11.Nbd2", note: "White follows with Ne5, Nf3, Bf4, or c4 with a rock-solid, dynamic position.", arrows: [["d2","f1","amber"], ["c1","f4","green"]] }
+              ]
+            },
+            {
+              label: "TRAP TO AVOID: 6.Ne2?! Bg4 7.f3?!",
+              defaultStep: 13,
+              moves: [
+                ...P_EXCH_BD3,
+                { uci: "b8c6", san: "4...Nc6", note: "Pressuring d4." },
+                { uci: "c2c3", san: "5.c3", note: "Supporting d4." },
+                { uci: "d8c7", san: "5...Qc7!", note: "Stopping 6.Bf4." },
+                { uci: "g1e2", san: "6.Ne2?!", note: "White tries to force Bf4 anyway..." },
+                { uci: "c8g4", san: "6...Bg4!", note: "Pinning the knight right away!" },
+                { uci: "f2f3", san: "7.f3?!", note: "Mistake! Trying to kick the bishop weakens the e3/g3 squares and slows castling.", arrows: [["e7","e5","red"]] },
+                { uci: "g4d7", san: "7...Bd7", note: "Bishop retreats cleanly." },
+                { uci: "c1f4", san: "8.Bf4", note: "White thinks Bf4 worked..." },
+                { uci: "e7e5", san: "8...e5!", note: "BOOM! Because f3 weakened White's kingside and delayed O-O, Black breaks open the center with advantage!", arrows: [["e5","d4","red"], ["e5","f4","red"]] },
+                { uci: "d4e5", san: "9.dxe5", note: "White captures." },
+                { uci: "c6e5", san: "9...Nxe5", note: "Black has active pieces, a target on f3/d3, and complete initiative. Play 6.h3! instead of 7.f3?!.", arrows: [["f8","d6","blue"]] }
+              ]
+            },
+            {
+              label: "Alternative: 6.Na3 / 6.Ne2 (No f3!)",
+              defaultStep: 12,
+              moves: [
+                ...P_EXCH_BD3,
+                { uci: "b8c6", san: "4...Nc6", note: "Developing." },
+                { uci: "c2c3", san: "5.c3", note: "Supporting d4." },
+                { uci: "d8c7", san: "5...Qc7!", note: "Stopping Bf4." },
+                { uci: "b1a3", san: "6.Na3!", note: "Clever positional idea! Threatens Nb5 winning tempo on the c7-queen, and reroutes Na3-c2-e3!", arrows: [["a3","b5","green"], ["a3","c2","amber"]] },
+                { uci: "a7a6", san: "6...a6", note: "Forced to stop Nb5." },
+                { uci: "a3c2", san: "7.Nc2", note: "Heading to e3 or f4 while keeping the c1-bishop's diagonal open." },
+                { uci: "g8f6", san: "7...Nf6", note: "Black develops." },
+                { uci: "g1e2", san: "8.Ne2", note: "Now Ne2 is well-supported without weakening f3!" },
+                { uci: "c8g4", san: "8...Bg4", note: "Pinning." },
+                { uci: "e1g1", san: "9.O-O", note: "Simply castle—NO 9.f3?!" },
+                { uci: "e7e6", san: "9...e6", note: "Black prepares ...Bd6." },
+                { uci: "d1e1", san: "10.Qe1", note: "Sidesteps the pin and prepares f3/Bf4 safely on White's terms!", arrows: [["c1","f4","green"], ["c2","e3","green"]] }
+              ]
+            }
+          ],
+          oppIdea: "Play 5...Qc7! before ...Nf6 to stop 6.Bf4 directly and prepare a surprise ...e5 break if White weakens f3.",
+          mainPlans: [
+            { text: "Most reliable GM response (6.h3! Nf6 7.Nf3 g6 8.O-O Bf5 9.Re1!): prevent ...Bg4 cleanly and seize the e-file.", branchIdx: 0 },
+            { text: "Avoid the #1 Exchange trap: 6.Ne2?! Bg4 7.f3?! Bd7 8.Bf4 walks straight into 8...e5! giving Black the initiative.", branchIdx: 1 },
+            { text: "Positional alternative (6.Na3! a6 7.Nc2 Nf6 8.Ne2 Bg4 9.O-O e6 10.Qe1): provoke ...a6 and reroute Nc2-e3 without weakening f3.", branchIdx: 2 }
+          ],
+          keyTip: "Whenever you see 5...Qc7! in the Exchange Caro-Kann, resist forcing Bf4 with 6.Ne2 + 7.f3?! — play calm 6.h3! (or 6.Na3!) and keep your kingside rock solid."
+        },
+        {
+          id: "we-nf6",
+          label: "4...Nf6 (Early ...Bg4)",
+          title: "Against 4...Nf6 (Early 5...Bg4 & 5...g6)",
+          freq: "Very Common",
+          eco: "ECO B13",
+          branches: [
+            {
+              label: "4...Nf6 5.c3 Bg4 6.Qb3!",
+              defaultStep: 12,
+              moves: [
+                ...P_EXCH_BD3,
+                { uci: "g8f6", san: "4...Nf6", note: "Black develops the kingside knight first." },
+                { uci: "c2c3", san: "5.c3", note: "Your reliable move order—keeping d4 ironclad." },
+                { uci: "c8g4", san: "5...Bg4", note: "Black brings the bishop out before ...Nc6." },
+                { uci: "d1b3", san: "6.Qb3!", note: "Immediate counter-punch hitting b7 while Black's b8-knight is still home!", arrows: [["b3","b7","green"]] },
+                { uci: "d8c7", san: "6...Qc7", note: "Defending b7 and eyeing f4." },
+                { uci: "g1e2", san: "7.Ne2!", note: "Notice why Ne2 works GREAT here: without ...Nc6, Black has NO ...e5 break!", arrows: [["c1","f4","green"], ["b1","d2","green"]] },
+                { uci: "e7e6", san: "7...e6", note: "Black closes the center." },
+                { uci: "c1f4", san: "8.Bf4!", note: "Hits the queen with tempo and takes full control of the diagonal!" },
+                { uci: "f8d6", san: "8...Bd6", note: "Offering the bishop trade." },
+                { uci: "f4d6", san: "9.Bxd6", note: "Clean trade." },
+                { uci: "c7d6", san: "9...Qxd6", note: "Queen recaptures." },
+                { uci: "b1d2", san: "10.Nd2", note: "Developing smoothly." },
+                { uci: "e8g8", san: "10...O-O", note: "Black castles." },
+                { uci: "e1g1", san: "11.O-O", note: "White keeps active pieces, b7 pressure, and easy play (Ng3 / Rfe1 / h3).", arrows: [["f1","e1","green"], ["e2","g3","amber"]] }
+              ]
+            },
+            {
+              label: "4...Nf6 5.c3 Nc6 (Transpose)",
+              defaultStep: 12,
+              moves: [
+                ...P_EXCH_BD3,
+                { uci: "g8f6", san: "4...Nf6", note: "Developing the knight first." },
+                { uci: "c2c3", san: "5.c3", note: "Solidifying d4." },
+                { uci: "b8c6", san: "5...Nc6", note: "Transposes straight into the 4...Nc6 5.c3 Nf6 main line!" },
+                { uci: "c1f4", san: "6.Bf4", note: "Seizing the h2-b8 diagonal." },
+                { uci: "c8g4", san: "6...Bg4", note: "Active bishop." },
+                { uci: "d1b3", san: "7.Qb3!", note: "Hitting b7 immediately." },
+                { uci: "d8d7", san: "7...Qd7", note: "Defending b7." },
+                { uci: "b1d2", san: "8.Nd2", note: "Smooth development." },
+                { uci: "e7e6", san: "8...e6", note: "Preparing ...Be7/Bd6." },
+                { uci: "g1f3", san: "9.Ngf3", note: "Back in your exact main-line territory with O-O, Rae1, and Ne5!", arrows: [["e1","g1","green"], ["f3","e5","amber"]] }
+              ]
+            },
+            {
+              label: "4...Nf6 5.c3 g6 (6.Bf4 Bg7)",
+              defaultStep: 12,
+              moves: [
+                ...P_EXCH_BD3,
+                { uci: "g8f6", san: "4...Nf6", note: "Developing." },
+                { uci: "c2c3", san: "5.c3", note: "Supporting d4." },
+                { uci: "g7g6", san: "5...g6", note: "Black aims for ...Bg7 and ...Bf5." },
+                { uci: "c1f4", san: "6.Bf4", note: "Controlling e5 and preventing easy ...Bf5." },
+                { uci: "f8g7", san: "6...Bg7", note: "Fianchetto." },
+                { uci: "b1d2", san: "7.Nd2", note: "Flexible development." },
+                { uci: "b8c6", san: "7...Nc6", note: "Developing." },
+                { uci: "g1f3", san: "8.Ngf3", note: "Harmonious setup." },
+                { uci: "e8g8", san: "8...O-O", note: "Black castles." },
+                { uci: "e1g1", san: "9.O-O", note: "White castles." },
+                { uci: "c8f5", san: "9...Bf5?!", note: "If Black tries to force the bishop trade anyway..." },
+                { uci: "d3f5", san: "10.Bxf5!", note: "Shatters Black's kingside pawn structure!", arrows: [["f5","g6","green"]] },
+                { uci: "g6f5", san: "10...gxf5", note: "Black has weak f5/h7 pawns and exposed king—White attacks with Re1, Ne5, and Qf3/Qh5!", arrows: [["f3","e5","green"], ["d1","f3","amber"]] }
+              ]
+            }
+          ],
+          oppIdea: "Develop kingside pieces quickly with 4...Nf6 and try either 5...Bg4 before ...Nc6 or a ...g6 + ...Bg7 fianchetto.",
+          mainPlans: [
+            { text: "Meet early 5...Bg4 instantly with 6.Qb3! Qc7 7.Ne2! e6 8.Bf4!—winning tempo on Black's queen and taking full initiative.", branchIdx: 0 },
+            { text: "If Black plays 5...Nc6: simply follow with 6.Bf4 Bg4 7.Qb3 Qd7 8.Nd2 e6 9.Ngf3 right back into your main line.", branchIdx: 1 },
+            { text: "Against 5...g6: develop 6.Bf4, 7.Nd2, 8.Ngf3, 9.O-O, and punish 9...Bf5?! with 10.Bxf5 gxf5 wrecking Black's kingside.", branchIdx: 2 }
+          ],
+          keyTip: "Always play 5.c3 before Nf3! Keeping g1-e2 and Qb3 available lets you punish early 5...Bg4 with 6.Qb3! and keeps your d4-pawn rock solid."
+        },
+        {
+          id: "we-club",
+          label: "...g6 & Quiet Club Lines",
+          title: "Handling ...g6, Passive 4...e6, and Early ...Bd6",
+          freq: "Club Favorites",
+          eco: "ECO B13",
+          branches: [
+            {
+              label: "4...Nc6 5.c3 Nf6 6.Bf4 g6",
+              defaultStep: 12,
+              moves: [
+                ...P_EXCH_MAIN,
+                { uci: "g7g6", san: "6...g6", note: "Black fianchettoes to fight for the h8-a1 diagonal." },
+                { uci: "b1d2", san: "7.Nd2", note: "Flexible development keeping c3 solid." },
+                { uci: "f8g7", san: "7...Bg7", note: "Completing the fianchetto." },
+                { uci: "g1f3", san: "8.Ngf3", note: "Preparing O-O and Re1." },
+                { uci: "e8g8", san: "8...O-O", note: "Black castles." },
+                { uci: "e1g1", san: "9.O-O", note: "White castles." },
+                { uci: "f6h5", san: "9...Nh5", note: "Black tries to hunt the f4-bishop." },
+                { uci: "f4g5", san: "10.Bg5!", note: "Stay active! Provoke a kingside weakening before retreating.", arrows: [["g5","e7","green"]] },
+                { uci: "h7h6", san: "10...h6", note: "Black creates a hook on g6/h6." },
+                { uci: "g5e3", san: "11.Be3", note: "Safe, active bishop! White follows with Re1, Qc2, and targets the loosened h6/g6 kingside.", arrows: [["f1","e1","green"], ["d1","c2","amber"]] }
+              ]
+            },
+            {
+              label: "Passive 4...e6 (Locked c8-Bishop)",
+              defaultStep: 10,
+              moves: [
+                ...P_EXCH_BD3,
+                { uci: "e7e6", san: "4...e6?!", note: "Club inaccuracy—Black locks the c8-bishop inside the pawn chain for free!" },
+                { uci: "g1f3", san: "5.Nf3", note: "Smooth development." },
+                { uci: "b8c6", san: "5...Nc6", note: "Developing." },
+                { uci: "c2c3", san: "6.c3", note: "Supporting d4." },
+                { uci: "f8d6", san: "6...Bd6", note: "Developing the dark-squared bishop." },
+                { uci: "e1g1", san: "7.O-O", note: "Fast castling." },
+                { uci: "g8e7", san: "7...Nge7", note: "Black aims for ...O-O and ...f6." },
+                { uci: "f1e1", san: "8.Re1", note: "Controlling the e-file and freeing f1 for Nbd2-f1-g3!" },
+                { uci: "e8g8", san: "8...O-O", note: "Black castles." },
+                { uci: "b1d2", san: "9.Nbd2", note: "Dream position: reroute Nd2-f1-g3, plant Ne5, and launch a pure kingside attack while Black's c8-bishop sleeps!", arrows: [["d2","f1","green"], ["f3","e5","green"]] }
+              ]
+            },
+            {
+              label: "Early 4...Nc6 5.c3 e6 6.Bf4 Bd6",
+              defaultStep: 12,
+              moves: [
+                ...P_EXCH_BD3,
+                { uci: "b8c6", san: "4...Nc6", note: "Pressuring d4." },
+                { uci: "c2c3", san: "5.c3", note: "Supporting d4." },
+                { uci: "e7e6", san: "5...e6", note: "Black closes in the c8-bishop." },
+                { uci: "c1f4", san: "6.Bf4", note: "Seizing the diagonal." },
+                { uci: "f8d6", san: "6...Bd6", note: "Offering an early trade of dark-squared bishops." },
+                { uci: "f4d6", san: "7.Bxd6", note: "Happily accept—this leaves you with the good light-squared bishop vs. Black's bad c8-bishop!" },
+                { uci: "d8d6", san: "7...Qxd6", note: "Queen recaptures." },
+                { uci: "g1f3", san: "8.Nf3", note: "Developing." },
+                { uci: "g8e7", san: "8...Nge7", note: "Preparing ...O-O and ...f6." },
+                { uci: "e1g1", san: "9.O-O", note: "White castles." },
+                { uci: "e8g8", san: "9...O-O", note: "Black castles." },
+                { uci: "f1e1", san: "10.Re1", note: "Classic Exchange mastery: plant Ne5, bring Nbd2, and enjoy a huge dark-square + kingside initiative!", arrows: [["f3","e5","green"], ["b1","d2","amber"]] }
+              ]
+            }
+          ],
+          oppIdea: "Play quietly with ...g6 or ...e6, hoping to castle fast and avoid White's 7.Qb3 pressure.",
+          mainPlans: [
+            { text: "Against 6...g6: develop 7.Nd2, 8.Ngf3, 9.O-O, and meet 9...Nh5 with 10.Bg5! h6 11.Be3 to create a kingside target.", branchIdx: 0 },
+            { text: "Punish passive 4...e6?! with 5.Nf3, 6.c3, 7.O-O, 8.Re1, and 9.Nbd2—swinging Nd2-f1-g3 and Ne5 toward Black's king.", branchIdx: 1 },
+            { text: "Against 5...e6 6.Bf4 Bd6: trade 7.Bxd6 Qxd6—you keep the good light-squared bishop while Black's c8-bishop stays locked behind e6!", branchIdx: 2 }
+          ],
+          keyTip: "Whenever Black plays ...e6 before developing the c8-bishop, celebrate! That turns the Exchange Caro-Kann into a better French Defense for White with zero central tension."
+        }
+      ],
+      white_fantasy: [
         {
           id: "w-start",
           label: "3.f3 Core Idea",
@@ -1096,75 +1475,209 @@
       ],
       black: [
         {
-          id: "b-advance",
-          label: "Advance (3.e5)",
-          title: "Black vs. Advance Variation (3.e5)",
+          id: "b-advance-main",
+          label: "Advance: Short & 4.Bd3",
+          title: "Black vs. Advance (3...Bf5 + Fast ...c5!): Positional Lines",
           freq: "Most Popular",
           eco: "ECO B12",
           branches: [
             {
-              label: "3...Bf5 (Classical Main Line)",
+              label: "Short System: 4.Nf3 e6 5.Be2 c5! (6.Be3)",
               defaultStep: 10,
               moves: [
                 ...P_CARO,
                 { uci: "e4e5", san: "3.e5", note: "White grabs kingside space and fixes the center." },
-                { uci: "c8f5", san: "3...Bf5!", note: "The whole point of 1...c6! Black frees the light-squared bishop BEFORE locking it in with ...e6.", arrows: [["f5","c2","green"], ["e7","e6","green"]] },
-                { uci: "g1f3", san: "4.Nf3", note: "The Short System—White's most solid and positional continuation." },
-                { uci: "e7e6", san: "4...e6", note: "Solidifying the center and opening the dark-squared bishop." },
+                { uci: "c8f5", san: "3...Bf5!", note: "Your repertoire move! Free the light-squared bishop BEFORE locking it in with ...e6.", arrows: [["f5","c2","green"], ["e7","e6","green"]] },
+                { uci: "g1f3", san: "4.Nf3", note: "The Short System—White's most solid and popular continuation." },
+                { uci: "e7e6", san: "4...e6", note: "Solidifies d5 and opens the f8-bishop." },
                 { uci: "f1e2", san: "5.Be2", note: "Preparing O-O smoothly." },
-                { uci: "c6c5", san: "5...c5!", note: "The signature Caro-Kann counterstrike—immediately undermining the base of White's d4-e5 chain!", arrows: [["c5","d4","green"], ["b8","c6","green"]] },
-                { uci: "c1e3", san: "6.Be3", note: "Defending d4 and developing." },
-                { uci: "c5d4", san: "6...cxd4", note: "Opening the c-file for Black's pieces." },
-                { uci: "f3d4", san: "7.Nxd4", note: "White recaptures with the knight, hitting f5." },
-                { uci: "g8e7", san: "7...Ne7", note: "Flexible knight placement—ready to jump to c6 or g6 and contest d4." },
+                { uci: "c6c5", san: "5...c5!", note: "Strike d4 IMMEDIATELY! Undermining the base of White's pawn chain right on move 5.", arrows: [["c5","d4","green"], ["b8","c6","green"]] },
+                { uci: "c1e3", san: "6.Be3", note: "White defends d4 with the bishop." },
+                { uci: "c5d4", san: "6...cxd4", note: "Opening the c-file right away for Black's rook and pieces." },
+                { uci: "f3d4", san: "7.Nxd4", note: "White recaptures with tempo on f5." },
+                { uci: "g8e7", san: "7...Ne7", note: "Flexible knight—supports ...Nbc6 or hops to g6 to pressure e5." },
                 { uci: "e1g1", san: "8.O-O", note: "White castles." },
-                { uci: "b8c6", san: "8...Nbc6", note: "Active, rock-solid equality—Black challenges d4 and e5 effortlessly!", arrows: [["c6","d4","green"], ["c6","e5","amber"]] }
+                { uci: "b8c6", san: "8...Nbc6", note: "Rock-solid, active equality—Black hammers both d4 and e5 effortlessly!", arrows: [["c6","d4","green"], ["c6","e5","amber"]] }
               ]
             },
             {
-              label: "3...c5! (Botvinnik-Carls Strike)",
+              label: "Short System: 6.O-O Nc6 7.c3",
               defaultStep: 10,
               moves: [
                 ...P_CARO,
-                { uci: "e4e5", san: "3.e5", note: "White pushes for space." },
-                { uci: "c6c5", san: "3...c5!", note: "Immediate counterattack on d4! Sidesteps the 4.h4 Tal Attack completely.", arrows: [["c5","d4","green"], ["b8","c6","green"]] },
-                { uci: "c2c3", san: "4.c3", note: "Most common club reply—supporting d4." },
-                { uci: "b8c6", san: "4...Nc6", note: "Developing with instant pressure on d4." },
-                { uci: "g1f3", san: "5.Nf3", note: "Reinforcing d4." },
-                { uci: "c8g4", san: "5...Bg4!", note: "Pinning the defender of d4 BEFORE playing ...e6!", arrows: [["g4","f3","green"], ["f3","d4","amber"]] },
-                { uci: "f1e2", san: "6.Be2", note: "Breaking the pin." },
-                { uci: "e7e6", san: "6...e6", note: "Completing the rock-solid pawn shell." },
-                { uci: "e1g1", san: "7.O-O", note: "White castles." },
-                { uci: "c5d4", san: "7...cxd4", note: "Opening the c-file." },
+                { uci: "e4e5", san: "3.e5", note: "Advance Variation." },
+                { uci: "c8f5", san: "3...Bf5!", note: "Developing outside the chain." },
+                { uci: "g1f3", san: "4.Nf3", note: "Short System." },
+                { uci: "e7e6", san: "4...e6", note: "Solid center." },
+                { uci: "f1e2", san: "5.Be2", note: "Preparing castling." },
+                { uci: "c6c5", san: "5...c5!", note: "Immediate counterstrike at d4!", arrows: [["c5","d4","green"]] },
+                { uci: "e1g1", san: "6.O-O", note: "White castles first." },
+                { uci: "b8c6", san: "6...Nc6", note: "Adding instant pressure to d4." },
+                { uci: "c2c3", san: "7.c3", note: "White reinforces the center." },
+                { uci: "c5d4", san: "7...cxd4", note: "Opening the c-file cleanly." },
                 { uci: "c3d4", san: "8.cxd4", note: "White recaptures." },
-                { uci: "g8e7", san: "8...Nge7", note: "Heading to f5 to pile onto d4! Super easy plan for Black.", arrows: [["e7","f5","green"], ["f5","d4","green"]] }
+                { uci: "g8e7", san: "8...Nge7", note: "Heading to f5 (or c8-b6) to pile onto d4." },
+                { uci: "b1c3", san: "9.Nc3", note: "White develops." },
+                { uci: "f5g4", san: "9...Bg4", note: "Adding pressure on f3/d4 before ...Nf5 and ...Be7—dream Advance play for Black!", arrows: [["e7","f5","green"], ["g4","f3","amber"]] }
               ]
             },
             {
-              label: "Tal Attack Trap: 4.h4 h5!",
+              label: "Club Favorite: 4.Bd3 Bxd3 5.Qxd3 c5!",
+              defaultStep: 12,
+              moves: [
+                ...P_CARO,
+                { uci: "e4e5", san: "3.e5", note: "Advance Variation." },
+                { uci: "c8f5", san: "3...Bf5!", note: "Bishop outside the chain." },
+                { uci: "f1d3", san: "4.Bd3", note: "Very common at club level—White offers an early trade of light-squared bishops." },
+                { uci: "f5d3", san: "4...Bxd3", note: "Happily accept! Trading your 'problem' bishop leaves zero bad pieces." },
+                { uci: "d1d3", san: "5.Qxd3", note: "White recaptures." },
+                { uci: "e7e6", san: "5...e6", note: "Solidifying d5 before pushing ...c5." },
+                { uci: "g1f3", san: "6.Nf3", note: "White develops." },
+                { uci: "c6c5", san: "6...c5!", note: "Right on schedule! Immediate strike at White's d4-pawn.", arrows: [["c5","d4","green"], ["d8","b6","green"]] },
+                { uci: "c2c3", san: "7.c3", note: "Supporting d4." },
+                { uci: "b8c6", san: "7...Nc6", note: "Pressuring d4." },
+                { uci: "e1g1", san: "8.O-O", note: "White castles." },
+                { uci: "d8b6", san: "8...Qb6!", note: "Classic Caro-Kann battery: ...Qb6, ...cxd4, ...Nge7-f5 puts huge pressure on d4 and b2!", arrows: [["b6","d4","green"], ["b6","b2","amber"]] }
+              ]
+            },
+            {
+              label: "Slow 4.c3 e6 5.Nf3 c5!",
+              defaultStep: 10,
+              moves: [
+                ...P_CARO,
+                { uci: "e4e5", san: "3.e5", note: "Advance Variation." },
+                { uci: "c8f5", san: "3...Bf5!", note: "Developing the bishop first." },
+                { uci: "c2c3", san: "4.c3", note: "Slow club move—gives Black a completely free hand to organize ...c5!" },
+                { uci: "e7e6", san: "4...e6", note: "Locking down d5." },
+                { uci: "g1f3", san: "5.Nf3", note: "Developing." },
+                { uci: "c6c5", san: "5...c5!", note: "Immediate counterattack at the base of the pawn chain!", arrows: [["c5","d4","green"]] },
+                { uci: "f1e2", san: "6.Be2", note: "Preparing castling." },
+                { uci: "b8c6", san: "6...Nc6", note: "Pressuring d4." },
+                { uci: "e1g1", san: "7.O-O", note: "White castles." },
+                { uci: "d8b6", san: "7...Qb6", note: "Piling onto d4 and b2! Note: 8.dxc5 Bxc5 leaves Black with super active pieces and easy equality.", arrows: [["b6","d4","green"], ["f8","c5","amber"]] },
+                { uci: "d4c5", san: "8.dxc5", note: "If White releases the tension..." },
+                { uci: "f8c5", san: "8...Bxc5", note: "Black develops with tempo on f2 and follows with ...Nge7 and ...O-O with an ideal game!", arrows: [["c5","f2","green"], ["g8","e7","green"]] }
+              ]
+            }
+          ],
+          oppIdea: "Grab space with 3.e5 and play solidly (Short System 4.Nf3, 4.Bd3, or 4.c3), hoping Black plays passively and stays cramped.",
+          mainPlans: [
+            { text: "Against the Short System (4.Nf3 e6 5.Be2): fire 5...c5! immediately—against 6.Be3, play 6...cxd4 7.Nxd4 Ne7 8.O-O Nbc6.", branchIdx: 0 },
+            { text: "Against 6.O-O Nc6 7.c3: open the c-file (7...cxd4 8.cxd4) and route 8...Nge7-f5 + ...Bg4 to hammer d4.", branchIdx: 1 },
+            { text: "Against 4.Bd3: happily trade 4...Bxd3 5.Qxd3 e6, then hit back with 6...c5!, 7...Nc6, and 8...Qb6!.", branchIdx: 2 },
+            { text: "Against slow 4.c3: punish the quiet move order with 4...e6 5.Nf3 c5! 6.Be2 Nc6 7.O-O Qb6 piling onto d4.", branchIdx: 3 }
+          ],
+          keyTip: "Your golden Advance mantra after 3...Bf5: play ...e6, then break with ...c5! as fast as possible before White consolidates with Na3-c2 or Be3 + Nbd2."
+        },
+        {
+          id: "b-advance-sharp",
+          label: "Advance: Sharp (4.h4 & 5.g4)",
+          title: "Black vs. Sharp Advance Attacks (Shirov 5.g4 & Tal 4.h4)",
+          freq: "Aggressive Club Tests",
+          eco: "ECO B12",
+          branches: [
+            {
+              label: "Shirov / Bayonet: 4.Nc3 e6 5.g4 Bg6 6.Nge2 c5!",
+              defaultStep: 12,
+              moves: [
+                ...P_CARO,
+                { uci: "e4e5", san: "3.e5", note: "Advance Variation." },
+                { uci: "c8f5", san: "3...Bf5!", note: "Getting the bishop out." },
+                { uci: "b1c3", san: "4.Nc3", note: "The Shirov / Van der Wiel Attack—preparing a violent kingside pawn storm!" },
+                { uci: "e7e6", san: "4...e6", note: "Solidifying the center." },
+                { uci: "g2g4", san: "5.g4!", note: "Attacking the bishop immediately to gain kingside space.", arrows: [["g4","f5","red"], ["g1","e2","blue"]] },
+                { uci: "f5g6", san: "5...Bg6", note: "Staying on the active h7-b1 diagonal." },
+                { uci: "g1e2", san: "6.Nge2", note: "Preparing Nf4 and h4-h5 to hunt the bishop!" },
+                { uci: "c6c5", san: "6...c5!", note: "THE essential counterstrike! Meet a flank attack in the center immediately!", arrows: [["c5","d4","green"], ["h7","h5","green"]] },
+                { uci: "h2h4", san: "7.h4", note: "Threatening 8.h5 trapping the bishop." },
+                { uci: "h7h5", san: "7...h5!", note: "Creates h7 Luft and blunts White's storm (if 8.g5, the kingside locks up while Black destroys d4!).", arrows: [["g6","h7","green"]] },
+                { uci: "e2f4", san: "8.Nf4", note: "Hitting g6 and h5." },
+                { uci: "g6h7", san: "8...Bh7", note: "Bishop escapes cleanly to h7!" },
+                { uci: "f4h5", san: "9.Nxh5", note: "White grabs h5, leaving d4 under massive fire." },
+                { uci: "b8c6", san: "9...Nc6", note: "Black attacks d4 with ...cxd4, ...Qb6, and ...Nge7—White's kingside is overextended and Black has great counterplay!", arrows: [["c6","d4","green"], ["c5","d4","green"]] }
+              ]
+            },
+            {
+              label: "Tal Attack: 4.h4 h5! (+ Fast ...c5!)",
               defaultStep: 8,
               moves: [
                 ...P_CARO,
                 { uci: "e4e5", san: "3.e5", note: "Advance Variation." },
-                { uci: "c8f5", san: "3...Bf5", note: "Developing the bishop outside the chain." },
-                { uci: "h2h4", san: "4.h4!", note: "The Tal Variation—threatening 5.g4 Be4 6.f3 Bg6 7.h5 to TRAP Black's bishop!", arrows: [["g2","g4","red"], ["h4","h5","red"]] },
-                { uci: "h7h5", san: "4...h5!", note: "Must-know survival move! Physically stops g4 and creates h7/g6 breathing room (4...h6 also works; NEVER play 4...e6??).", arrows: [["h5","g4","green"]] },
+                { uci: "c8f5", san: "3...Bf5", note: "Developing the bishop." },
+                { uci: "h2h4", san: "4.h4!", note: "The Tal Variation—threatening 5.g4 Be4 6.f3 Bg6 7.h5 trapping the bishop!", arrows: [["g2","g4","red"], ["h4","h5","red"]] },
+                { uci: "h7h5", san: "4...h5!", note: "Must-know survival move! Physically stops g4 and secures the bishop's escape (4...h6 also works).", arrows: [["h5","g4","green"]] },
                 { uci: "f1d3", san: "5.Bd3", note: "White offers to trade the active bishop." },
                 { uci: "f5d3", san: "5...Bxd3", note: "Black happily trades off the light-squared bishop." },
                 { uci: "d1d3", san: "6.Qxd3", note: "White recaptures." },
-                { uci: "e7e6", san: "6...e6", note: "Solidifying d5 now that the bishop is safely traded." },
+                { uci: "e7e6", san: "6...e6", note: "Solidifying d5." },
                 { uci: "c1g5", san: "7.Bg5", note: "White develops with tempo on the queen." },
-                { uci: "d8b6", san: "7...Qb6!", note: "Counterattacking b2 and preparing ...c5—Black is completely fine!", arrows: [["b6","b2","green"], ["c6","c5","green"]] }
+                { uci: "d8b6", san: "7...Qb6!", note: "Counterattacking b2 right away!" },
+                { uci: "b1d2", san: "8.Nd2", note: "Defending b2 indirectly." },
+                { uci: "c6c5", san: "8...c5!", note: "Right on cue! Black blows open White's center with ...Nc6 and ...cxd4 next.", arrows: [["c5","d4","green"], ["b6","b2","amber"]] }
+              ]
+            },
+            {
+              label: "Tal Attack: 5.Bg5 Qb6 (Move Order)",
+              defaultStep: 10,
+              moves: [
+                ...P_CARO,
+                { uci: "e4e5", san: "3.e5", note: "Advance Variation." },
+                { uci: "c8f5", san: "3...Bf5", note: "Developing outside the chain." },
+                { uci: "h2h4", san: "4.h4!", note: "Tal Attack." },
+                { uci: "h7h5", san: "4...h5!", note: "Mandatory stop to g4!" },
+                { uci: "c1g5", san: "5.Bg5", note: "Active move order attacking e7 and d8." },
+                { uci: "d8b6", san: "5...Qb6!", note: "Immediate counterplay on b2 (avoid getting passive with ...f6?).", arrows: [["b6","b2","green"]] },
+                { uci: "f1d3", san: "6.Bd3", note: "White offers a pawn/bishop trade." },
+                { uci: "f5d3", san: "6...Bxd3", note: "Practical choice: skip the wild 6...Qxb2? tactics and trade cleanly first!" },
+                { uci: "d1d3", san: "7.Qxd3", note: "White recaptures." },
+                { uci: "e7e6", san: "7...e6", note: "Solid center." },
+                { uci: "b1d2", san: "8.Nd2", note: "Developing." },
+                { uci: "c6c5", san: "8...c5!", note: "Thematic ...c5 strike! Black has an awesome, easy-to-play game.", arrows: [["c5","d4","green"], ["b8","c6","green"]] }
+              ]
+            },
+            {
+              label: "TRAP TO AVOID: 4.h4 e6? (Bishop Trapped!)",
+              defaultStep: 12,
+              moves: [
+                ...P_CARO,
+                { uci: "e4e5", san: "3.e5", note: "Advance Variation." },
+                { uci: "c8f5", san: "3...Bf5", note: "Developing the bishop." },
+                { uci: "h2h4", san: "4.h4!", note: "Tal Attack warning!" },
+                { uci: "e7e6", san: "4...e6??", note: "FATAL AUTOPILOT BLUNDER! Failing to play 4...h5! or 4...h6 loses the f5-bishop on the spot!", arrows: [["g2","g4","red"]] },
+                { uci: "g2g4", san: "5.g4!", note: "Attacking the bishop with no safe retreat." },
+                { uci: "f5e4", san: "5...Be4", note: "Trying to stay active..." },
+                { uci: "f2f3", san: "6.f3!", note: "Forcing the bishop back to g6." },
+                { uci: "e4g6", san: "6...Bg6", note: "Nowhere left to run." },
+                { uci: "h4h5", san: "7.h5!", note: "TRAPPED!! Black's light-squared bishop has ZERO squares. Always play 4...h5! against 4.h4!", arrows: [["h5","g6","red"]] }
+              ]
+            },
+            {
+              label: "Bonus Option: Immediate 3...c5! vs 4.dxc5",
+              defaultStep: 10,
+              moves: [
+                ...P_CARO,
+                { uci: "e4e5", san: "3.e5", note: "Advance Variation." },
+                { uci: "c6c5", san: "3...c5!", note: "Botvinnik-Carls alternative—striking d4 on move 3 to sidestep 4.h4 and 4.Nc3/5.g4 completely!", arrows: [["c5","d4","green"]] },
+                { uci: "d4c5", san: "4.dxc5", note: "White's sharpest test—grabbing the pawn." },
+                { uci: "e7e6", san: "4...e6!", note: "Calmly preparing ...Bxc5 to win the pawn back with effortless development." },
+                { uci: "g1f3", san: "5.Nf3", note: "White develops (if 5.b4?! a5! shatters White's queenside)." },
+                { uci: "f8c5", san: "5...Bxc5", note: "Recovering the pawn cleanly." },
+                { uci: "f1d3", san: "6.Bd3", note: "White develops." },
+                { uci: "g8e7", san: "6...Ne7", note: "Heading to g6 to attack e5!" },
+                { uci: "e1g1", san: "7.O-O", note: "White castles." },
+                { uci: "b8c6", san: "7...Nc6", note: "Active pressure on e5 with ...Ng6 next—super practical surprise weapon!", arrows: [["e7","g6","green"], ["c6","e5","green"]] }
               ]
             }
           ],
-          oppIdea: "Grab kingside space with 3.e5 and either restrict Black slowly (Short System 4.Nf3) or hunt Black's f5-bishop (Tal Variation 4.h4).",
+          oppIdea: "Launch an immediate kingside pawn storm (Shirov 4.Nc3 + 5.g4 or Tal 4.h4) to trap or harass your f5-bishop before you break with ...c5.",
           mainPlans: [
-            { text: "Classical 3...Bf5 4.Nf3 e6 5.Be2 c5!: free the bishop first, then attack the d4 base with ...c5, ...Ne7, and ...Nbc6.", branchIdx: 0 },
-            { text: "Direct 3...c5! (Botvinnik-Carls): strike d4 immediately, pin with ...Bg4, and reroute ...Nge7-f5 to target d4.", branchIdx: 1 },
-            { text: "Meet the dangerous Tal Attack (4.h4!) instantly with 4...h5! (or 4...h6)—never fall for 4...e6? 5.g4 Be4 6.f3 Bg6 7.h5!", branchIdx: 2 }
+            { text: "Against the Shirov / Bayonet (4.Nc3 e6 5.g4 Bg6 6.Nge2): counterattack the center IMMEDIATELY with 6...c5! 7.h4 h5! 8.Nf4 Bh7.", branchIdx: 0 },
+            { text: "Against the Tal Attack (4.h4): play 4...h5! first, trade on d3, then fire 7...Qb6! and 8...c5! right on schedule.", branchIdx: 1 },
+            { text: "Against 4.h4 h5 5.Bg5: play 5...Qb6! and trade 6...Bxd3 7.Qxd3 e6 8.Nd2 c5! cleanly (skipping risky 6...Qxb2? grabs).", branchIdx: 2 },
+            { text: "Memorize the 4.h4 e6?? 5.g4 Be4 6.f3 Bg6 7.h5 bishop trap so you never forget 4...h5!.", branchIdx: 3 },
+            { text: "Bonus: if you ever want to dodge 4.h4 and 5.g4 altogether, immediate 3...c5! handles 4.dxc5 cleanly via 4...e6 5.Nf3 Bxc5.", branchIdx: 4 }
           ],
-          keyTip: "Always make air for the f5-bishop against 4.h4! Playing 4...h5! stops White's entire kingside trap cold and gives Black an easy ...c5 + ...Qb6 counterattack."
+          keyTip: "Whenever White throws flank pawns (4.h4 or 4.Nc3 + 5.g4) at your f5-bishop, remember the two-step recipe: (1) secure your bishop with ...h5!, and (2) blast open the center with ...c5!."
         },
         {
           id: "b-classical",
@@ -1526,10 +2039,10 @@
     };
 
     const state = {
-      section: "white",
+      section: "white_exchange",
       lineIdx: 0,
       branchIdx: 0,
-      step: 5,
+      step: 7,
       flipped: false,
       showArrows: true
     };
@@ -1665,7 +2178,7 @@
     }
 
     function renderAll() {
-      ["white", "black", "compare"].forEach(sec => {
+      ["white_exchange", "white_fantasy", "black", "compare"].forEach(sec => {
         document.getElementById("tab-" + sec).classList.toggle("active", state.section === sec);
       });
 

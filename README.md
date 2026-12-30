@@ -6,14 +6,14 @@ Personal chess opening study hub with interactive move-by-move board tools, illu
 
 - **[Open Chess Opening Study Hub →](https://uncleskid.github.io/chess/)** *(all openings, filters, and downloads)*
 - **[Sicilian Defense: Alapin & Delayed Alapin Interactive Guide →](https://uncleskid.github.io/chess/openings/sicilian-alapin/)** *(10 tabs, 29 step-through lines)*
-- **[Caro-Kann Defense & Fantasy Variation Interactive Guide →](https://uncleskid.github.io/chess/openings/caro-kann/)** *(11 tabs, 34 step-through lines, White & Black perspectives)*
+- **[Caro-Kann Defense: Exchange (`4.Bd3`), Fantasy & Black Interactive Guide →](https://uncleskid.github.io/chess/openings/caro-kann/)** *(17 tabs, 55 step-through lines, White & Black perspectives)*
 
 ## Openings Index
 
 | Opening | Perspective | Interactive Board Tool | Illustrated Notes | Importable PGN |
 | --- | --- | --- | --- | --- |
 | **Sicilian: Alapin & Delayed Alapin** (`ECO B22`) | White | [**Launch Interactive Guide →**](https://uncleskid.github.io/chess/openings/sicilian-alapin/) | [`01-common-black-responses.md`](openings/sicilian-alapin/01-common-black-responses.md) | [`alapin-responses.pgn`](openings/sicilian-alapin/alapin-responses.pgn) |
-| **Caro-Kann Defense & Fantasy Variation** (`ECO B10–B19`) | White & Black | [**Launch Interactive Guide →**](https://uncleskid.github.io/chess/openings/caro-kann/) | [`01-fantasy-and-caro-kann-guide.md`](openings/caro-kann/01-fantasy-and-caro-kann-guide.md) | [`caro-kann.pgn`](openings/caro-kann/caro-kann.pgn) |
+| **Caro-Kann: Exchange (`4.Bd3`), Fantasy & Black** (`ECO B10–B19`) | White & Black | [**Launch Interactive Guide →**](https://uncleskid.github.io/chess/openings/caro-kann/) | [`01-fantasy-and-caro-kann-guide.md`](openings/caro-kann/01-fantasy-and-caro-kann-guide.md) | [`caro-kann.pgn`](openings/caro-kann/caro-kann.pgn) |
 
 *(All HTML tools also work 100% offline—just clone/pull the repo and open [`index.html`](index.html) locally in any browser.)*
 
@@ -32,10 +32,10 @@ chess/
 │   │   ├── alapin-responses.pgn               # Annotated PGN for Lichess / Chess.com import
 │   │   └── diagrams/                          # Crisp SVG board diagrams
 │   └── caro-kann/
-│       ├── index.html                         # Both-perspectives interactive guide (11 tabs, 34 lines)
-│       ├── 01-fantasy-and-caro-kann-guide.md  # Illustrated Markdown guide (White Fantasy + Black Defense)
-│       ├── caro-kann.pgn                      # Annotated 11-chapter PGN for Lichess / Chess.com import
-│       └── diagrams/                          # 11 verified SVG diagrams (White & Black perspectives)
+│       ├── index.html                         # Both-perspectives interactive guide (17 tabs, 55 lines)
+│       ├── 01-fantasy-and-caro-kann-guide.md  # Illustrated Markdown guide (White 4.Bd3 & 3.f3 + Black)
+│       ├── caro-kann.pgn                      # Annotated 17-chapter PGN for Lichess / Chess.com import
+│       └── diagrams/                          # 17 verified SVG diagrams (White & Black perspectives)
 └── tools/
     └── render_boards.py                       # Verified move-to-SVG diagram generator
 ```
