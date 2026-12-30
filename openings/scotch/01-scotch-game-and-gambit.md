@@ -26,7 +26,7 @@ From move 4, you hold **two complementary weapons** in your pocket:
 | **`4...Nf6`** | Main Line #1 | Sharp central space squeeze or Four Knights | `5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4` (or `5.Nc3 Bb4`) |
 | **`4...Bc5`** | Main Line #2 | Classical tension, sharp piece play, or `O-O-O` attack | `5.Be3 Qf6 6.c3` / `5.Nxc6 Qf6 6.Qd2` / `5.Nb3 Bb6 6.Nc3` |
 | **`4...Qh4`** | Sharp counter | Gambit `e4` to strand Black's king on `d8` | `5.Nc3 Bb4 6.Be2! Qxe4 7.Nb5!` (or `5.Nb5!`) |
-| **`4...Nxd4`** | Common club reply | Free centralized queen + `O-O-O` kingside storm | `5.Qxd4 d6 6.Nc3 Nf6 7.Bf4` |
+| **`4...Nxd4`** | Most common club reply | Centralized queen + `O-O-O` storm, `9.e5!` break, or `6.e5!` traps | `5.Qxd4 d6 6.Nc3 Nf6 7.Bf4!` (or `7.Bg5! 9.e5!`) |
 | **`4...Bb4+ / d6 / Qf6`** | Sidelines | Free `c3` tempo + `Nf5!`, or smooth transpositions | `5.c3 Bc5 6.Be3 Bb6 7.Nf5!` |
 | **`3...d6 / 3...Nf6`** | Declining `3...exd4` | Queenless edge or `Bxf7+!` fork trap | `4.dxe5 dxe5 5.Qxd8+ Kxd8 6.Bc4` / `4.Bb5` |
 
@@ -72,16 +72,25 @@ From move 4, you hold **two complementary weapons** in your pocket:
 
 ---
 
-### 4. `4...Nxd4` — The Immediate Exchange
+### 4. `4...Nxd4` — Best Response (`5.Qxd4!`) & Complete Anti-`4...Nxd4` Arsenal
 
-![Scotch Exchange: 4...Nxd4 5.Qxd4](diagrams/04-scotch-4-Nxd4.svg)
+![Scotch 4...Nxd4 Best Line: 7.Bg5 & 9.e5!](diagrams/04-scotch-4-Nxd4.svg)
 
-- **Key Sequence:** `1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nxd4 5.Qxd4`
-- **Black's Idea:** Simplify early and hope for an equal symmetrical game.
-- **White's Main Plans:**
-  - **Against `5...d6`:** Play `6.Nc3 Nf6 7.Bf4 Be7 8.O-O-O O-O 9.f3` — unlike the Scandinavian, Black has no `c6`-knight to harass your centralized queen, so you castle long and storm the kingside (`g4-g5`).
-  - **Against `5...Qf6`:** Push `6.e5!` with tempo; if `6...Qb6 7.Be3 Qxd4 8.Bxd4`, White dominates the endgame with space and rapid development.
-  - **Against `5...Ne7 6.Nc3 Nc6`:** Drop back calmly to `7.Qe3`, play `8.Bd2` + `9.O-O-O`, and punish Black's three knight moves with `Qg3` + `f4`.
+- **Key Sequence:** `1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nxd4 5.Qxd4!`
+- **Why `4...Nxd4` Is a Mistake:** Unlike the Scandinavian Defense, Black has **no knight left on `c6`** to harass White's queen with tempo. White's queen dominates the entire center for free while White develops rapidly and castles `O-O-O`.
+- **Best Responses to Black's Main 5th Moves (`5...d6`, `5...Ne7`, `5...Qe7`):**
+  - **Against `5...d6` (Engine #1 Best, `+1.0`):** `6.Nc3 Nf6 7.Bf4! Be7 8.O-O-O O-O 9.f3` — controls `e5`, eyes `d6`, never gets kicked by `...h6`, and launches an unstoppable `g4-g5` / `h4-h5` kingside pawn storm. *(Avoid pushing `7.e5?` prematurely before castling!)*
+  - **Against `5...d6` (Sharp Central Break):** `6.Nc3 Nf6 7.Bg5! Be7 8.O-O-O O-O 9.e5! dxe5 10.Qxe5 Bd6 11.Bxf6 Qxf6 12.Qxf6 gxf6` — blasts open the `d`-file with `Rd1` already on it and ruins Black's kingside pawns (`11...Bxe5?? 12.Bxd8` wins a full piece!).
+  - **Against `5...Ne7` (Sharpest Counter):** `6.Bc4! Nc6 7.Qd5!` — threatens `8.Qxf7#` immediately, stealing back the tempo (`7...Qf6 8.Nc3 Bb4 9.Bd2` + `O-O-O`). *(Or play universal `6.Nc3 Nc6 7.Qe3 Bb4 8.Bd2 O-O 9.O-O-O`.)*
+  - **Against `5...Qe7`:** `6.Nc3!` (`+1.43`) — meet `6...Qc5` with `7.Be3! Qxd4 8.Bxd4 c6 9.O-O-O`, dominating with a huge development lead.
+
+![Scotch 4...Nxd4 Trap: 5...Nf6?? 6.e5! Nh5? 7.g4!](diagrams/13-scotch-4-Nxd4-traps.svg)
+
+- **Automatic `6.e5!` Punishments Against Club Blunders (`5...Nf6??` & `5...Qf6`):**
+  - **Knight Trap (`5...Nf6?? 6.e5! Nh5? 7.g4!`):** Every escape square (`f6`, `f4`, `g3`) is covered! Against `7...c5`, play `8.Qe4 g6 9.gxh5`, winning a clean piece on move 9!
+  - **Breaking the Pin (`5...Nf6?? 6.e5! Qe7 7.Be2!`):** Calmly breaks the pin, forcing the humiliating `7...Ng8 8.Nc3` (`+2.2`).
+  - **Against `5...Qf6 6.e5! Qg6`:** Play **`7.Bd3!`** (defends `c2` AND attacks `Qg6`!) — if Black grabs `7...Qxg2`, `8.Be4! Qh3 9.Nc3` wins massive tempos with a crushing lead.
+  - **Against `5...Qf6 6.e5! Qb6`:** Never initiate the trade (`6.Qxf6?` wastes your edge!) — play `7.Be3! Qxd4 8.Bxd4 d6 9.Nc3` and dominate the open board.
 
 ---
 

@@ -7,7 +7,7 @@ Personal chess opening study hub with interactive move-by-move board tools, illu
 - **[Open Chess Opening Study Hub →](https://uncleskid.github.io/chess/)** *(all openings, filters, and downloads)*
 - **[Sicilian Defense: Alapin & Delayed Alapin Interactive Guide →](https://uncleskid.github.io/chess/openings/sicilian-alapin/)** *(10 tabs, 29 step-through lines)*
 - **[Caro-Kann Defense: Exchange (`4.Bd3`), Fantasy & Black Interactive Guide →](https://uncleskid.github.io/chess/openings/caro-kann/)** *(17 tabs, 55 step-through lines, White & Black perspectives)*
-- **[Scotch Game & Scotch Gambit Interactive Guide →](https://uncleskid.github.io/chess/openings/scotch/)** *(12 tabs, 36 step-through lines, `4.Nxd4` & `4.Bc4`)*
+- **[Scotch Game & Scotch Gambit Interactive Guide →](https://uncleskid.github.io/chess/openings/scotch/)** *(13 tabs, 41 step-through lines, `4.Nxd4` & `4.Bc4`)*
 
 ## Openings Index
 
@@ -39,10 +39,10 @@ chess/
 │   │   ├── caro-kann.pgn                      # Annotated 17-chapter PGN for Lichess / Chess.com import
 │   │   └── diagrams/                          # 17 verified SVG diagrams (White & Black perspectives)
 │   └── scotch/
-│       ├── index.html                         # Self-contained interactive board guide (12 tabs, 36 lines)
+│       ├── index.html                         # Self-contained interactive board guide (13 tabs, 41 lines)
 │       ├── 01-scotch-game-and-gambit.md       # Illustrated Markdown guide (4.Nxd4 & 4.Bc4)
-│       ├── scotch-repertoire.pgn              # Annotated 12-chapter PGN for Lichess / Chess.com import
-│       └── diagrams/                          # 12 verified SVG diagrams (Scotch Game & Gambit)
+│       ├── scotch-repertoire.pgn              # Annotated 13-chapter PGN for Lichess / Chess.com import
+│       └── diagrams/                          # 13 verified SVG diagrams (Scotch Game & Gambit)
 └── tools/
     └── render_boards.py                       # Verified move-to-SVG diagram generator
 ```

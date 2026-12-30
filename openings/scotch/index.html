@@ -940,68 +940,178 @@
         },
         {
           id: "scotch-nxd4",
-          label: "4...Nxd4 (Exchange)",
-          title: "Scotch Game vs 4...Nxd4 (Immediate Exchange)",
-          freq: "Common Club Response",
+          label: "4...Nxd4 vs d6 / Ne7 / Qe7",
+          title: "Best Response to 4...Nxd4: 5.Qxd4 vs 5...d6, 5...Ne7 & 5...Qe7",
+          freq: "Most Common Club Reply",
           eco: "ECO C45",
           branches: [
             {
-              label: "5.Qxd4 d6 6.Nc3 (O-O-O Attack)",
+              label: "5...d6 6.Nc3 Nf6 7.Bf4! (Engine Best)",
               defaultStep: 13,
               moves: [
                 ...P_SCOTCH,
-                { uci: "c6d4", san: "4...Nxd4", note: "Common club mistake: trading knights lets White centralize the queen for free!" },
-                { uci: "d1d4", san: "5.Qxd4", note: "Monster centralized queen—Black has NO c6-knight to kick it!", arrows: [["b1","c3","green"], ["c1","f4","green"]] },
-                { uci: "d7d6", san: "5...d6", note: "Black opens the c8-bishop and avoids further pawn weaknesses." },
-                { uci: "b1c3", san: "6.Nc3", note: "Rapid development controlling d5." },
-                { uci: "g8f6", san: "6...Nf6", note: "Black develops the kingside knight." },
-                { uci: "c1f4", san: "7.Bf4", note: "Active bishop eyeing d6 and clearing the way for O-O-O.", arrows: [["e1","c1","green"], ["f1","c4","amber"], ["f8","e7","blue"]] },
+                { uci: "c6d4", san: "4...Nxd4", note: "Common club mistake: trading knights lets White centralize the queen for free with zero knight on c6 to kick it!" },
+                { uci: "d1d4", san: "5.Qxd4", note: "Best response! White centralizes the queen, gains a full tempo, and prepares Nc3 + Bf4/Bg5 + O-O-O.", arrows: [["b1","c3","green"], ["c1","f4","green"]] },
+                { uci: "d7d6", san: "5...d6", note: "Black's most solid club reply—opening the c8-bishop and avoiding 5...Nf6?? 6.e5!." },
+                { uci: "b1c3", san: "6.Nc3", note: "Highest-scoring 6th move (~70% win rate): rapid development clamping down on d5." },
+                { uci: "g8f6", san: "6...Nf6", note: "Black develops naturally (don't rush 7.e5? here—develop and castle first!)." },
+                { uci: "c1f4", san: "7.Bf4", note: "Engine #1 choice (+1.0)! Controls e5, eyes d6, clears O-O-O, and never gets kicked by ...h6.", arrows: [["e1","c1","green"], ["f4","d6","green"], ["f1","c4","amber"]] },
                 { uci: "f8e7", san: "7...Be7", note: "Black prepares short castling." },
-                { uci: "e1c1", san: "8.O-O-O", note: "King tucked safely away, rook immediately eyeing the d6-pawn!" },
-                { uci: "e8g8", san: "8...O-O", note: "Black castles into White's kingside pawn storm." },
-                { uci: "f2f3", san: "9.f3", note: "Securing e4 and preparing g4-g5 or h4-h5 for a textbook attack.", arrows: [["g2","g4","green"], ["h2","h4","green"]] }
+                { uci: "e1c1", san: "8.O-O-O", note: "King tucked safely away while the d1-rook immediately lines up against d6 and d8!", arrows: [["d1","d6","green"], ["f2","f3","green"]] },
+                { uci: "e8g8", san: "8...O-O", note: "Black castles right into White's kingside pawn storm." },
+                { uci: "f2f3", san: "9.f3", note: "Overprotecting e4 and preparing g4-g5 / h4-h5 + Bc4 for a relentless, zero-risk attack!", arrows: [["g2","g4","green"], ["h2","h4","green"]] }
               ]
             },
             {
-              label: "5...Qf6 6.e5! (Queen Trade Refutation)",
-              defaultStep: 11,
+              label: "5...d6 6.Nc3 Nf6 7.Bg5! 9.e5! (Sharp)",
+              defaultStep: 17,
               moves: [
                 ...P_SCOTCH,
                 { uci: "c6d4", san: "4...Nxd4", note: "Trading knights on d4." },
                 { uci: "d1d4", san: "5.Qxd4", note: "Centralized queen." },
-                { uci: "d8f6", san: "5...Qf6", note: "Club players often offer a queen trade to neutralize White's queen." },
-                { uci: "e4e5", san: "6.e5", note: "Never trade on Black's terms! 6.e5 gains huge central space with tempo.", arrows: [["e5","f6","green"]] },
-                { uci: "f6b6", san: "6...Qb6", note: "Black insists on trading queens." },
-                { uci: "c1e3", san: "7.Be3", note: "Developing with protection—if Black trades, White's bishop lands on a dream central square!", arrows: [["e3","d4","green"]] },
-                { uci: "b6d4", san: "7...Qxd4", note: "Black trades queens." },
-                { uci: "e3d4", san: "8.Bxd4", note: "White dominates the endgame with e5 space, Nc3, Bc4, and O-O-O!", arrows: [["b1","c3","green"], ["e1","c1","green"]] }
+                { uci: "d7d6", san: "5...d6", note: "Black's solid reply." },
+                { uci: "b1c3", san: "6.Nc3", note: "Fast development." },
+                { uci: "g8f6", san: "6...Nf6", note: "Black develops." },
+                { uci: "c1g5", san: "7.Bg5", note: "Aggressive pin—clearing O-O-O and setting up an immediate central break!", arrows: [["g5","f6","green"], ["e1","c1","green"]] },
+                { uci: "f8e7", san: "7...Be7", note: "Black breaks the pin." },
+                { uci: "e1c1", san: "8.O-O-O", note: "King safe while Rd1 immediately x-rays Black's queen on d8!", arrows: [["d1","d8","red"], ["e4","e5","green"]] },
+                { uci: "e8g8", san: "8...O-O", note: "Black castles—now White blasts open the center!" },
+                { uci: "e4e5", san: "9.e5", note: "Sharp central breakthrough! Ripping open the d-file while White's rook already rules d1!", arrows: [["e5","d6","green"], ["d1","d8","red"], ["g5","f6","green"]] },
+                { uci: "d6e5", san: "9...dxe5", note: "Black captures (9...Nd7 10.Bxe7 Qxe7 11.exd6 wins a clean pawn)." },
+                { uci: "d4e5", san: "10.Qxe5", note: "Double threat: attacking Be7 AND unveiling Rd1 on Black's queen!", arrows: [["e5","e7","red"], ["d1","d8","red"]] },
+                { uci: "e7d6", san: "10...Bd6", note: "Best defense (10...Qe8 11.Qxc7 drops a pawn; 10...Bd7 11.Bb5! crushes)." },
+                { uci: "g5f6", san: "11.Bxf6", note: "Shattering Black's kingside! (11...Bxe5?? 12.Bxd8 leaves White up a full piece!)" },
+                { uci: "d8f6", san: "11...Qxf6", note: "Forced queen trade." },
+                { uci: "e5f6", san: "12.Qxf6", note: "Trading into a dominating endgame." },
+                { uci: "g7f6", san: "12...gxf6", note: "Black's kingside pawns are completely ruined—White follows with Ne4 and Bd3!", arrows: [["c3","e4","green"], ["f1","d3","green"]] }
               ]
             },
             {
-              label: "5...Ne7 6.Nc3 Nc6 (Tempo Loss)",
-              defaultStep: 12,
+              label: "5...Ne7 6.Bc4! Nc6 7.Qd5! (Sharpest)",
+              defaultStep: 13,
+              moves: [
+                ...P_SCOTCH,
+                { uci: "c6d4", san: "4...Nxd4", note: "Trading knights on d4." },
+                { uci: "d1d4", san: "5.Qxd4", note: "Centralizing the queen." },
+                { uci: "g8e7", san: "5...Ne7", note: "Black's trickiest club try—intending 6...Nc6 to finally kick White's queen!" },
+                { uci: "f1c4", san: "6.Bc4", note: "Sharpest weapon! Aiming straight at f7 so 6...Nc6 walks directly into 7.Qd5!", arrows: [["c4","f7","red"], ["d4","d5","red"]] },
+                { uci: "e7c6", san: "6...Nc6", note: "Black executes their plan, attacking the queen..." },
+                { uci: "d4d5", san: "7.Qd5", note: "Counterstrike! Threatening 8.Qxf7# checkmate and stealing back the tempo!", arrows: [["d5","f7","red"], ["c4","f7","red"]] },
+                { uci: "d8f6", san: "7...Qf6", note: "Forced to guard f7 (7...Qe7 8.Nc3 d6 9.Bg5! tangles Black completely)." },
+                { uci: "b1c3", san: "8.Nc3", note: "Developing fast with Nb5 and Bg5 threats coming next!", arrows: [["c3","b5","green"], ["c1","g5","green"]] },
+                { uci: "f8b4", san: "8...Bb4", note: "Black tries to create counterplay by pinning c3." },
+                { uci: "c1d2", san: "9.Bd2", note: "Breaking the pin cleanly—White castles O-O-O next with a commanding lead in development!" }
+              ]
+            },
+            {
+              label: "5...Qe7 6.Nc3! Qc5 7.Be3 (Punish Qe7)",
+              defaultStep: 15,
               moves: [
                 ...P_SCOTCH,
                 { uci: "c6d4", san: "4...Nxd4", note: "Trading knights on d4." },
                 { uci: "d1d4", san: "5.Qxd4", note: "Centralized queen." },
-                { uci: "g8e7", san: "5...Ne7", note: "Black plans ...Nc6 to finally kick White's queen, spending three moves with one knight!" },
-                { uci: "b1c3", san: "6.Nc3", note: "Developing freely." },
-                { uci: "e7c6", san: "6...Nc6", note: "Black kicks the queen." },
-                { uci: "d4e3", san: "7.Qe3", note: "Calm retreat keeping the queen ready to swing to g3 while opening Bd2 + O-O-O.", arrows: [["e3","g3","green"], ["c1","d2","green"]] },
-                { uci: "f8b4", san: "7...Bb4", note: "Black pins c3." },
-                { uci: "c1d2", san: "8.Bd2", note: "Breaking the pin cleanly." },
-                { uci: "e8g8", san: "8...O-O", note: "Black castles." },
-                { uci: "e1c1", san: "9.O-O-O", note: "Huge lead in development—White follows with Qg3, f4, and a direct kingside attack.", arrows: [["e3","g3","green"], ["f2","f4","amber"]] }
+                { uci: "d8e7", san: "5...Qe7", note: "Club try aiming for ...Qc5 to trade queens or ...g6/...Bg7." },
+                { uci: "b1c3", san: "6.Nc3", note: "Engine top choice (+1.43): rapid development threatening Nd5 and Nb5!", arrows: [["c3","d5","green"], ["c3","b5","amber"]] },
+                { uci: "e7c5", san: "6...Qc5", note: "Black offers a queen trade to relieve the pressure." },
+                { uci: "c1e3", san: "7.Be3", note: "Developing with tempo—inviting Black to improve White's bishop!", arrows: [["e3","d4","green"]] },
+                { uci: "c5d4", san: "7...Qxd4", note: "Black trades queens." },
+                { uci: "e3d4", san: "8.Bxd4", note: "Dominating central bishop—threatening 9.Nb5 + Nxc7+ immediately!", arrows: [["c3","b5","red"], ["e1","c1","green"]] },
+                { uci: "c7c6", san: "8...c6", note: "Black is forced to waste another pawn move covering b5 and d5." },
+                { uci: "e1c1", san: "9.O-O-O", note: "White is fully developed and castled while Black has ZERO pieces off the back rank!" }
               ]
             }
           ],
-          blackIdea: "Simplify the position early by trading knights on d4, hoping to steer into a quiet, symmetrical game.",
+          blackIdea: "Simplify with 4...Nxd4 and follow with 5...d6, 5...Ne7-c6, or 5...Qe7 to neutralize or harass White's centralized queen.",
           whitePlans: [
-            { text: "Against 5...d6: develop swiftly with 6.Nc3, 7.Bf4, 8.O-O-O, and 9.f3 to dominate the d-file and launch a kingside pawn storm.", branchIdx: 0 },
-            { text: "Against 5...Qf6: push 6.e5! with tempo, and meet 6...Qb6 with 7.Be3 Qxd4 8.Bxd4 for a dominating space edge.", branchIdx: 1 },
-            { text: "Against 5...Ne7-c6: simply drop back to 7.Qe3, castle 9.O-O-O, and swing Qg3 + f4 against Black's king.", branchIdx: 2 }
+            { text: "Against 5...d6 (Engine #1 Best, +1.0): play 6.Nc3 Nf6 7.Bf4! Be7 8.O-O-O O-O 9.f3—cleanest development and kingside storm.", branchIdx: 0 },
+            { text: "Against 5...d6 (Sharpest Break): play 6.Nc3 Nf6 7.Bg5! Be7 8.O-O-O O-O 9.e5! dxe5 10.Qxe5 to shatter Black's center.", branchIdx: 1 },
+            { text: "Against 5...Ne7: hit 6.Bc4! Nc6 7.Qd5! threatening Qxf7# to steal the tempo right back (or 6.Nc3 Nc6 7.Qe3 + O-O-O).", branchIdx: 2 },
+            { text: "Against 5...Qe7: develop 6.Nc3! and meet 6...Qc5 with 7.Be3 Qxd4 8.Bxd4 + 9.O-O-O for a massive development lead.", branchIdx: 3 }
           ],
-          keyTip: "Unlike the Scandinavian Defense, after 4...Nxd4 5.Qxd4 Black has NO knight left to jump to c6 with tempo. Leave the queen proudly in the center and castle queenside!"
+          keyTip: "Your universal golden rule after 4...Nxd4 5.Qxd4: NEVER rush 7.e5? before castling! Develop 6.Nc3, 7.Bf4 (or 7.Bg5), castle 8.O-O-O, and THEN launch f3-g4 or 9.e5!."
+        },
+        {
+          id: "scotch-nxd4-traps",
+          label: "4...Nxd4 vs Nf6 / Qf6 (6.e5!)",
+          title: "Crushing 4...Nxd4 Club Blunders: 5...Nf6?? & 5...Qf6 (6.e5!)",
+          freq: "Instant Club Knockouts",
+          eco: "ECO C45",
+          branches: [
+            {
+              label: "5...Nf6?? 6.e5! Nh5? 7.g4! (Knight Trapped)",
+              defaultStep: 13,
+              moves: [
+                ...P_SCOTCH,
+                { uci: "c6d4", san: "4...Nxd4", note: "Trading knights on d4." },
+                { uci: "d1d4", san: "5.Qxd4", note: "Centralized queen controlling d5 and e4!" },
+                { uci: "g8f6", san: "5...Nf6??", note: "Huge club blunder! Players develop on autopilot without seeing that d5 and e4 are covered." },
+                { uci: "e4e5", san: "6.e5", note: "Instant punishment! Black's knight has NO safe forward square!", arrows: [["e5","f6","red"]] },
+                { uci: "f6h5", san: "6...Nh5?", note: "Black tries to avoid the humiliating retreat 6...Ng8..." },
+                { uci: "g2g4", san: "7.g4", note: "KNIGHT TRAPPED! Every square (f6, f4, g3) is completely covered!", arrows: [["g4","h5","red"], ["c1","f4","green"], ["d4","f4","green"]] },
+                { uci: "c7c5", san: "7...c5", note: "Desperate attempt to deflect White's queen from guarding f4." },
+                { uci: "d4e4", san: "8.Qe4", note: "Staying on the a8-h1 diagonal while STILL covering f4 and defending g4!" },
+                { uci: "g7g6", san: "8...g6", note: "Too late—trying to open g7 for the knight." },
+                { uci: "g4h5", san: "9.gxh5", note: "White wins a clean piece on move 9!" }
+              ]
+            },
+            {
+              label: "5...Nf6?? 6.e5! Qe7 7.Be2! (Break Pin)",
+              defaultStep: 13,
+              moves: [
+                ...P_SCOTCH,
+                { uci: "c6d4", san: "4...Nxd4", note: "Trading knights on d4." },
+                { uci: "d1d4", san: "5.Qxd4", note: "Centralized queen." },
+                { uci: "g8f6", san: "5...Nf6??", note: "Autopilot blunder." },
+                { uci: "e4e5", san: "6.e5", note: "Attacking the knight immediately!" },
+                { uci: "d8e7", san: "6...Qe7", note: "Black pins e5 to White's king, hoping to buy time." },
+                { uci: "f1e2", san: "7.Be2", note: "Calmly breaking the pin—now exf6 is threatened all over again!", arrows: [["e5","f6","red"], ["b1","c3","green"]] },
+                { uci: "f6g8", san: "7...Ng8", note: "Humiliating retreat back to g8—and Qe7 now blocks Black's f8-bishop!" },
+                { uci: "b1c3", san: "8.Nc3", note: "White is miles ahead in development and space (+2.2), preparing Bf4/Bg5 and O-O-O!", arrows: [["c1","f4","green"], ["e1","c1","green"]] }
+              ]
+            },
+            {
+              label: "5...Qf6 6.e5! Qg6 7.Bd3! Qxg2 8.Be4!",
+              defaultStep: 15,
+              moves: [
+                ...P_SCOTCH,
+                { uci: "c6d4", san: "4...Nxd4", note: "Trading knights on d4." },
+                { uci: "d1d4", san: "5.Qxd4", note: "Centralized queen." },
+                { uci: "d8f6", san: "5...Qf6", note: "Very common club move—hoping White blindly trades 6.Qxf6?." },
+                { uci: "e4e5", san: "6.e5", note: "NEVER trade queens! 6.e5! gains huge space and kicks the queen with tempo.", arrows: [["e5","f6","green"]] },
+                { uci: "f6g6", san: "6...Qg6", note: "Black dodges the pawn and attacks BOTH c2 and g2!" },
+                { uci: "f1d3", san: "7.Bd3", note: "Brilliant dual-purpose move! Defends c2 AND attacks Black's queen!", arrows: [["d3","g6","red"], ["d3","c2","green"]] },
+                { uci: "g6g2", san: "7...Qxg2", note: "Black greedily grabs g2, attacking the h1-rook..." },
+                { uci: "d3e4", san: "8.Be4", note: "BOOM! Defends h1, kicks Black's queen AGAIN, and dominates the entire center!", arrows: [["e4","g2","red"], ["e4","b7","green"]] },
+                { uci: "g2h3", san: "8...Qh3", note: "Black's queen is chased to the edge." },
+                { uci: "b1c3", san: "9.Nc3", note: "White follows with Bf4 and O-O-O—crushing development lead (+2.5) while Black has ZERO pieces out!", arrows: [["c1","f4","green"], ["e1","c1","green"]] }
+              ]
+            },
+            {
+              label: "5...Qf6 6.e5! Qb6 7.Be3 (Queen Trade)",
+              defaultStep: 13,
+              moves: [
+                ...P_SCOTCH,
+                { uci: "c6d4", san: "4...Nxd4", note: "Trading knights on d4." },
+                { uci: "d1d4", san: "5.Qxd4", note: "Centralized queen." },
+                { uci: "d8f6", san: "5...Qf6", note: "Offering a queen trade." },
+                { uci: "e4e5", san: "6.e5", note: "Gaining central space with tempo!", arrows: [["e5","f6","green"]] },
+                { uci: "f6b6", san: "6...Qb6", note: "Black insists on trading queens." },
+                { uci: "c1e3", san: "7.Be3", note: "Developing with protection—if Black trades, White's bishop lands on a dream central square!", arrows: [["e3","d4","green"]] },
+                { uci: "b6d4", san: "7...Qxd4", note: "Black trades queens." },
+                { uci: "e3d4", san: "8.Bxd4", note: "White dominates with e5 space, Nc3, Bc4, and O-O-O!", arrows: [["b1","c3","green"], ["e1","c1","green"]] },
+                { uci: "d7d6", san: "8...d6", note: "Black tries to chip away at e5." },
+                { uci: "b1c3", san: "9.Nc3", note: "Developing rapidly—threatening Nb5 and O-O-O with a crushing lead!" }
+              ]
+            }
+          ],
+          blackIdea: "Develop quickly with 5...Nf6 or offer a queen trade with 5...Qf6, underestimating how deadly White's 6.e5! thrust is.",
+          whitePlans: [
+            { text: "Knight Trap (5...Nf6?? 6.e5! Nh5? 7.g4!): traps the h5-knight cleanly—meet 7...c5 with 8.Qe4 and 9.gxh5.", branchIdx: 0 },
+            { text: "Against 5...Nf6?? 6.e5! Qe7: simply break the pin with 7.Be2!, forcing 7...Ng8 and giving White a crushing lead.", branchIdx: 1 },
+            { text: "Against 5...Qf6 6.e5! Qg6: hit 7.Bd3! (defending c2 and attacking Qg6) and meet 7...Qxg2 with 8.Be4! + 9.Nc3.", branchIdx: 2 },
+            { text: "Against 5...Qf6 6.e5! Qb6: never initiate the trade—play 7.Be3! Qxd4 8.Bxd4 and dominate the open board.", branchIdx: 3 }
+          ],
+          keyTip: "Memorize one automatic reflex after 4...Nxd4 5.Qxd4: if Black plays EITHER 5...Nf6 or 5...Qf6, snap out 6.e5! immediately!"
         },
         {
           id: "scotch-sidelines",

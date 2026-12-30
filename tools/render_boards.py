@@ -642,13 +642,25 @@ SCOTCH_DIAGRAMS: List[DiagramSpec] = [
     ),
     DiagramSpec(
         filename="04-scotch-4-Nxd4.svg",
-        title="Scotch Exchange: 4...Nxd4 5.Qxd4",
-        subtitle="4.Nxd4 Nxd4 5.Qxd4 d6 6.Nc3 Nf6 7.Bf4",
+        title="Scotch 4...Nxd4 Best Line: 7.Bg5 & 9.e5!",
+        subtitle="5.Qxd4 d6 6.Nc3 Nf6 7.Bg5 Be7 8.O-O-O O-O 9.e5!",
         uci_moves=[
             "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
-            "f3d4", "c6d4", "d1d4", "d7d6", "b1c3", "g8f6", "c1f4",
+            "f3d4", "c6d4", "d1d4", "d7d6", "b1c3", "g8f6",
+            "c1g5", "f8e7", "e1c1", "e8g8", "e4e5",
         ],
-        arrows=[("e1", "c1", "green"), ("f1", "c4", "amber"), ("f8", "e7", "blue")],
+        arrows=[("e5", "d6", "green"), ("d1", "d8", "red"), ("g5", "f6", "green")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="13-scotch-4-Nxd4-traps.svg",
+        title="Scotch 4...Nxd4 Trap: 5...Nf6?? 6.e5! Nh5? 7.g4!",
+        subtitle="5.Qxd4 Nf6?? 6.e5! Nh5? 7.g4! (Knight Trapped)",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f3d4", "c6d4", "d1d4", "g8f6", "e4e5", "f6h5", "g2g4",
+        ],
+        arrows=[("g4", "h5", "red"), ("c1", "f4", "green"), ("d4", "f4", "green")],
         flipped=False,
     ),
     DiagramSpec(
