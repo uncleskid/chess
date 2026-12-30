@@ -1,0 +1,424 @@
+#!/usr/bin/env python3
+"""
+Generate publication-quality SVG chess board diagrams from verified move sequences.
+
+Usage:
+    python3 tools/render_boards.py
+"""
+
+from __future__ import annotations
+
+import math
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Dict, List, Optional, Tuple
+
+FILES = "abcdefgh"
+RANKS = "87654321"
+
+# Standard Staunton-inspired crisp vector silhouettes in a 45x45 viewBox
+PIECE_SVG: Dict[str, str] = {
+    "wP": """
+      <path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z"
+            fill="#ffffff" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round"/>
+    """,
+    "bP": """
+      <path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z"
+            fill="#1c1917" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>
+    """,
+    "wR": """
+      <g fill="#ffffff" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/>
+        <path d="M34 14l-3 3H14l-3-3"/>
+        <path d="M31 17v12.5H14V17"/>
+        <path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/>
+        <path d="M11 14h23" fill="none"/>
+      </g>
+    """,
+    "bR": """
+      <g fill="#1c1917" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z"/>
+        <path d="M14 29.5v-13h17v13H14z"/>
+        <path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z"/>
+        <path d="M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23" fill="none" stroke="#f5f5f4" stroke-width="1"/>
+      </g>
+    """,
+    "wN": """
+      <g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#ffffff"/>
+        <path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#ffffff"/>
+        <circle cx="15" cy="15.5" r="0.8" fill="#1c1917"/>
+        <path d="M9.5 25.5a0.5 0.5 0 1 1-1 0 0.5 0.5 0 1 1 1 0z" fill="#1c1917"/>
+      </g>
+    """,
+    "bN": """
+      <g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#1c1917"/>
+        <path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#1c1917"/>
+        <circle cx="15" cy="15.5" r="0.9" fill="#f5f5f4" stroke="none"/>
+        <path d="M24.55 10.4l-.45 1.45.5.15c3.15 1 5.65 2.49 7.9 6.75S35.75 29.06 35.25 39l-.05.5h2.25l.05-.5c.5-10.06-.88-16.85-3.25-21.34-2.37-4.49-5.79-6.64-9.19-7.16l-.51-.1z" fill="#f5f5f4" stroke="none"/>
+      </g>
+    """,
+    "wB": """
+      <g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="#ffffff">
+          <path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/>
+          <path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/>
+          <circle cx="22.5" cy="8" r="2.5"/>
+        </g>
+        <path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5"/>
+      </g>
+    """,
+    "bB": """
+      <g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <g fill="#1c1917">
+          <path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/>
+          <path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/>
+          <circle cx="22.5" cy="8" r="2.5"/>
+        </g>
+        <path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="#f5f5f4" stroke-width="1.2"/>
+      </g>
+    """,
+    "wQ": """
+      <g fill="#ffffff" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="12" r="2.3"/>
+        <circle cx="14" cy="9" r="2.3"/>
+        <circle cx="22.5" cy="8" r="2.3"/>
+        <circle cx="31" cy="9" r="2.3"/>
+        <circle cx="39" cy="12" r="2.3"/>
+        <path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/>
+        <path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/>
+        <path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none"/>
+      </g>
+    """,
+    "bQ": """
+      <g fill="#1c1917" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="6" cy="12" r="2.3"/>
+        <circle cx="14" cy="9" r="2.3"/>
+        <circle cx="22.5" cy="8" r="2.3"/>
+        <circle cx="31" cy="9" r="2.3"/>
+        <circle cx="39" cy="12" r="2.3"/>
+        <path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/>
+        <path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/>
+        <path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0M11 38.5a35 35 1 0 0 23 0" fill="none" stroke="#f5f5f4" stroke-width="1.1"/>
+      </g>
+    """,
+    "wK": """
+      <g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22.5 11.63V6M20 8h5"/>
+        <path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#ffffff"/>
+        <path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#ffffff"/>
+        <path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0"/>
+      </g>
+    """,
+    "bK": """
+      <g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22.5 11.63V6M20 8h5"/>
+        <path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#1c1917"/>
+        <path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#1c1917"/>
+        <path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" stroke="#f5f5f4" stroke-width="1.1"/>
+        <path d="M22.5 25v-1.5" stroke="#f5f5f4" stroke-width="1.1"/>
+      </g>
+    """,
+}
+
+ARROW_COLORS = {
+    "green": "#15803d",
+    "red": "#dc2626",
+    "blue": "#2563eb",
+    "amber": "#d97706",
+}
+
+
+class Board:
+    """Minimal verified chessboard for applying UCI moves from the starting position."""
+
+    def __init__(self) -> None:
+        self.grid: Dict[str, str] = {}
+        back = ["R", "N", "B", "Q", "K", "B", "N", "R"]
+        for i, f in enumerate(FILES):
+            self.grid[f"{f}1"] = f"w{back[i]}"
+            self.grid[f"{f}2"] = "wP"
+            self.grid[f"{f}7"] = "bP"
+            self.grid[f"{f}8"] = f"b{back[i]}"
+        self.last_move: Optional[Tuple[str, str]] = None
+
+    def move_uci(self, uci: str) -> None:
+        src, dst = uci[:2], uci[2:4]
+        if src not in self.grid:
+            raise ValueError(f"Illegal move {uci}: no piece on {src}")
+        piece = self.grid.pop(src)
+        # Handle castling
+        if piece == "wK" and src == "e1" and dst == "g1":
+            self.grid["f1"] = self.grid.pop("h1")
+        elif piece == "wK" and src == "e1" and dst == "c1":
+            self.grid["d1"] = self.grid.pop("a1")
+        elif piece == "bK" and src == "e8" and dst == "g8":
+            self.grid["f8"] = self.grid.pop("h8")
+        elif piece == "bK" and src == "e8" and dst == "c8":
+            self.grid["d8"] = self.grid.pop("a8")
+        self.grid[dst] = piece
+        self.last_move = (src, dst)
+
+    def to_fen_placement(self) -> str:
+        rows = []
+        for r in RANKS:
+            empty = 0
+            row = []
+            for f in FILES:
+                piece = self.grid.get(f"{f}{r}")
+                if not piece:
+                    empty += 1
+                else:
+                    if empty:
+                        row.append(str(empty))
+                        empty = 0
+                    ch = piece[1]
+                    row.append(ch.upper() if piece[0] == "w" else ch.lower())
+            if empty:
+                row.append(str(empty))
+            rows.append("".join(row))
+        return "/".join(rows)
+
+
+def sq_to_xy(sq: str, sq_size: int) -> Tuple[int, int]:
+    col = FILES.index(sq[0])
+    row = RANKS.index(sq[1])
+    return col * sq_size, row * sq_size
+
+
+def render_arrow(
+    src: str, dst: str, color: str, sq_size: int, ox: int, oy: int
+) -> str:
+    x1, y1 = sq_to_xy(src, sq_size)
+    x2, y2 = sq_to_xy(dst, sq_size)
+    cx1, cy1 = ox + x1 + sq_size / 2, oy + y1 + sq_size / 2
+    cx2, cy2 = ox + x2 + sq_size / 2, oy + y2 + sq_size / 2
+
+    dx, dy = cx2 - cx1, cy2 - cy1
+    dist = math.hypot(dx, dy)
+    if dist < 1e-6:
+        return ""
+    ux, uy = dx / dist, dy / dist
+
+    start_pad = sq_size * 0.22
+    head_len = sq_size * 0.34
+    head_half_w = sq_size * 0.22
+    shaft_half_w = sq_size * 0.085
+
+    sx, sy = cx1 + ux * start_pad, cy1 + uy * start_pad
+    ex, ey = cx2 - ux * (sq_size * 0.08), cy2 - uy * (sq_size * 0.08)
+    bx, by = ex - ux * head_len, ey - uy * head_len
+
+    px, py = -uy, ux  # perpendicular unit vector
+
+    pts = [
+        (sx + px * shaft_half_w, sy + py * shaft_half_w),
+        (bx + px * shaft_half_w, by + py * shaft_half_w),
+        (bx + px * head_half_w, by + py * head_half_w),
+        (ex, ey),
+        (bx - px * head_half_w, by - py * head_half_w),
+        (bx - px * shaft_half_w, by - py * shaft_half_w),
+        (sx - px * shaft_half_w, sy - py * shaft_half_w),
+    ]
+    pts_str = " ".join(f"{x:.1f},{y:.1f}" for x, y in pts)
+    hex_color = ARROW_COLORS.get(color, color)
+    return f'<polygon points="{pts_str}" fill="{hex_color}" fill-opacity="0.78"/>'
+
+
+def render_svg(
+    board: Board,
+    title: str,
+    subtitle: str,
+    arrows: List[Tuple[str, str, str]],
+) -> str:
+    sq = 52
+    pad = 12
+    header_h = 46
+    board_px = sq * 8
+    width = board_px + pad * 2
+    height = header_h + board_px + pad
+    ox, oy = pad, header_h
+
+    light = "#f0d9b5"
+    dark = "#b58863"
+    hi_light = "#cdd26a"
+    hi_dark = "#aaa23a"
+    last_sqs = set(board.last_move) if board.last_move else set()
+
+    parts: List[str] = [
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}" role="img" aria-label="{title}">',
+        f'  <rect width="{width}" height="{height}" rx="10" fill="#fafaf9" stroke="#d6d3d1" stroke-width="1"/>',
+        f'  <text x="{pad}" y="20" font-family="-apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif" font-size="14" font-weight="700" fill="#1c1917">{title}</text>',
+        f'  <text x="{pad}" y="37" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" fill="#57534e">{subtitle}</text>',
+        f'  <rect x="{ox - 1}" y="{oy - 1}" width="{board_px + 2}" height="{board_px + 2}" fill="#785a3c" rx="2"/>',
+    ]
+
+    # Squares + edge coordinates
+    for r_idx, r in enumerate(RANKS):
+        for c_idx, f in enumerate(FILES):
+            sq_name = f"{f}{r}"
+            is_light = (r_idx + c_idx) % 2 == 0
+            if sq_name in last_sqs:
+                fill = hi_light if is_light else hi_dark
+            else:
+                fill = light if is_light else dark
+            x = ox + c_idx * sq
+            y = oy + r_idx * sq
+            parts.append(f'  <rect x="{x}" y="{y}" width="{sq}" height="{sq}" fill="{fill}"/>')
+
+            label_color = "#7c5b3e" if is_light else "#f3e3c6"
+            if c_idx == 0:
+                parts.append(
+                    f'  <text x="{x + 3}" y="{y + 12}" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700" fill="{label_color}">{r}</text>'
+                )
+            if r_idx == 7:
+                parts.append(
+                    f'  <text x="{x + sq - 9}" y="{y + sq - 3}" font-family="-apple-system, sans-serif" font-size="10.5" font-weight="700" fill="{label_color}">{f}</text>'
+                )
+
+    # Pieces
+    scale = sq / 45.0
+    for sq_name, piece in board.grid.items():
+        x, y = sq_to_xy(sq_name, sq)
+        parts.append(
+            f'  <g transform="translate({ox + x},{oy + y}) scale({scale:.4f})">{PIECE_SVG[piece]}</g>'
+        )
+
+    # Arrows on top
+    for src, dst, color in arrows:
+        parts.append("  " + render_arrow(src, dst, color, sq, ox, oy))
+
+    parts.append("</svg>")
+    return "\n".join(parts) + "\n"
+
+
+@dataclass
+class DiagramSpec:
+    filename: str
+    title: str
+    subtitle: str
+    uci_moves: List[str]
+    arrows: List[Tuple[str, str, str]] = field(default_factory=list)
+
+
+DIAGRAMS: List[DiagramSpec] = [
+    DiagramSpec(
+        filename="01-alapin-start.svg",
+        title="The Immediate Alapin Sicilian",
+        subtitle="1.e4 c5 2.c3 (White prepares 3.d4)",
+        uci_moves=["e2e4", "c7c5", "c2c3"],
+        arrows=[("d2", "d4", "green"), ("c3", "d4", "green")],
+    ),
+    DiagramSpec(
+        filename="02-alapin-2-Nf6.svg",
+        title="Main Line #1: 2...Nf6",
+        subtitle="1.e4 c5 2.c3 Nf6 3.e5 Nd5",
+        uci_moves=["e2e4", "c7c5", "c2c3", "g8f6", "e4e5", "f6d5"],
+        arrows=[("d2", "d4", "green"), ("d7", "d6", "blue")],
+    ),
+    DiagramSpec(
+        filename="03-alapin-2-d5.svg",
+        title="Main Line #2: 2...d5",
+        subtitle="1.e4 c5 2.c3 d5 3.exd5 Qxd5 4.d4",
+        uci_moves=["e2e4", "c7c5", "c2c3", "d7d5", "e4d5", "d8d5", "d2d4"],
+        arrows=[("g1", "f3", "green"), ("c5", "d4", "blue")],
+    ),
+    DiagramSpec(
+        filename="04-alapin-2-e6.svg",
+        title="Solid Response: 2...e6",
+        subtitle="1.e4 c5 2.c3 e6 3.d4 d5",
+        uci_moves=["e2e4", "c7c5", "c2c3", "e7e6", "d2d4", "d7d5"],
+        arrows=[("e4", "e5", "green"), ("e4", "d5", "amber")],
+    ),
+    DiagramSpec(
+        filename="05-alapin-2-d6.svg",
+        title="Flexible Response: 2...d6",
+        subtitle="1.e4 c5 2.c3 d6 3.d4 Nf6 4.Bd3",
+        uci_moves=["e2e4", "c7c5", "c2c3", "d7d6", "d2d4", "g8f6", "f1d3"],
+        arrows=[("d3", "e4", "green"), ("g1", "f3", "green")],
+    ),
+    DiagramSpec(
+        filename="06-alapin-2-Nc6.svg",
+        title="Club Response: 2...Nc6",
+        subtitle="1.e4 c5 2.c3 Nc6 3.d4 cxd4 4.cxd4 d5",
+        uci_moves=["e2e4", "c7c5", "c2c3", "b8c6", "d2d4", "c5d4", "c3d4", "d7d5"],
+        arrows=[("e4", "d5", "green"), ("b1", "c3", "green")],
+    ),
+    DiagramSpec(
+        filename="07-alapin-2-g6.svg",
+        title="Fianchetto Sideline: 2...g6",
+        subtitle="1.e4 c5 2.c3 g6 3.d4 cxd4 4.cxd4 Bg7 5.Nf3",
+        uci_moves=[
+            "e2e4",
+            "c7c5",
+            "c2c3",
+            "g7g6",
+            "d2d4",
+            "c5d4",
+            "c3d4",
+            "f8g7",
+            "g1f3",
+        ],
+        arrows=[("b1", "c3", "green"), ("d7", "d5", "blue")],
+    ),
+    DiagramSpec(
+        filename="08-delayed-alapin-2-d6.svg",
+        title="Delayed Alapin vs 2...d6 (4.Be2 Trap)",
+        subtitle="1.e4 c5 2.Nf3 d6 3.c3 Nf6 4.Be2",
+        uci_moves=["e2e4", "c7c5", "g1f3", "d7d6", "c2c3", "g8f6", "f1e2"],
+        arrows=[("d1", "a4", "red"), ("a4", "e8", "red"), ("a4", "e4", "red")],
+    ),
+    DiagramSpec(
+        filename="09-delayed-alapin-2-Nc6.svg",
+        title="Delayed Alapin vs 2...Nc6",
+        subtitle="1.e4 c5 2.Nf3 Nc6 3.c3 Nf6 4.e5 Nd5",
+        uci_moves=[
+            "e2e4",
+            "c7c5",
+            "g1f3",
+            "b8c6",
+            "c2c3",
+            "g8f6",
+            "e4e5",
+            "f6d5",
+        ],
+        arrows=[("d2", "d4", "green"), ("f1", "c4", "amber")],
+    ),
+    DiagramSpec(
+        filename="10-delayed-alapin-2-e6.svg",
+        title="Delayed Alapin vs 2...e6",
+        subtitle="1.e4 c5 2.Nf3 e6 3.c3 d5 4.exd5 exd5 5.d4",
+        uci_moves=[
+            "e2e4",
+            "c7c5",
+            "g1f3",
+            "e7e6",
+            "c2c3",
+            "d7d5",
+            "e4d5",
+            "e6d5",
+            "d2d4",
+        ],
+        arrows=[("f1", "b5", "green"), ("g8", "f6", "blue")],
+    ),
+]
+
+
+def main() -> None:
+    repo_root = Path(__file__).resolve().parent.parent
+    out_dir = repo_root / "openings" / "sicilian-alapin" / "diagrams"
+    out_dir.mkdir(parents=True, exist_ok=True)
+
+    for spec in DIAGRAMS:
+        board = Board()
+        for uci in spec.uci_moves:
+            board.move_uci(uci)
+        svg = render_svg(board, spec.title, spec.subtitle, spec.arrows)
+        target = out_dir / spec.filename
+        target.write_text(svg, encoding="utf-8")
+        print(f"Generated {spec.filename}: {board.to_fen_placement()}")
+
+
+if __name__ == "__main__":
+    main()
