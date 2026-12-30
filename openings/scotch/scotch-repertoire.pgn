@@ -1,0 +1,165 @@
+[Event "Scotch Study 01: Scotch Game vs 4...Nf6 (Mieses & Four Knights)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Scotch Repertoire"]
+[Black "4...Nf6 Schmidt / Mieses"]
+[Result "*"]
+[ECO "C45"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nf6 {Main Line #1: Black immediately attacks e4.}
+5. Nxc6 (5. Nc3 Bb4 6. Nxc6 bxc6 7. Bd3 d5 8. exd5 cxd5 9. O-O O-O 10. Bg5 {Four Knights Scotch: clean, low-theory piece play.})
+5... bxc6 6. e5 Qe7 7. Qe2 Nd5 8. c4 Ba6 (8... Nb6 9. Nd2 Qe6 10. b3 a5 11. Bb2 Bb4 12. O-O-O {Quiet retreat: White castles long and prepares Ne4 + f4.})
+9. b3 g6 10. Bb2 Bg7 11. g3 {Mieses Main Line: White overprotects e5, fianchettoes Bg2, and keeps a lasting space edge.} *
+
+[Event "Scotch Study 02: Scotch Game vs 4...Bc5 (Classical Variation)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Scotch Repertoire"]
+[Black "4...Bc5 Classical"]
+[Result "*"]
+[ECO "C45"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bc5 {Main Line #2: Active development attacking d4.}
+5. Be3 (5. Nxc6 Qf6 6. Qd2 dxc6 7. Nc3 Be6 8. Bd3 O-O-O 9. O-O {Practical bypass: 6.Qd2 defends f2 mate cleanly.})
+(5. Nb3 Bb6 6. Nc3 Nf6 7. Qe2 O-O 8. Bg5 h6 9. Bh4 d6 10. O-O-O {Modern opposite-side castling attack!})
+5... Qf6 6. c3 Nge7 7. Bc4 Ne5 8. Be2 Qg6 9. O-O {9...Qxe4?? runs into 10.Nb5 Bxe3 11.Nxc7+ Kd8 12.Nxa8!}
+9... d6 10. f3 {Solid classical setup preparing Nd2 and Kh1.} *
+
+[Event "Scotch Study 03: Scotch Game vs 4...Qh4 (Steinitz Variation)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "3"]
+[White "Scotch Repertoire"]
+[Black "4...Qh4 Steinitz"]
+[Result "*"]
+[ECO "C45"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Qh4 {Steinitz Variation: Black raids e4 immediately.}
+5. Nc3 (5. Nb5 Qxe4+ 6. Be2 Bb4+ 7. Bd2 Kd8 8. O-O Bxd2 9. Nxd2 {Horwitz Attack: strands Black's king on d8 on move 7.})
+5... Bb4 6. Be2 Qxe4 (6... Nf6 7. O-O Bxc3 8. Nf5 Qxe4 9. Bd3 Qd5 10. bxc3 {Huge 8.Nf5! zwischenzug with bishop pair and Re1.})
+7. Nb5 Bxc3+ 8. bxc3 Kd8 9. O-O {White gets the bishop pair, Bf3, Re1, and a crushing attack against Kd8.} *
+
+[Event "Scotch Study 04: Scotch Game vs 4...Nxd4 (Immediate Exchange)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "4"]
+[White "Scotch Repertoire"]
+[Black "4...Nxd4 Exchange"]
+[Result "*"]
+[ECO "C45"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Nxd4 5. Qxd4 {Monster centralized queen with no c6-knight left to kick it!}
+5... d6 (5... Qf6 6. e5 Qb6 7. Be3 Qxd4 8. Bxd4 {Refuting the queen trade offer with huge space.})
+(5... Ne7 6. Nc3 Nc6 7. Qe3 Bb4 8. Bd2 O-O 9. O-O-O {Punishing Black's 3-tempo knight tour.})
+6. Nc3 Nf6 7. Bf4 Be7 8. O-O-O O-O 9. f3 {Clean queenside castling and kingside pawn storm.} *
+
+[Event "Scotch Study 05: Scotch Game Sidelines (4...Bb4+, 4...d6, 4...Qf6)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "5"]
+[White "Scotch Repertoire"]
+[Black "Sidelines"]
+[Result "*"]
+[ECO "C45"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Nxd4 Bb4+
+(4... d6 5. Nc3 Nf6 6. Bb5 Bd7 7. O-O Be7 8. Re1 O-O 9. Bxc6 bxc6 10. Qf3 {Passive Philidor setup: effortless space edge.})
+(4... Qf6 5. Be3 Bc5 6. c3 Nge7 7. Bc4 {Transposes cleanly into the 4...Bc5 Classical main line.})
+5. c3 Bc5 6. Be3 Bb6 7. Nf5 Qf6 8. Bxb6 axb6 9. Ne3 {White gets c3 with tempo and steers the knight to d5.} *
+
+[Event "Scotch Study 06: Scotch Declined (3...d6 & 3...Nf6)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "6"]
+[White "Scotch Repertoire"]
+[Black "3...d6 / 3...Nf6"]
+[Result "*"]
+[ECO "C44"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 d6
+(3... Nf6 4. dxe5 Nxe4 5. Bc4 Bc5 $2 6. Bxf7+ Kxf7 7. Qd5+ Kf8 8. Qxe4 {Killer Bxf7+ and Qd5+ fork!})
+4. dxe5 (4. Bb5 Bd7 5. Nc3 Nf6 6. O-O Be7 7. Re1 {Keep queens on for a rich Ruy-style middlegame.})
+4... dxe5 5. Qxd8+ Kxd8 6. Bc4 f6 7. Nc3 {Risk-free queenless edge targeting f7 and the open d-file.} *
+
+[Event "Scotch Study 07: Scotch Gambit vs 4...Nf6 (5.O-O! & 5.e5)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "7"]
+[White "Scotch Gambit"]
+[Black "4...Nf6 Two Knights"]
+[Result "*"]
+[ECO "C56"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 {Main Line #1: Transposing into sharp Two Knights territory.}
+5. O-O (5. e5 d5 (5... Ng4 $2 6. Bxf7+ Kxf7 7. Ng5+ Kg8 8. Qxg4 {Classic trap shattering Black's king!}) 6. Bb5 Ne4 7. Nxd4 Bd7 8. Bxc6 bxc6 9. O-O Bc5 10. f3 {Aggressive 5.e5 space squeeze.})
+5... Nxe4 6. Re1 d5 7. Bxd5 Qxd5 8. Nc3 Qa5 9. Nxe4 Be6 10. Neg5 O-O-O 11. Nxe6 fxe6 12. Rxe6 {White recovers the pawn with active pieces and a damaged Black structure.} *
+
+[Event "Scotch Study 08: Scotch Gambit vs 4...Bc5 (Italian & 6.Bxf7+! Trap)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "8"]
+[White "Scotch Gambit"]
+[Black "4...Bc5 Classical"]
+[Result "*"]
+[ECO "C55"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5
+5. c3 (5. Ng5 Nh6 6. Nxf7 Nxf7 7. Bxf7+ Kxf7 8. Qh5+ g6 9. Qxc5 {Wild f7 raid dragging Black's king into the center!})
+5... dxc3 $2 (5... Nf6 6. cxd4 Bb4+ 7. Bd2 Bxd2+ 8. Nbxd2 d5 9. exd5 Nxd5 10. Qb3 Nce7 11. O-O {Classic open Italian IQP play.})
+6. Bxf7+ Kxf7 7. Qd5+ Kf8 8. Qxc5+ d6 9. Qxc3 {Signature Scotch Gambit fork winning scores of club games!} *
+
+[Event "Scotch Study 09: Scotch Gambit vs 4...Bb4+ (Double Gambit & 7.Qd5! Trap)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "9"]
+[White "Scotch Gambit"]
+[Black "4...Bb4+ Check Defense"]
+[Result "*"]
+[ECO "C44"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bb4+ 5. c3 dxc3
+6. O-O (6. bxc3 Ba5 (6... Be7 $4 7. Qd5 Nh6 8. Bxh6 O-O 9. Be3 {Instant knockout winning a full piece!}) 7. O-O d6 8. Qb3 Qe7 9. e5 dxe5 10. Ba3 {Single-pawn gambit attack.})
+6... cxb2 7. Bxb2 Nf6 8. Ng5 O-O 9. e5 d5 10. exf6 dxc4 11. Qh5 {Ferocious double-pawn gambit mating attack!} *
+
+[Event "Scotch Study 10: Scotch Gambit vs 4...d6 (Solid Defense)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "10"]
+[White "Scotch Gambit"]
+[Black "4...d6 Solid"]
+[Result "*"]
+[ECO "C44"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 d6
+5. Nxd4 (5. c3 dxc3 6. Nxc3 Nf6 (6... Be7 7. Qb3 Na5 $2 8. Bxf7+ Kf8 9. Qa4 Kxf7 10. Qxa5 {Punishing 7...Na5? immediately!}) 7. Qb3 Qd7 8. O-O Na5 9. Bb5 c6 10. Qa4 {Keep the gambit rolling against 4...d6.})
+5... Nf6 6. Nc3 Be7 7. O-O O-O 8. Re1 {Clean, zero-risk positional edge.} *
+
+[Event "Scotch Study 11: Scotch Gambit Sidelines (4...Be7 & 4...Qf6)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "11"]
+[White "Scotch Gambit"]
+[Black "4...Be7 / 4...Qf6"]
+[Result "*"]
+[ECO "C44"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Be7
+(4... Qf6 5. O-O d6 6. c3 dxc3 7. Nxc3 Nge7 8. Nb5 Kd8 9. Bg5 {Punishing the early queen sortie with relentless tempos.})
+5. c3 dxc3 $4 (5... Nf6 6. e5 Ne4 7. Bd5 Nc5 8. cxd4 {Monster central pawn duo if Black declines.})
+6. Qd5 Nh6 7. Bxh6 O-O 8. Bc1 {Instant knockout: White wins a full piece by move 8!} *
+
+[Event "Scotch Study 12: Max Lange Attack (4...Nf6 5.O-O Bc5 6.e5!)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "12"]
+[White "Scotch Gambit"]
+[Black "Max Lange Attack"]
+[Result "*"]
+[ECO "C55"]
+
+1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Nf6 5. O-O Bc5
+6. e5 d5 (6... Ng4 $2 7. Bf4 O-O 8. h3 Nh6 9. Bxh6 gxh6 10. c3 {Shredding Black's kingside shelter.})
+7. exf6 dxc4 8. Re1+ Be6 9. Ng5 Qd5 (9... Qxf6 $4 10. Nxe6 fxe6 11. Qh5+ g6 12. Qxc5 {Signature Max Lange trap winning a clean piece!})
+10. Nc3 Qf5 11. Nce4 O-O-O 12. g4 {Relentless Max Lange tactical fireworks!} *

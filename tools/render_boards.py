@@ -604,9 +604,151 @@ CARO_KANN_DIAGRAMS: List[DiagramSpec] = [
 ]
 
 
+SCOTCH_DIAGRAMS: List[DiagramSpec] = [
+    # Part 1: Scotch Game (1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4)
+    DiagramSpec(
+        filename="01-scotch-4-Nf6.svg",
+        title="Scotch Game Main Line: 4...Nf6 (Mieses)",
+        subtitle="1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Nxd4 Nf6 5.Nxc6 bxc6 6.e5 Qe7 7.Qe2 Nd5 8.c4",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f3d4", "g8f6", "d4c6", "b7c6", "e4e5", "d8e7",
+            "d1e2", "f6d5", "c2c4",
+        ],
+        arrows=[("c4", "d5", "green"), ("c8", "a6", "blue"), ("b2", "b3", "green")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="02-scotch-4-Bc5.svg",
+        title="Scotch Classical: 4...Bc5 5.Be3 Qf6",
+        subtitle="4.Nxd4 Bc5 5.Be3 Qf6 6.c3 Nge7 7.Bc4",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f3d4", "f8c5", "c1e3", "d8f6", "c2c3", "g8e7", "f1c4",
+        ],
+        arrows=[("e1", "g1", "green"), ("c6", "e5", "blue"), ("f2", "f4", "amber")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="03-scotch-4-Qh4.svg",
+        title="Scotch Steinitz: 4...Qh4 5.Nc3 Bb4",
+        subtitle="4.Nxd4 Qh4 5.Nc3 Bb4 6.Be2 Qxe4 7.Nb5",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f3d4", "d8h4", "b1c3", "f8b4", "f1e2", "h4e4", "d4b5",
+        ],
+        arrows=[("b5", "c7", "red"), ("b4", "c3", "blue"), ("e1", "g1", "green")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="04-scotch-4-Nxd4.svg",
+        title="Scotch Exchange: 4...Nxd4 5.Qxd4",
+        subtitle="4.Nxd4 Nxd4 5.Qxd4 d6 6.Nc3 Nf6 7.Bf4",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f3d4", "c6d4", "d1d4", "d7d6", "b1c3", "g8f6", "c1f4",
+        ],
+        arrows=[("e1", "c1", "green"), ("f1", "c4", "amber"), ("f8", "e7", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="05-scotch-sidelines.svg",
+        title="Scotch vs 4...Bb4+ (5.c3 & 7.Nf5!)",
+        subtitle="4.Nxd4 Bb4+ 5.c3 Bc5 6.Be3 Bb6 7.Nf5",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f3d4", "f8b4", "c2c3", "b4c5", "c1e3", "c5b6", "d4f5",
+        ],
+        arrows=[("f5", "g7", "red"), ("e3", "b6", "green"), ("d8", "f6", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="06-scotch-declined.svg",
+        title="Scotch Declined: 3...d6 / 3...Nf6",
+        subtitle="1.e4 e5 2.Nf3 Nc6 3.d4 d6 4.dxe5 dxe5 5.Qxd8+ Kxd8 6.Bc4",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "d7d6",
+            "d4e5", "d6e5", "d1d8", "e8d8", "f1c4",
+        ],
+        arrows=[("c4", "f7", "red"), ("b1", "c3", "green"), ("f7", "f6", "blue")],
+        flipped=False,
+    ),
+    # Part 2: Scotch Gambit (1.e4 e5 2.Nf3 Nc6 3.d4 exd4 4.Bc4)
+    DiagramSpec(
+        filename="07-gambit-4-Nf6.svg",
+        title="Scotch Gambit: 4...Nf6 5.O-O! Nxe4 6.Re1",
+        subtitle="4.Bc4 Nf6 5.O-O Nxe4 6.Re1 d5 7.Bxd5 Qxd5 8.Nc3",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f1c4", "g8f6", "e1g1", "f6e4", "f1e1", "d7d5",
+            "c4d5", "d8d5", "b1c3",
+        ],
+        arrows=[("c3", "d5", "red"), ("c3", "e4", "red"), ("e1", "e8", "green")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="08-gambit-4-Bc5.svg",
+        title="Scotch Gambit vs 4...Bc5 (5.c3 dxc3? 6.Bxf7+!)",
+        subtitle="4.Bc4 Bc5 5.c3 dxc3 6.Bxf7+ Kxf7 7.Qd5+",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f1c4", "f8c5", "c2c3", "d4c3", "c4f7", "e8f7", "d1d5",
+        ],
+        arrows=[("d5", "f7", "red"), ("d5", "c5", "red")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="09-gambit-4-Bb4.svg",
+        title="Scotch Gambit vs 4...Bb4+ (6.O-O! Double Gambit)",
+        subtitle="4.Bc4 Bb4+ 5.c3 dxc3 6.O-O cxb2 7.Bxb2",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f1c4", "f8b4", "c2c3", "d4c3", "e1g1", "c3b2", "c1b2",
+        ],
+        arrows=[("b2", "g7", "red"), ("c4", "f7", "green"), ("g8", "f6", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="10-gambit-4-d6.svg",
+        title="Scotch Gambit vs 4...d6 (Clean Recapture)",
+        subtitle="4.Bc4 d6 5.Nxd4 Nf6 6.Nc3 Be7 7.O-O O-O",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f1c4", "d7d6", "f3d4", "g8f6", "b1c3", "f8e7", "e1g1", "e8g8",
+        ],
+        arrows=[("f1", "e1", "green"), ("c1", "f4", "green"), ("c6", "e5", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="11-gambit-sidelines.svg",
+        title="Scotch Gambit Trap: 4...Be7 5.c3 dxc3 6.Qd5!",
+        subtitle="4.Bc4 Be7 5.c3 dxc3 6.Qd5 Nh6 7.Bxh6",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f1c4", "f8e7", "c2c3", "d4c3", "d1d5", "g8h6", "c1h6",
+        ],
+        arrows=[("d5", "f7", "red"), ("e8", "g8", "blue"), ("h6", "c1", "green")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="12-gambit-max-lange.svg",
+        title="Max Lange Attack (5.O-O Bc5 6.e5!)",
+        subtitle="4.Bc4 Nf6 5.O-O Bc5 6.e5 d5 7.exf6 dxc4 8.Re1+ Be6 9.Ng5 Qd5 10.Nc3",
+        uci_moves=[
+            "e2e4", "e7e5", "g1f3", "b8c6", "d2d4", "e5d4",
+            "f1c4", "g8f6", "e1g1", "f8c5", "e4e5", "d7d5",
+            "e5f6", "d5c4", "f1e1", "c8e6", "f3g5", "d8d5", "b1c3",
+        ],
+        arrows=[("c3", "d5", "red"), ("e1", "e8", "red"), ("g5", "e6", "green")],
+        flipped=False,
+    ),
+]
+
+
 OPENING_SUITES: Dict[str, List[DiagramSpec]] = {
     "sicilian-alapin": ALAPIN_DIAGRAMS,
     "caro-kann": CARO_KANN_DIAGRAMS,
+    "scotch": SCOTCH_DIAGRAMS,
 }
 
 
