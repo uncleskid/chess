@@ -867,11 +867,124 @@ FRENCH_EXCHANGE_DIAGRAMS: List[DiagramSpec] = [
 ]
 
 
+MODERN_DEFENSE_DIAGRAMS: List[DiagramSpec] = [
+    # Part 1: 150 Attack (1.e4 g6 2.d4 Bg7 3.Nc3 d6 4.Be3) + Move-3 Sidelines
+    DiagramSpec(
+        filename="01-150-attack-nf6.svg",
+        title="150 Attack Main Line: 4...Nf6 5.Qd2 O-O 6.O-O-O",
+        subtitle="1.e4 g6 2.d4 Bg7 3.Nc3 d6 4.Be3 Nf6 5.Qd2 O-O 6.O-O-O c6 7.f3 b5 8.h4",
+        uci_moves=[
+            "e2e4", "g7g6", "d2d4", "f8g7", "b1c3", "d7d6",
+            "c1e3", "g8f6", "d1d2", "e8g8", "e1c1", "c7c6",
+            "f2f3", "b7b5", "h2h4",
+        ],
+        arrows=[("e3", "h6", "green"), ("h4", "h5", "green"), ("b5", "b4", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="02-150-attack-a6.svg",
+        title="150 Attack vs Tiger's Modern (4...a6 5.Qd2 b5 6.h4!)",
+        subtitle="3.Nc3 d6 4.Be3 a6 5.Qd2 b5 6.h4 h5 7.f3 Bb7 8.O-O-O",
+        uci_moves=[
+            "e2e4", "g7g6", "d2d4", "f8g7", "b1c3", "d7d6",
+            "c1e3", "a7a6", "d1d2", "b7b5", "h2h4", "h7h5",
+            "f2f3", "c8b7", "e1c1",
+        ],
+        arrows=[("g1", "h3", "green"), ("e3", "g5", "amber"), ("b8", "d7", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="03-150-attack-c6.svg",
+        title="150 Attack vs 4...c6 (5.Qd2 b5 6.Bd3!)",
+        subtitle="3.Nc3 d6 4.Be3 c6 5.Qd2 b5 6.Bd3 Nd7 7.Nf3 Nb6 8.O-O",
+        uci_moves=[
+            "e2e4", "g7g6", "d2d4", "f8g7", "b1c3", "d7d6",
+            "c1e3", "c7c6", "d1d2", "b7b5", "f1d3", "b8d7",
+            "g1f3", "d7b6", "e1g1",
+        ],
+        arrows=[("a2", "a4", "green"), ("f1", "e1", "green"), ("b6", "c4", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="04-150-attack-nc6.svg",
+        title="150 Attack vs 4...Nc6 (5.Qd2 e5 6.d5!)",
+        subtitle="3.Nc3 d6 4.Be3 Nc6 5.Qd2 e5 6.d5 Nce7 7.O-O-O",
+        uci_moves=[
+            "e2e4", "g7g6", "d2d4", "f8g7", "b1c3", "d7d6",
+            "c1e3", "b8c6", "d1d2", "e7e5", "d4d5", "c6e7", "e1c1",
+        ],
+        arrows=[("f2", "f3", "green"), ("h2", "h4", "green"), ("f7", "f5", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="05-modern-pterodactyl.svg",
+        title="Crushing the Pterodactyl (3...c5 4.dxc5! ... 7.Qb4!)",
+        subtitle="3.Nc3 c5 4.dxc5 Bxc3+ 5.bxc3 Qa5 6.Qd4 Nf6 7.Qb4!",
+        uci_moves=[
+            "e2e4", "g7g6", "d2d4", "f8g7", "b1c3", "c7c5",
+            "d4c5", "g7c3", "b2c3", "d8a5", "d1d4", "g8f6", "d4b4",
+        ],
+        arrows=[("b4", "a5", "red"), ("b4", "c5", "green"), ("g1", "f3", "amber")],
+        flipped=False,
+    ),
+    # Part 2: Austrian Attack (1.e4 g6 2.d4 Bg7 3.Nc3 d6 4.f4!)
+    DiagramSpec(
+        filename="06-austrian-nf6.svg",
+        title="Austrian Attack Main Line (4.f4 Nf6 5.Nf3 O-O 6.Bd3)",
+        subtitle="4.f4 Nf6 5.Nf3 O-O 6.Bd3 Nc6 7.e5! dxe5 8.fxe5 Nd5",
+        uci_moves=[
+            "e2e4", "g7g6", "d2d4", "f8g7", "b1c3", "d7d6",
+            "f2f4", "g8f6", "g1f3", "e8g8", "f1d3", "b8c6",
+            "e4e5", "d6e5", "f4e5", "f6d5",
+        ],
+        arrows=[("d3", "e4", "green"), ("e1", "g1", "green"), ("d5", "c3", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="07-austrian-c6.svg",
+        title="Austrian vs 4...c6 (7.Qd2! Poisoned b2 Pawn)",
+        subtitle="4.f4 c6 5.Nf3 Bg4 6.Be3 Qb6 7.Qd2! Qxb2 8.Rb1 Qa3 9.Rxb7",
+        uci_moves=[
+            "e2e4", "g7g6", "d2d4", "f8g7", "b1c3", "d7d6",
+            "f2f4", "c7c6", "g1f3", "c8g4", "c1e3", "d8b6",
+            "d1d2", "b6b2", "a1b1", "b2a3", "b1b7",
+        ],
+        arrows=[("f1", "c4", "green"), ("e1", "g1", "green"), ("g4", "f3", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="08-austrian-a6.svg",
+        title="Austrian vs Tiger's Modern (4...a6 5.Nf3 b5 6.Bd3 Nd7 7.e5!)",
+        subtitle="4.f4 a6 5.Nf3 b5 6.Bd3 Nd7 7.e5! Bb7 8.O-O",
+        uci_moves=[
+            "e2e4", "g7g6", "d2d4", "f8g7", "b1c3", "d7d6",
+            "f2f4", "a7a6", "g1f3", "b7b5", "f1d3", "b8d7",
+            "e4e5", "c8b7", "e1g1",
+        ],
+        arrows=[("d3", "e4", "green"), ("d1", "e2", "green"), ("c7", "c5", "blue")],
+        flipped=False,
+    ),
+    DiagramSpec(
+        filename="09-austrian-hippo.svg",
+        title="Austrian vs Hippo / 4...e6 (8.Qe1! + f5 Storm)",
+        subtitle="4.f4 e6 5.Nf3 Ne7 6.Bd3 O-O 7.O-O b6 8.Qe1",
+        uci_moves=[
+            "e2e4", "g7g6", "d2d4", "f8g7", "b1c3", "d7d6",
+            "f2f4", "e7e6", "g1f3", "g8e7", "f1d3", "e8g8",
+            "e1g1", "b7b6", "d1e1",
+        ],
+        arrows=[("e1", "h4", "green"), ("f4", "f5", "red"), ("c8", "b7", "blue")],
+        flipped=False,
+    ),
+]
+
+
 OPENING_SUITES: Dict[str, List[DiagramSpec]] = {
     "sicilian-alapin": ALAPIN_DIAGRAMS,
     "caro-kann": CARO_KANN_DIAGRAMS,
     "scotch": SCOTCH_DIAGRAMS,
     "french-exchange": FRENCH_EXCHANGE_DIAGRAMS,
+    "modern-defense": MODERN_DEFENSE_DIAGRAMS,
 }
 
 

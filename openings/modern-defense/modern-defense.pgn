@@ -1,0 +1,132 @@
+[Event "Modern Defense Study 01: 150 Attack (4.Be3) vs 4...Nf6 (Pirc Main Line)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "1"]
+[White "Modern Defense White Repertoire"]
+[Black "150 Attack vs 4...Nf6"]
+[Result "*"]
+[ECO "B07"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Be3 {The 150 Attack: Be3 + Qd2 + f3 + O-O-O + Bh6 + h4-h5!}
+4... Nf6 5. Qd2 O-O
+(5... c6 6. f3 b5 7. Bh6 Bxh6 8. Qxh6 Nbd7 9. O-O-O {Immediate 7.Bh6! strips Black's dark-square defender and strands the king!})
+(5... Ng4 6. Bg5 h6 7. Bh4 g5 8. Bg3 {Sidestepping 5...Ng4 provokes crippling kingside weaknesses before f3 + O-O-O + h4!})
+6. O-O-O c6 7. f3 b5 8. h4 h5 9. Kb1 {Textbook Yugoslav-style opposite-side attack with Bh6, Nge2, and g4 next!} *
+
+[Event "Modern Defense Study 02: 150 Attack vs Tiger's Modern (4...a6)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "2"]
+[White "Modern Defense White Repertoire"]
+[Black "150 Attack vs 4...a6"]
+[Result "*"]
+[ECO "B06"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Be3 a6
+5. Qd2 (5. f4 b5 6. Nf3 Bb7 7. Bd3 Nd7 8. e5 {GM Kaufman's 5.f4! central refutation of Tiger's Modern!})
+5... b5 (5... Nd7 6. h4 h6 7. f3 b5 8. O-O-O {Fast h4 + O-O-O + g4 against flexible ...Nd7.})
+6. h4 h5 7. f3 Bb7 8. O-O-O {Universal 150 counterstrike: 6.h4! ruins Black's kingside shelter before Nh3 and Kb1.} *
+
+[Event "Modern Defense Study 03: 150 Attack vs 4...c6 (...b5, ...Qa5 & ...d5?)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "3"]
+[White "Modern Defense White Repertoire"]
+[Black "150 Attack vs 4...c6"]
+[Result "*"]
+[ECO "B06"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Be3 c6 5. Qd2 b5
+(5... Qa5 6. f3 b5 7. h4 h5 8. Nh3 {Countering ...Qa5 with kingside space and Nh3-f2.})
+(5... d5 $2 6. e5 f6 7. f4 {Punishing tempo-losing 5...d5? by locking Bg7 behind an iron wall!})
+6. Bd3 Nd7 7. Nf3 Nb6 8. O-O {Smart flexible short castling: Black's ...b5 hits thin air while White plays a4 and Re1!} *
+
+[Event "Modern Defense Study 04: 150 Attack vs 4...Nc6, 4...Nd7 & 4...e5?"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "4"]
+[White "Modern Defense White Repertoire"]
+[Black "150 Attack vs 4...Nc6 / Nd7 / e5?"]
+[Result "*"]
+[ECO "B06"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. Be3 Nc6
+(4... Nd7 5. Qd2 c6 6. f3 b5 7. h4 h5 8. Nh3 {Standard 150 pressure against quiet ...Nd7.})
+(4... e5 $2 5. dxe5 dxe5 6. Qxd8+ Kxd8 7. O-O-O+ {Castling with check on the open d-file: dream endgame for White!})
+5. Qd2 e5 6. d5 Nce7 7. O-O-O f5 8. f3 {Gaining huge central space with tempo before launching h4 and Nge2/Nh3.} *
+
+[Event "Modern Defense Study 05: Crushing Pure Move-3 Sidelines (Pterodactyl 3...c5, Gurgenidze 3...c6, Hippo 3...b6)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "5"]
+[White "Modern Defense White Repertoire"]
+[Black "Move-3 Sidelines (3...c5 / c6 / b6)"]
+[Result "*"]
+[ECO "B06"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 c5
+(3... c6 4. f4 d5 5. e5 h5 6. Nf3 Nh6 7. Be3 {Gurgenidze refutation: 5.e5 locks out Bg7 with a massive space edge.})
+(3... b6 4. Nf3 Bb7 5. Bc4 e6 6. O-O Ne7 7. Re1 {Hippo / Mongredien: harmonious development followed by Bf4, Qd2, and d5!})
+4. dxc5 Bxc3+ 5. bxc3 Qa5 6. Qd4 {Double attack: defends c3 and hits the undefended h8-rook!}
+6... Nf6 7. Qb4 {Engine #1 Pterodactyl refutation: defends c5 and c3 while forcing a winning queen trade or passive retreat!}
+7... Qc7 8. Nf3 {White keeps a clean extra pawn, the bishop pair, and dominating development!} *
+
+[Event "Modern Defense Study 06: Austrian Attack (4.f4!) vs 4...Nf6 (Weiss Main & 8.e6!)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "6"]
+[White "Modern Defense White Repertoire"]
+[Black "Austrian Attack vs 4...Nf6"]
+[Result "*"]
+[ECO "B09"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. f4 {The Austrian Attack: building the three-pawn Mega Center!}
+4... Nf6 5. Nf3 O-O
+(5... c5 6. Bb5+ Bd7 7. e5 Ng4 8. e6 fxe6 9. Ng5 {Legendary 8.e6! tactical knockout against early 5...c5!})
+6. Bd3 Nc6
+(6... Na6 7. O-O c5 8. d5 {Claiming crushing Benoni space before Qe1-h4 and f5!})
+7. e5 dxe5 8. fxe5 Nd5 9. Be4 {Weiss Variation main line: open f-file, central bishop with tempo, and fast O-O!} *
+
+[Event "Modern Defense Study 07: Austrian Attack vs 4...c6 (Poisoned b2 & 5...d5)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "7"]
+[White "Modern Defense White Repertoire"]
+[Black "Austrian Attack vs 4...c6"]
+[Result "*"]
+[ECO "B06"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. f4 c6 5. Nf3 Bg4
+(5... d5 6. e5 Bg4 7. h3 Bxf3 8. Qxf3 {Bishop pair plus iron central space against 5...d5.})
+(5... Nf6 6. Bd3 O-O 7. O-O Bg4 8. h3 {Clean classical Austrian Attack edge.})
+6. Be3 Qb6 7. Qd2 {Fearlessly offering the poisoned b2-pawn!}
+7... Qxb2 8. Rb1 Qa3 9. Rxb7 {Rook invades the 7th rank with Bc4 and O-O next—crushing initiative!} *
+
+[Event "Modern Defense Study 08: Austrian Attack vs Tiger's Modern (4...a6)"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "8"]
+[White "Modern Defense White Repertoire"]
+[Black "Austrian Attack vs 4...a6"]
+[Result "*"]
+[ECO "B06"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. f4 a6
+5. Nf3 (5. a4 Nf6 6. Nf3 O-O 7. Bd3 {Prophylactic 5.a4! kills ...b5 completely and leaves 4...a6 wasted!})
+5... b5 6. Bd3 Nd7
+(6... Bb7 7. O-O Nd7 8. Qe1 {Classic Qe1-h4 + f5 kingside attack!})
+7. e5 Bb7 8. O-O {Meeting flank play with a central thunderbolt—Be4, Qe2, and f5 come next!} *
+
+[Event "Modern Defense Study 09: Austrian Attack vs Hippo (4...e6) & 4...Nc6 / 4...Nd7"]
+[Site "Personal Repertoire"]
+[Date "2026.12.30"]
+[Round "9"]
+[White "Modern Defense White Repertoire"]
+[Black "Austrian Attack vs Hippo / Nc6 / Nd7"]
+[Result "*"]
+[ECO "B06"]
+
+1. e4 g6 2. d4 Bg7 3. Nc3 d6 4. f4 e6
+(4... Nc6 5. Be3 Nf6 6. Nf3 O-O 7. e5 Ng4 8. Bg1 {Reinforcing d4, seizing space with 7.e5!, and kicking Ng4 with h3.})
+(4... Nd7 5. Nf3 c5 6. d5 Ngf6 7. a4 O-O 8. Bd3 {Benoni space clamp plus prophylactic 7.a4! against ...b5.})
+5. Nf3 Ne7 6. Bd3 O-O 7. O-O b6 8. Qe1 {Textbook anti-Hippo killer: Qe1-h4 followed by f4-f5!!} *

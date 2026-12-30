@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Defense (vs 1.e4 g6) — Interactive White Opening Guide</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --card-subtle: #f1f5f9;
+      --border: #e2e8f0;
+      --divider: #e2e8f0;
+      --fg: #0f172a;
+      --muted: #475569;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --primary-fg: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-fg: #1e293b;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0b1120;
+        --card: #111827;
+        --card-subtle: #1e293b;
+        --border: #1f2937;
+        --divider: #1f2937;
+        --fg: #f1f5f9;
+        --muted: #94a3b8;
+        --primary: #3b82f6;
+        --primary-hover: #2563eb;
+        --primary-fg: #ffffff;
+        --secondary: #1e293b;
+        --secondary-fg: #e2e8f0;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #0b1120;
+      --card: #111827;
+      --card-subtle: #1e293b;
+      --border: #1f2937;
+      --divider: #1f2937;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-fg: #ffffff;
+      --secondary: #1e293b;
+      --secondary-fg: #e2e8f0;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 14px 36px;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 0.8rem;
+    }
+
+    .topbar-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      text-decoration: none;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn:hover { background: var(--card-subtle); }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      white-space: nowrap;
+      padding-bottom: 2px;
+    }
+
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .tab-btn:hover { color: var(--fg); background: var(--card-subtle); }
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .line-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 14px;
+    }
+
+    .line-pill {
+      flex: 0 0 auto;
+      padding: 7px 12px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .line-pill:hover { background: var(--card-subtle); }
+    .line-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (min-width: 780px) {
+      .layout { grid-template-columns: 1fr 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .board-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+    }
+
+    .eco {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .board-title {
+      margin: 5px 0 0;
+      font-size: 1rem;
+      font-weight: 750;
+    }
+
+    .board-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .sm-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .sm-btn:hover { background: var(--card-subtle); }
+    .sm-btn.secondary {
+      background: var(--secondary);
+      color: var(--secondary-fg);
+    }
+
+    .branch-bar {
+      padding-top: 10px;
+      margin-bottom: 12px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin: 0 0 6px;
+    }
+
+    .branch-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .branch-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: none;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      cursor: pointer;
+    }
+    .branch-btn:hover { opacity: 0.88; }
+    .branch-btn.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .board-wrap {
+      width: 100%;
+      max-width: 440px;
+      margin: 0 auto 12px;
+      user-select: none;
+    }
+
+    .board-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .playback {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--divider);
+      margin-bottom: 10px;
+    }
+
+    .play-group {
+      display: flex;
+      gap: 6px;
+    }
+
+    .play-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+    }
+    .play-btn:hover { background: var(--card-subtle); }
+    .play-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .play-btn.primary:hover { background: var(--primary-hover); }
+
+    .step-ind {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .move-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .move-pill {
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: 0.76rem;
+      border: none;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      cursor: pointer;
+    }
+    .move-pill:hover { opacity: 0.85; }
+    .move-pill.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      font-weight: 700;
+    }
+
+    .notes-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .note-block {
+      padding-top: 12px;
+      border-top: 1px solid var(--divider);
+    }
+    .note-block:first-child {
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .note-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .note-text {
+      margin: 4px 0 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .plan-list {
+      list-style: none;
+      padding: 0;
+      margin: 8px 0 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .plan-item {
+      border-left: 3px solid var(--border);
+      padding-left: 10px;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+    .plan-item.loaded { border-left-color: var(--primary); }
+
+    .plan-btn {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 9px;
+      border-radius: 5px;
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: var(--secondary);
+      color: var(--secondary-fg);
+      cursor: pointer;
+    }
+    .plan-btn:hover { opacity: 0.86; }
+    .plan-btn.loaded {
+      background: var(--primary);
+      color: var(--primary-fg);
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--divider);
+      vertical-align: top;
+    }
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .compare-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-top: 14px;
+    }
+    @media (min-width: 640px) {
+      .compare-cards { grid-template-columns: 1fr 1fr; }
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Hub Bar -->
+    <nav class="topbar" aria-label="Repository navigation">
+      <div class="topbar-links">
+        <a class="nav-btn" href="../../index.html">&larr; All Openings</a>
+        <a class="nav-btn" href="modern-defense.pgn" download>Download PGN</a>
+        <a class="nav-btn" href="https://github.com/uncleskid/chess/blob/main/openings/modern-defense/01-modern-defense-white-guide.md" target="_blank" rel="noopener">Markdown Notes</a>
+      </div>
+      <button id="theme-toggle" class="nav-btn" onclick="toggleTheme()">Theme: Auto</button>
+    </nav>
+
+    <!-- Header -->
+    <header>
+      <div>
+        <h1>Crushing the Modern Defense</h1>
+        <p class="subtitle">
+          Complete White main-line repertoire against <span class="mono">1.e4 g6 2.d4 Bg7 3.Nc3</span> (150 Attack <span class="mono">4.Be3</span>, Austrian <span class="mono">4.f4!</span> &amp; Pterodactyl Refutation)
+        </p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button id="tab-attack150" class="tab-btn" role="tab" onclick="setSection('attack150')">150 Attack (4.Be3) &amp; Sidelines</button>
+        <button id="tab-austrian" class="tab-btn" role="tab" onclick="setSection('austrian')">Austrian Attack (4.f4!)</button>
+        <button id="tab-compare" class="tab-btn" role="tab" onclick="setSection('compare')">Compare</button>
+      </div>
+    </header>
+
+    <!-- Explorer View -->
+    <div id="explorer-view">
+      <div id="line-selector" class="line-strip"></div>
+
+      <div class="layout">
+        <!-- Board Column -->
+        <section class="card">
+          <div class="board-header">
+            <div>
+              <div class="badges">
+                <span id="badge-freq" class="badge"></span>
+                <span id="badge-eco" class="eco mono"></span>
+              </div>
+              <h2 id="board-title" class="board-title"></h2>
+            </div>
+            <div class="board-actions">
+              <button id="btn-arrows" class="sm-btn secondary" onclick="toggleArrows()">Arrows: On</button>
+              <button id="btn-flip" class="sm-btn" onclick="toggleFlip()">Flip</button>
+            </div>
+          </div>
+
+          <div id="branch-bar" class="branch-bar hidden">
+            <div class="section-label">Continuation / Response Line</div>
+            <div id="branch-selector" class="branch-pills"></div>
+          </div>
+
+          <div id="board-container" class="board-wrap"></div>
+
+          <div class="playback">
+            <div class="play-group">
+              <button class="play-btn mono" onclick="goStep(0)" aria-label="Start position">|&lt;</button>
+              <button class="play-btn mono" onclick="stepBy(-1)" aria-label="Previous move">&lt;</button>
+              <button class="play-btn primary mono" onclick="stepBy(1)" aria-label="Next move">&gt;</button>
+              <button class="play-btn mono" onclick="goStep(currentBranch().moves.length)" aria-label="End of line">&gt;|</button>
+            </div>
+            <span id="step-indicator" class="step-ind mono"></span>
+          </div>
+
+          <div id="move-pills" class="move-pills"></div>
+        </section>
+
+        <!-- Notes Column -->
+        <section class="notes-stack">
+          <div class="card">
+            <div class="note-block">
+              <div class="note-head">
+                <h3 class="section-label">Move Commentary</h3>
+                <span id="branch-tag" class="eco mono"></span>
+              </div>
+              <p id="move-note" class="note-text"></p>
+            </div>
+
+            <div class="note-block">
+              <h3 class="section-label">Black's Idea</h3>
+              <p id="black-idea" class="note-text"></p>
+            </div>
+
+            <div class="note-block">
+              <h3 class="section-label">White's Main Plans</h3>
+              <ul id="white-plans" class="plan-list"></ul>
+            </div>
+
+            <div class="note-block">
+              <h3 class="section-label">Watch-Out / Key Tip</h3>
+              <p id="key-tip" class="note-text"></p>
+            </div>
+          </div>
+
+          <div class="card legend">
+            <strong style="color: var(--fg);">Arrow Key:</strong>
+            <span class="legend-item"><span class="dot" style="background:#15803d"></span>White's main idea</span>
+            <span class="legend-item"><span class="dot" style="background:#2563eb"></span>Black's counterplay</span>
+            <span class="legend-item"><span class="dot" style="background:#d97706"></span>Alternative option</span>
+            <span class="legend-item"><span class="dot" style="background:#dc2626"></span>Tactical threat / trap</span>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- Comparison View -->
+    <div id="compare-view" class="hidden">
+      <div class="card">
+        <h2 class="board-title" style="margin-top:0;">150 Attack (4.Be3) vs. Austrian Attack (4.f4!)</h2>
+        <p class="subtitle" style="margin-bottom:14px;">
+          Against <span class="mono">1.e4 g6 2.d4 Bg7 3.Nc3</span>, Black surrenders the center hoping to counterpunch later. Both weapons punish Black directly—choose your preferred style!
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>150 Attack (<span class="mono">4.Be3 + Qd2 + O-O-O</span>)</th>
+                <th>Austrian Attack (<span class="mono">4.f4!</span>)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Core Recipe</strong></td>
+                <td><span class="mono">Be3</span>, <span class="mono">Qd2</span>, <span class="mono">f3</span>, <span class="mono">O-O-O</span>, <span class="mono">Bh6</span> (swap Black's prized g7-bishop), and <span class="mono">h4-h5</span>!</td>
+                <td>Build the three-pawn Mega Center (<span class="mono">d4+e4+f4</span>), play <span class="mono">Nf3 + Bd3 + O-O</span>, and blast open <span class="mono">e5!</span> or <span class="mono">Qe1-h4 + f5</span>.</td>
+              </tr>
+              <tr>
+                <td><strong>Memory Burden</strong></td>
+                <td>Very low — universal attacking scheme that works identically against both Modern and Pirc move orders.</td>
+                <td>Medium — requires knowing concrete tactical punches (<span class="mono">7.e5!</span>, <span class="mono">8.e6!</span> vs <span class="mono">5...c5</span>, <span class="mono">7.Qd2!</span> vs <span class="mono">...Qb6</span>).</td>
+              </tr>
+              <tr>
+                <td><strong>King Safety</strong></td>
+                <td>Opposite-side castling (<span class="mono">O-O-O</span> vs <span class="mono">O-O</span>): sharp attacking race!</td>
+                <td>Same-side castling (<span class="mono">O-O</span> vs <span class="mono">O-O</span>): safer king, crushing space advantage.</td>
+              </tr>
+              <tr>
+                <td><strong>Anti-Modern Sidelines</strong></td>
+                <td colspan="2">Both start with <span class="mono">3.Nc3</span>, so your move-3 refutations are identical: <span class="mono">3...c5 4.dxc5! ... 7.Qb4!</span> (Pterodactyl), <span class="mono">3...c6 4.f4 d5 5.e5</span> (Gurgenidze), and <span class="mono">3...b6 4.Nf3</span> (Hippo).</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="compare-cards">
+        <div class="card">
+          <h3 class="board-title" style="margin-top:0;">When to Play the 150 Attack (4.Be3)</h3>
+          <p class="note-text" style="color:var(--muted);">
+            Play <strong>4.Be3</strong> if you want one plug-and-play weapon against every <span class="mono">1...g6</span> and <span class="mono">1...d6</span> player. The recipe (<span class="mono">Be3 + Qd2 + f3 + O-O-O + Bh6 + h4-h5</span>) virtually plays itself and crushes passive club defenders on the kingside.
+          </p>
+        </div>
+        <div class="card">
+          <h3 class="board-title" style="margin-top:0;">When to Play the Austrian Attack (4.f4!)</h3>
+          <p class="note-text" style="color:var(--muted);">
+            Play <strong>4.f4!</strong> if you love claiming maximum central space and blasting open the e-file with <strong>e5!</strong> or launching <strong>Qe1-h4 + f5</strong> against Hippo setups while keeping your own king safely tucked away on g1.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const THEME_KEY = "chess_study_theme";
+    function applyTheme(mode) {
+      const root = document.documentElement;
+      if (mode === "light" || mode === "dark") {
+        root.setAttribute("data-theme", mode);
+      } else {
+        root.removeAttribute("data-theme");
+      }
+      const label = mode === "dark" ? "Theme: Dark" : mode === "light" ? "Theme: Light" : "Theme: Auto";
+      document.getElementById("theme-toggle").textContent = label;
+    }
+
+    function toggleTheme() {
+      const cur = localStorage.getItem(THEME_KEY) || "auto";
+      const next = cur === "auto" ? "dark" : cur === "dark" ? "light" : "auto";
+      localStorage.setItem(THEME_KEY, next);
+      applyTheme(next);
+    }
+
+    const FILES = "abcdefgh";
+    const RANKS = "87654321";
+
+    const PIECE_SVG = {
+      wP: `<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#ffffff" stroke="#1c1917" stroke-width="1.6" stroke-linecap="round"/>`,
+      bP: `<path d="M22.5 9c-2.21 0-4 1.79-4 4 0 .89.29 1.71.78 2.38C17.33 16.5 16 18.59 16 21c0 2.03.94 3.84 2.41 5.03-3 1.06-7.41 5.55-7.41 13.47h23c0-7.92-4.41-12.41-7.41-13.47 1.47-1.19 2.41-3 2.41-5.03 0-2.41-1.33-4.5-3.28-5.62.49-.67.78-1.49.78-2.38 0-2.21-1.79-4-4-4z" fill="#1c1917" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round"/>`,
+      wR: `<g fill="#ffffff" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12 36v-4h21v4H12zM11 14V9h4v2h5V9h5v2h5V9h4v5"/><path d="M34 14l-3 3H14l-3-3"/><path d="M31 17v12.5H14V17"/><path d="M31 29.5l1.5 2.5h-20l1.5-2.5"/><path d="M11 14h23" fill="none"/></g>`,
+      bR: `<g fill="#1c1917" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 39h27v-3H9v3zM12.5 32l1.5-2.5h17l1.5 2.5h-20zM12 36v-4h21v4H12z"/><path d="M14 29.5v-13h17v13H14z"/><path d="M14 16.5L11 14h23l-3 2.5H14zM11 14V9h4v2h5V9h5v2h5V9h4v5H11z"/><path d="M12 35.5h21M13 31.5h19M14 29.5h17M14 16.5h17M11 14h23" fill="none" stroke="#f5f5f4" stroke-width="1"/></g>`,
+      wN: `<g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#ffffff"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#ffffff"/><circle cx="15" cy="15.5" r="0.8" fill="#1c1917"/><path d="M9.5 25.5a0.5 0.5 0 1 1-1 0 0.5 0.5 0 1 1 1 0z" fill="#1c1917"/></g>`,
+      bN: `<g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10c10.5 1 16.5 8 16 29H15c0-9 10-6.5 8-21" fill="#1c1917"/><path d="M24 18c.38 2.91-5.55 7.37-8 9-3 2-2.82 4.34-5 4-1.042-.94 1.41-3.04 0-3-1 0 .19 1.23-1 2-1 0-4.003 1-4-4 0-2 6-12 6-12s1.89-1.9 2-3.5c-.73-.994-.5-2-.5-3 1-1 3 2.5 3 2.5h2s.78-1.992 2.5-3c1 0 1 3 1 3" fill="#1c1917"/><circle cx="15" cy="15.5" r="0.9" fill="#f5f5f4" stroke="none"/><path d="M24.55 10.4l-.45 1.45.5.15c3.15 1 5.65 2.49 7.9 6.75S35.75 29.06 35.25 39l-.05.5h2.25l.05-.5c.5-10.06-.88-16.85-3.25-21.34-2.37-4.49-5.79-6.64-9.19-7.16l-.51-.1z" fill="#f5f5f4" stroke="none"/></g>`,
+      wB: `<g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#ffffff"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5"/></g>`,
+      bB: `<g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><g fill="#1c1917"><path d="M9 36c3.39-.97 10.11.43 13.5-2 3.39 2.43 10.11 1.03 13.5 2 0 0 1.65.54 3 2-.68.97-1.65.99-3 .5-3.39-.97-10.11.46-13.5-1-3.39 1.46-10.11.03-13.5 1-1.354.49-2.323.47-3-.5 1.354-1.94 3-2 3-2z"/><path d="M15 32c2.5 2.5 12.5 2.5 15 0 .5-1.5 0-2 0-2 0-2.5-2.5-4-2.5-4 5.5-1.5 6-11.5-5-15.5-11 4-10.5 14-5 15.5 0 0-2.5 1.5-2.5 4 0 0-.5.5 0 2z"/><circle cx="22.5" cy="8" r="2.5"/></g><path d="M17.5 26h10M15 30h15m-7.5-14.5v5M20 18h5" stroke="#f5f5f4" stroke-width="1.2"/></g>`,
+      wQ: `<g fill="#ffffff" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.3"/><circle cx="14" cy="9" r="2.3"/><circle cx="22.5" cy="8" r="2.3"/><circle cx="31" cy="9" r="2.3"/><circle cx="39" cy="12" r="2.3"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0" fill="none"/></g>`,
+      bQ: `<g fill="#1c1917" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.3"/><circle cx="14" cy="9" r="2.3"/><circle cx="22.5" cy="8" r="2.3"/><circle cx="31" cy="9" r="2.3"/><circle cx="39" cy="12" r="2.3"/><path d="M9 26c8.5-1.5 21-1.5 27 0l2.5-12.5L31 25l-.3-14.1-5.2 13.6-3-14.5-3 14.5-5.2-13.6L14 25 6.5 13.5 9 26z"/><path d="M9 26c0 2 1.5 2 2.5 4 1 1.5 1 1 .5 3.5-1.5 1-1.5 2.5-1.5 2.5-1.5 1.5.5 2.5.5 2.5 6.5 1 16.5 1 23 0 0 0 1.5-1 0-2.5 0 0 .5-1.5-1-2.5-.5-2.5-.5-2 .5-3.5 1-2 2.5-2 2.5-4-8.5-1.5-18.5-1.5-27 0z"/><path d="M11.5 30c3.5-1 18.5-1 22 0M12 33.5c6-1 15-1 21 0M11 38.5a35 35 1 0 0 23 0" fill="none" stroke="#f5f5f4" stroke-width="1.1"/></g>`,
+      wK: `<g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#ffffff"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#ffffff"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0"/></g>`,
+      bK: `<g fill="none" stroke="#1c1917" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22.5 11.63V6M20 8h5"/><path d="M22.5 25s4.5-7.5 3-10.5c0 0-1-2.5-3-2.5s-3 2.5-3 2.5c-1.5 3 3 10.5 3 10.5" fill="#1c1917"/><path d="M11.5 37c5.5 3.5 15.5 3.5 21 0v-7s9-4.5 6-10.5c-4-6.5-13.5-3.5-16 4V27v-3.5c-3.5-7.5-13-10.5-16-4-3 6 5 10 5 10V37z" fill="#1c1917"/><path d="M11.5 30c5.5-3 15.5-3 21 0M11.5 33.5c5.5-3 15.5-3 21 0M11.5 37c5.5-3 15.5-3 21 0" stroke="#f5f5f4" stroke-width="1.1"/><path d="M22.5 25v-1.5" stroke="#f5f5f4" stroke-width="1.1"/></g>`
+    };
+
+    const ARROW_HEX = { green: "#15803d", red: "#dc2626", blue: "#2563eb", amber: "#d97706" };
+
+    // Common Modern Defense prefixes
+    const P_MOD = [
+      { uci: "e2e4", san: "1.e4", note: "White claims the center immediately." },
+      { uci: "g7g6", san: "1...g6", note: "The Modern Defense: Black surrenders the center temporarily to fianchetto on g7 and counterpunch later." },
+      { uci: "d2d4", san: "2.d4", note: "Accepting the gift! White builds a full classical two-pawn center." },
+      { uci: "f8g7", san: "2...Bg7", note: "Black's prized dark-squared bishop takes aim at d4 and the long diagonal." },
+      { uci: "b1c3", san: "3.Nc3", note: "Main line! Defending e4 while keeping BOTH the 150 Attack (4.Be3) and Austrian Attack (4.f4!) ready.", arrows: [["c1","e3","green"], ["f2","f4","amber"]] }
+    ];
+
+    const P_150 = [
+      ...P_MOD,
+      { uci: "d7d6", san: "3...d6", note: "Black's standard Modern move—preventing e5 and keeping ...Nf6, ...a6, ...c6, or ...Nc6 flexible." },
+      { uci: "c1e3", san: "4.Be3", note: "The 150 Attack! Simple, lethal recipe: Qd2, f3, O-O-O, Bh6 (trading off Bg7!), and h4-h5!", arrows: [["d1","d2","green"], ["e3","h6","red"]] }
+    ];
+
+    const P_AUS = [
+      ...P_MOD,
+      { uci: "d7d6", san: "3...d6", note: "Standard Modern defense." },
+      { uci: "f2f4", san: "4.f4", note: "The Austrian Attack! White constructs the three-pawn Mega Center (d4+e4+f4) to crush Black before they consolidate!", arrows: [["e4","e5","red"], ["g1","f3","green"]] }
+    ];
+
+    const LINES = {
+      attack150: [
+        {
+          id: "150-nf6",
+          label: "4...Nf6 (Pirc Main Line)",
+          title: "150 Attack (4.Be3) vs 4...Nf6 (Pirc Transposition)",
+          freq: "Main Line #1 (Most Popular)",
+          eco: "ECO B06 / B07",
+          branches: [
+            {
+              label: "5.Qd2 O-O 6.O-O-O c6 7.f3 b5 8.h4 (Storm)",
+              defaultStep: 15,
+              moves: [
+                ...P_150,
+                { uci: "g8f6", san: "4...Nf6", note: "Transposing into the Pirc Defense—developing rapidly to castle kingside." },
+                { uci: "d1d2", san: "5.Qd2", note: "Setting up the Be3+Qd2 battery aiming straight at h6 and clearing queenside castling!", arrows: [["e3","h6","green"], ["e1","c1","green"]] },
+                { uci: "e8g8", san: "5...O-O", note: "Black castles right into the target zone!" },
+                { uci: "e1c1", san: "6.O-O-O", note: "King safe, rook on d1—now the opposite-side attack begins!" },
+                { uci: "c7c6", san: "6...c6", note: "Black prepares ...b5 queenside counterplay." },
+                { uci: "f2f3", san: "7.f3", note: "Shutting down ...Ng4 forever and overprotecting e4!" },
+                { uci: "b7b5", san: "7...b5", note: "Black races on the queenside." },
+                { uci: "h2h4", san: "8.h4", note: "Textbook Yugoslav-style storm: Bh6 and h5 will rip open Black's kingside!", arrows: [["e3","h6","green"], ["h4","h5","green"], ["b5","b4","blue"]] },
+                { uci: "h7h5", san: "8...h5", note: "Black tries to block the h-file—giving White a permanent hook on g5!" },
+                { uci: "c1b1", san: "9.Kb1", note: "Useful prophylactic king step before launching Bh6, Nge2, and g4!" }
+              ]
+            },
+            {
+              label: "5.Qd2 c6 6.f3 b5 7.Bh6! (Immediate Bh6)",
+              defaultStep: 13,
+              moves: [
+                ...P_150,
+                { uci: "g8f6", san: "4...Nf6", note: "Developing." },
+                { uci: "d1d2", san: "5.Qd2", note: "Preparing Bh6 and O-O-O." },
+                { uci: "c7c6", san: "5...c6", note: "Black delays castling to start ...b5 faster." },
+                { uci: "f2f3", san: "6.f3", note: "Solidifying e4 and stopping ...Ng4." },
+                { uci: "b7b5", san: "6...b5", note: "Black grabs queenside space while uncastled." },
+                { uci: "e3h6", san: "7.Bh6", note: "Eliminating Black's prized g7-bishop IMMEDIATELY and stripping away Black's dark-square defenders!", arrows: [["h6","g7","red"], ["h2","h4","green"]] },
+                { uci: "g7h6", san: "7...Bxh6", note: "Black trades (7...O-O 8.h4! gives White a raging attack)." },
+                { uci: "d2h6", san: "8.Qxh6", note: "White's queen invades h6, stopping ...O-O completely while White castles O-O-O and pushes h4-h5!" },
+                { uci: "b8d7", san: "8...Nbd7", note: "Black develops." },
+                { uci: "e1c1", san: "9.O-O-O", note: "White enjoys a safe king, dominating queen on h6, and e5/h4-h5 breaks!" }
+              ]
+            },
+            {
+              label: "5.Qd2 Ng4 6.Bg5 h6 7.Bh4 (vs Early ...Ng4)",
+              defaultStep: 15,
+              moves: [
+                ...P_150,
+                { uci: "g8f6", san: "4...Nf6", note: "Developing." },
+                { uci: "d1d2", san: "5.Qd2", note: "Battery on c1-h6." },
+                { uci: "f6g4", san: "5...Ng4", note: "Common club try—hunting White's dark-squared bishop before White plays f3!" },
+                { uci: "e3g5", san: "6.Bg5", note: "Sidestepping calmly while provoking weakening kingside pawn pushes!", arrows: [["g5","e7","green"]] },
+                { uci: "h7h6", san: "6...h6", note: "Black chases the bishop." },
+                { uci: "g5h4", san: "7.Bh4", note: "Keeping the bishop alive!" },
+                { uci: "g6g5", san: "7...g5", note: "Black overextends severely to chase the bishop—wrecking their kingside forever!" },
+                { uci: "h4g3", san: "8.Bg3", note: "Mission accomplished! Black's f5 and h5 squares are swiss cheese—White follows with f3, O-O-O, and h4!", arrows: [["f2","f3","green"], ["h2","h4","red"]] }
+              ]
+            }
+          ],
+          blackIdea: "Develop the g8-knight to f6, castle short (or delay castling with ...c6/...b5), and counterattack on the queenside.",
+          whitePlans: [
+            { text: "Classic 150 Attack (5.Qd2 O-O 6.O-O-O c6 7.f3 b5 8.h4): castle opposite sides, trade dark-squared bishops with Bh6, and storm the h-file.", branchIdx: 0 },
+            { text: "If Black delays castling (5...c6 6.f3 b5): play 7.Bh6! Bxh6 8.Qxh6 to strand Black's king in the center!", branchIdx: 1 },
+            { text: "If Black hunts your bishop early (5...Ng4): step to 6.Bg5 h6 7.Bh4 g5 8.Bg3—Black's wrecked kingside is a dream target for h4!", branchIdx: 2 }
+          ],
+          keyTip: "Remember the 6-move 150 Attack checklist: Be3, Qd2, f3, O-O-O, Bh6, and h4-h5! Never let 5...Ng4 scare you—6.Bg5! forces Black to weaken their own kingside."
+        },
+        {
+          id: "150-a6",
+          label: "4...a6 (Tiger's Modern)",
+          title: "150 Attack vs Tiger's Modern (4...a6 & ...b5)",
+          freq: "Main Line #2 (Modern Specialist)",
+          eco: "ECO B06",
+          branches: [
+            {
+              label: "5.Qd2 b5 6.h4! h5 7.f3 (Universal 150)",
+              defaultStep: 15,
+              moves: [
+                ...P_150,
+                { uci: "a7a6", san: "4...a6", note: "Tiger's Modern (GM Tiger Hillarp Persson): Black delays ...Nf6 to launch ...b5 and ...Bb7 immediately!" },
+                { uci: "d1d2", san: "5.Qd2", note: "Sticking to the 150 recipe—eyeing h6 and clearing O-O-O." },
+                { uci: "b7b5", san: "5...b5", note: "Black expands rapidly on the queenside." },
+                { uci: "h2h4", san: "6.h4", note: "Immediate kingside counterstrike! Threatening 7.h5 before Black's kingside is developed!", arrows: [["h4","h5","red"], ["f2","f3","green"]] },
+                { uci: "h7h5", san: "6...h5", note: "Black stops h5—at the cost of permanently weakening g5 and making ...O-O very risky!" },
+                { uci: "f2f3", san: "7.f3", note: "Solidifying e4 and preparing Nh3-g5 or O-O-O." },
+                { uci: "c8b7", san: "7...Bb7", note: "Black completes the double fianchetto." },
+                { uci: "e1c1", san: "8.O-O-O", note: "White follows with Nh3, Bg5/Be2, and Kb1—controlling the whole center while Black's king has nowhere safe!", arrows: [["g1","h3","green"], ["e3","g5","amber"], ["b8","d7","blue"]] }
+              ]
+            },
+            {
+              label: "5.f4! b5 6.Nf3 Bb7 7.Bd3 (Kaufman's 5.f4!)",
+              defaultStep: 15,
+              moves: [
+                ...P_150,
+                { uci: "a7a6", san: "4...a6", note: "Tiger's Modern." },
+                { uci: "f2f4", san: "5.f4", note: "GM Larry Kaufman's favorite refutation! Punishes Black's flank play by seizing the entire center!", arrows: [["e4","e5","red"], ["g1","f3","green"]] },
+                { uci: "b7b5", san: "5...b5", note: "Black pushes ahead on the queenside." },
+                { uci: "g1f3", san: "6.Nf3", note: "Natural development guarding d4 and preparing Bd3." },
+                { uci: "c8b7", san: "6...Bb7", note: "Pressuring e4." },
+                { uci: "f1d3", san: "7.Bd3", note: "Defending e4 rock-solidly and preparing O-O + e5!" },
+                { uci: "b8d7", san: "7...Nd7", note: "Black prepares ...c5." },
+                { uci: "e4e5", san: "8.e5", note: "Crushing central thrust! Blunting Bg7 and claiming massive space before Black castles!", arrows: [["d3","e4","green"], ["e1","g1","green"]] }
+              ]
+            },
+            {
+              label: "5.Qd2 Nd7 6.h4 h6 7.f3 (Flexible ...Nd7)",
+              defaultStep: 15,
+              moves: [
+                ...P_150,
+                { uci: "a7a6", san: "4...a6", note: "Tiger's Modern." },
+                { uci: "d1d2", san: "5.Qd2", note: "Classic 150 setup." },
+                { uci: "b8d7", san: "5...Nd7", note: "Black develops smoothly before pushing ...b5." },
+                { uci: "h2h4", san: "6.h4", note: "Launching the h-pawn immediately!" },
+                { uci: "h7h6", san: "6...h6", note: "Trying to meet h5 with ...g5." },
+                { uci: "f2f3", san: "7.f3", note: "Rock-solid center." },
+                { uci: "b7b5", san: "7...b5", note: "Black expands." },
+                { uci: "e1c1", san: "8.O-O-O", note: "White follows with g4, Nh3, and Kb1—faster attack with full central control!", arrows: [["g2","g4","green"], ["g1","h3","green"]] }
+              ]
+            }
+          ],
+          blackIdea: "Avoid ...Nf6 so Black can rush ...b5, ...Bb7, and ...Nd7 for fast queenside play against White's O-O-O.",
+          whitePlans: [
+            { text: "Universal 150 Response (5.Qd2 b5 6.h4! h5 7.f3 Bb7 8.O-O-O): strike on the h-file immediately to ruin Black's kingside shelter.", branchIdx: 0 },
+            { text: "Kaufman's Central Refutation (5.f4! b5 6.Nf3 Bb7 7.Bd3 Nd7 8.e5!): ignore the flank and smash through the center!", branchIdx: 1 },
+            { text: "Against 5...Nd7: keep rolling with 6.h4! h6 7.f3 b5 8.O-O-O and launch g4-g5.", branchIdx: 2 }
+          ],
+          keyTip: "Against Tiger's Modern (4...a6 5...b5), you don't even have to castle queenside if you don't want to—5.f4! + Bd3 + O-O + e5! turns Black's queenside pawns into airy targets!"
+        },
+        {
+          id: "150-c6",
+          label: "4...c6 (Gurgenidze / b5)",
+          title: "150 Attack vs 4...c6 (...b5, ...Qa5 & ...d5)",
+          freq: "Common Modern Setup",
+          eco: "ECO B06",
+          branches: [
+            {
+              label: "5.Qd2 b5 6.Bd3! Nd7 7.Nf3 (Flexible O-O)",
+              defaultStep: 15,
+              moves: [
+                ...P_150,
+                { uci: "c7c6", san: "4...c6", note: "Flexible Modern setup: prepares ...b5, ...Qa5, or ...d5 while keeping the center sturdy." },
+                { uci: "d1d2", san: "5.Qd2", note: "Standard 150 development." },
+                { uci: "b7b5", san: "5...b5", note: "Black attacks immediately on the queenside, hoping White blindly castles into it." },
+                { uci: "f1d3", san: "6.Bd3", note: "Smart flexible reply! Since Black weakened the queenside early, White can castle SHORT and attack b5 with a4!", arrows: [["g1","f3","green"], ["a2","a4","amber"]] },
+                { uci: "b8d7", san: "6...Nd7", note: "Black heads for ...Nb6-c4." },
+                { uci: "g1f3", san: "7.Nf3", note: "Clean classical development." },
+                { uci: "d7b6", san: "7...Nb6", note: "Black eyes c4." },
+                { uci: "e1g1", san: "8.O-O", note: "White's king is rock-solid on g1 while Black's king is still stuck in the center—a4 and Re1 come next!", arrows: [["a2","a4","green"], ["f1","e1","green"], ["b6","c4","blue"]] }
+              ]
+            },
+            {
+              label: "5.Qd2 Qa5 6.f3 b5 7.h4 (vs ...Qa5)",
+              defaultStep: 15,
+              moves: [
+                ...P_150,
+                { uci: "c7c6", san: "4...c6", note: "Opening the a5-e1 diagonal." },
+                { uci: "d1d2", san: "5.Qd2", note: "Standard development." },
+                { uci: "d8a5", san: "5...Qa5", note: "Pinning c3 and threatening ...b5-b4." },
+                { uci: "f2f3", san: "6.f3", note: "Solidifying e4." },
+                { uci: "b7b5", san: "6...b5", note: "Black expands." },
+                { uci: "h2h4", san: "7.h4", note: "Counterattacking on the kingside immediately!", arrows: [["h4","h5","green"]] },
+                { uci: "h7h5", san: "7...h5", note: "Stopping h5." },
+                { uci: "g1h3", san: "8.Nh3", note: "Heading for f2/g5—White follows with Be2, O-O (or a3 + O-O-O) with a commanding space edge!" }
+              ]
+            },
+            {
+              label: "5.Qd2 d5? 6.e5! (Locking Out Bg7)",
+              defaultStep: 11,
+              moves: [
+                ...P_150,
+                { uci: "c7c6", san: "4...c6", note: "Preparing ...d5." },
+                { uci: "d1d2", san: "5.Qd2", note: "Developing." },
+                { uci: "d6d5", san: "5...d5?", note: "Delayed Gurgenidze—wasting a full tempo moving the d-pawn twice!" },
+                { uci: "e4e5", san: "6.e5", note: "Boom! Locking Black's g7-bishop behind a concrete wall (e5+d4) with an extra tempo!", arrows: [["f2","f4","green"], ["g1","f3","green"]] },
+                { uci: "f7f6", san: "6...f6", note: "Black tries to break open the center." },
+                { uci: "f2f4", san: "7.f4", note: "Maintaining the iron central grip—White develops Nf3, Bd3/Be2, and O-O-O with a crushing space advantage!" }
+              ]
+            }
+          ],
+          blackIdea: "Use 4...c6 to support ...b5, open a5 for the queen, or strike with ...d5.",
+          whitePlans: [
+            { text: "Against 5...b5: stay flexible with 6.Bd3! Nd7 7.Nf3 Nb6 8.O-O—avoid walking into ...b4 and punish Black's uncastled king with a4 & Re1.", branchIdx: 0 },
+            { text: "Against 5...Qa5: play 6.f3 b5 7.h4 h5 8.Nh3 to neutralize queenside tactics while seizing kingside space.", branchIdx: 1 },
+            { text: "Against 5...d5?: snap out 6.e5! and back it up with 7.f4, burying Black's g7-bishop alive!", branchIdx: 2 }
+          ],
+          keyTip: "Notice the flexibility of 4.Be3 + 5.Qd2: if Black throws pawns down the queenside before castling (5...b5), simply castle SHORT (6.Bd3 + 7.Nf3 + 8.O-O) so their attack hits thin air!"
+        },
+        {
+          id: "150-nc6",
+          label: "4...Nc6 / Nd7 / e5",
+          title: "150 Attack vs 4...Nc6, 4...Nd7 & Early 4...e5",
+          freq: "Flexible Modern Replies",
+          eco: "ECO B06",
+          branches: [
+            {
+              label: "4...Nc6 5.Qd2 e5 6.d5! (Space Grab)",
+              defaultStep: 13,
+              moves: [
+                ...P_150,
+                { uci: "b8c6", san: "4...Nc6", note: "Preparing a fast ...e5 central counterstrike." },
+                { uci: "d1d2", san: "5.Qd2", note: "Clearing O-O-O and defending d4." },
+                { uci: "e7e5", san: "5...e5", note: "Black strikes at d4 immediately." },
+                { uci: "d4d5", san: "6.d5", note: "Gaining huge central space with tempo on Black's c6-knight!", arrows: [["d5","c6","green"], ["e1","c1","green"]] },
+                { uci: "c6e7", san: "6...Nce7", note: "Retreating to prepare ...f5." },
+                { uci: "e1c1", san: "7.O-O-O", note: "King safe, ready for f3, h4, and g4!", arrows: [["f2","f3","green"], ["h2","h4","green"], ["f7","f5","blue"]] },
+                { uci: "f7f5", san: "7...f5", note: "Black looks for King's Indian-style counterplay." },
+                { uci: "f2f3", san: "8.f3", note: "Solidifying e4—White follows with Nh3/Nge2, h4, and Kb1 with a big positional plus!" }
+              ]
+            },
+            {
+              label: "4...Nd7 5.Qd2 c6 6.f3 b5 7.h4 (vs ...Nd7)",
+              defaultStep: 15,
+              moves: [
+                ...P_150,
+                { uci: "b8d7", san: "4...Nd7", note: "Quiet Modern move keeping ...e5 or ...c5/b5 flexible." },
+                { uci: "d1d2", san: "5.Qd2", note: "Classic 150 Attack battery." },
+                { uci: "c7c6", san: "5...c6", note: "Preparing ...b5." },
+                { uci: "f2f3", san: "6.f3", note: "Reinforcing e4." },
+                { uci: "b7b5", san: "6...b5", note: "Black expands on the queenside." },
+                { uci: "h2h4", san: "7.h4", note: "Immediately pressuring Black's kingside!", arrows: [["h4","h5","green"]] },
+                { uci: "h7h5", san: "7...h5", note: "Black blocks h5." },
+                { uci: "g1h3", san: "8.Nh3", note: "Heading for g5/f2—White follows with Be2/O-O-O and dominates the dark squares!" }
+              ]
+            },
+            {
+              label: "4...e5? 5.dxe5 dxe5 6.Qxd8+ (Endgame Edge)",
+              defaultStep: 13,
+              moves: [
+                ...P_150,
+                { uci: "e7e5", san: "4...e5?", note: "Premature central strike before defending d8." },
+                { uci: "d4e5", san: "5.dxe5", note: "Forcing a favorable queen trade immediately!", arrows: [["d1","d8","green"]] },
+                { uci: "d6e5", san: "5...dxe5", note: "Recapturing (5...Bxe5 6.Nf3 gives White a monster development lead)." },
+                { uci: "d1d8", san: "6.Qxd8+", note: "Stripping Black's castling rights!" },
+                { uci: "e8d8", san: "6...Kxd8", note: "King stuck in the center." },
+                { uci: "e1c1", san: "7.O-O-O+", note: "Castling WITH CHECK! White dominates the open d-file and follows with Bc4 + Nf3!", arrows: [["d1","d8","red"], ["f1","c4","green"]] }
+              ]
+            }
+          ],
+          blackIdea: "Develop the queenside knight flexibly (...Nc6 or ...Nd7) or strike immediately in the center with ...e5.",
+          whitePlans: [
+            { text: "Against 4...Nc6 5.Qd2 e5: push 6.d5! Nce7 7.O-O-O f5 8.f3 for a commanding space edge and kingside attack.", branchIdx: 0 },
+            { text: "Against 4...Nd7: keep rolling with 5.Qd2 c6 6.f3 b5 7.h4 h5 8.Nh3.", branchIdx: 1 },
+            { text: "Against premature 4...e5?: punish instantly with 5.dxe5 dxe5 6.Qxd8+ Kxd8 7.O-O-O+!", branchIdx: 2 }
+          ],
+          keyTip: "Whenever Black plays an early ...e5 without a queen defender on d8 (like 4...e5?), 5.dxe5 dxe5 6.Qxd8+ Kxd8 7.O-O-O+ hands you an instant dream endgame!"
+        },
+        {
+          id: "modern-sidelines",
+          label: "3...c5 / c6 / b6 (Move-3)",
+          title: "Crushing Pure Move-3 Sidelines (Pterodactyl 3...c5, Gurgenidze 3...c6, Hippo 3...b6)",
+          freq: "Must-Know Sidelines",
+          eco: "ECO B06",
+          branches: [
+            {
+              label: "3...c5 4.dxc5! Bxc3+ 5.bxc3 Qa5 6.Qd4! 7.Qb4!",
+              defaultStep: 13,
+              moves: [
+                ...P_MOD,
+                { uci: "c7c5", san: "3...c5", note: "The Modern Pterodactyl! Black attacks d4 immediately—hoping White plays passively." },
+                { uci: "d4c5", san: "4.dxc5", note: "Engine #1 refutation! Accepting the pawn and proving Black's trickery doesn't add up!", arrows: [["d1","d4","green"]] },
+                { uci: "g7c3", san: "4...Bxc3+", note: "Black ruins White's c-pawns, hoping to scoop up c5 and c3 with ...Qa5." },
+                { uci: "b2c3", san: "5.bxc3", note: "Forced recapture—now watch White's queen dominate!" },
+                { uci: "d8a5", san: "5...Qa5", note: "Attacking both c5 and c3!" },
+                { uci: "d1d4", san: "6.Qd4", note: "Brilliant double-purpose move! Defends c3 AND attacks Black's undefended h8-rook!", arrows: [["d4","h8","red"], ["d4","c3","green"]] },
+                { uci: "g8f6", san: "6...Nf6", note: "Forced to save the h8-rook!" },
+                { uci: "d4b4", san: "7.Qb4", note: "Engine knockout! Defends BOTH c5 and c3 while forcing a winning queen trade or passive retreat!", arrows: [["b4","a5","red"], ["b4","c5","green"], ["g1","f3","amber"]] },
+                { uci: "a5c7", san: "7...Qc7", note: "Black retreats (7...Qxb4 8.cxb4 leaves White up a clean pawn with the bishop pair!)." },
+                { uci: "g1f3", san: "8.Nf3", note: "White is up a clean pawn with the bishop pair and monster development!" }
+              ]
+            },
+            {
+              label: "3...c6 4.f4! d5 5.e5 (Gurgenidze)",
+              defaultStep: 11,
+              moves: [
+                ...P_MOD,
+                { uci: "c7c6", san: "3...c6", note: "The Gurgenidze System: Black plans 4...d5 to play a Caro-Kann with a fianchettoed bishop." },
+                { uci: "f2f4", san: "4.f4", note: "Most ambitious reply—seizing space before 4...d5 arrives!", arrows: [["e4","e5","green"]] },
+                { uci: "d7d5", san: "4...d5", note: "Black strikes in the center." },
+                { uci: "e4e5", san: "5.e5", note: "Locking the center! Black's g7-bishop is now entombed behind the d5+e5 wall!", arrows: [["g1","f3","green"], ["c1","e3","green"]] },
+                { uci: "h7h5", san: "5...h5", note: "Black stops g4 and prepares ...Nh6-f5." },
+                { uci: "g1f3", san: "6.Nf3", note: "Smooth development." },
+                { uci: "g8h6", san: "6...Nh6", note: "Heading for f5." },
+                { uci: "c1e3", san: "7.Be3", note: "White plays Qd2, Be2/Bd3, O-O, and enjoys a towering space advantage!" }
+              ]
+            },
+            {
+              label: "3...b6 4.Nf3 Bb7 5.Bc4 (Hippo / Mongredien)",
+              defaultStep: 13,
+              moves: [
+                ...P_MOD,
+                { uci: "b7b6", san: "3...b6", note: "The Mongredien / Hippopotamus Defense: Black double-fianchettoes and gives up the whole center." },
+                { uci: "g1f3", san: "4.Nf3", note: "Classical development—don't overextend pawns yet, just develop EVERY piece to ideal squares!" },
+                { uci: "c8b7", san: "4...Bb7", note: "Pressuring e4." },
+                { uci: "f1c4", san: "5.Bc4", note: "Active diagonal aiming straight at f7!", arrows: [["c4","f7","green"], ["e1","g1","green"]] },
+                { uci: "e7e6", san: "5...e6", note: "Blunting c4 and preparing ...Ne7." },
+                { uci: "e1g1", san: "6.O-O", note: "Fast king safety." },
+                { uci: "g8e7", san: "6...Ne7", note: "Standard Hippo knight placement." },
+                { uci: "f1e1", san: "7.Re1", note: "White follows with Bf4, Qd2, and d5!—ripping open the center while Black's pieces are cramped on ranks 7-8!", arrows: [["d4","d5","red"], ["c1","f4","green"]] }
+              ]
+            }
+          ],
+          blackIdea: "Sidestep standard 3...d6 lines with sharp Pterodactyl tactics (3...c5), Gurgenidze Caro-Kann hybrids (3...c6 4...d5), or the double-fianchetto Hippo (3...b6).",
+          whitePlans: [
+            { text: "Pterodactyl Refutation (3...c5 4.dxc5! Bxc3+ 5.bxc3 Qa5 6.Qd4! Nf6 7.Qb4!): hold the extra pawn with the bishop pair and total control!", branchIdx: 0 },
+            { text: "Gurgenidze Refutation (3...c6 4.f4! d5 5.e5): slam the center shut so Black's g7-bishop bites on granite.", branchIdx: 1 },
+            { text: "Hippo / 3...b6 Refutation (4.Nf3 Bb7 5.Bc4 e6 6.O-O Ne7 7.Re1): develop harmoniously and break open the center with d5!.", branchIdx: 2 }
+          ],
+          keyTip: "Memorize the exact Pterodactyl sequence: 3...c5 4.dxc5! Bxc3+ 5.bxc3 Qa5 6.Qd4! (hits h8!) Nf6 7.Qb4!—it takes all the fun out of Black's pet trap!"
+        }
+      ],
+      austrian: [
+        {
+          id: "aus-nf6",
+          label: "4...Nf6 (Austrian Main)",
+          title: "Austrian Attack (4.f4!) vs 4...Nf6 (Main Line)",
+          freq: "Main Line #1 (Sharpest)",
+          eco: "ECO B09",
+          branches: [
+            {
+              label: "5.Nf3 O-O 6.Bd3 Nc6 7.e5! (Weiss Main)",
+              defaultStep: 16,
+              moves: [
+                ...P_AUS,
+                { uci: "g8f6", san: "4...Nf6", note: "Transposing into the legendary Pirc Austrian Attack!" },
+                { uci: "g1f3", san: "5.Nf3", note: "Reinforcing d4 and e5—preparing Bd3 and O-O." },
+                { uci: "e8g8", san: "5...O-O", note: "Black castles quickly before counterpunching in the center." },
+                { uci: "f1d3", san: "6.Bd3", note: "The Weiss Variation—the most respected, dangerous setup in Austrian theory!", arrows: [["e4","e5","green"], ["e1","g1","green"]] },
+                { uci: "b8c6", san: "6...Nc6", note: "Black attacks d4 and plans ...Bg4 or ...e5." },
+                { uci: "e4e5", san: "7.e5", note: "Launching the central breakthrough! Seizing space and driving Black's knight away.", arrows: [["e5","f6","red"]] },
+                { uci: "d6e5", san: "7...dxe5", note: "Black clarifies the center." },
+                { uci: "f4e5", san: "8.fxe5", note: "Opening the f-file for White's rook while kicking f6!" },
+                { uci: "f6d5", san: "8...Nd5", note: "Black's knight jumps centrally." },
+                { uci: "d3e4", san: "9.Be4", note: "Centralizing the bishop with tempo on d5—White castles O-O next with massive space and an open f-file!", arrows: [["e4","d5","green"], ["e1","g1","green"], ["d5","c3","blue"]] }
+              ]
+            },
+            {
+              label: "5.Nf3 O-O 6.Bd3 Na6 7.O-O c5 8.d5! (vs ...Na6)",
+              defaultStep: 15,
+              moves: [
+                ...P_AUS,
+                { uci: "g8f6", san: "4...Nf6", note: "Developing." },
+                { uci: "g1f3", san: "5.Nf3", note: "Classical development." },
+                { uci: "e8g8", san: "5...O-O", note: "Castling." },
+                { uci: "f1d3", san: "6.Bd3", note: "Weiss Variation." },
+                { uci: "b8a6", san: "6...Na6", note: "Top GM move—clearing the c-pawn for ...c5 while eyeing ...Nb4." },
+                { uci: "e1g1", san: "7.O-O", note: "Calmly castling—not afraid of ...Nb4." },
+                { uci: "c7c5", san: "7...c5", note: "Black strikes at d4." },
+                { uci: "d4d5", san: "8.d5", note: "Seizing a crushing Benoni space advantage! White follows with Kh1, Qe1-h4, and f5!", arrows: [["d1","e1","green"], ["f4","f5","red"]] }
+              ]
+            },
+            {
+              label: "5.Nf3 c5 6.Bb5+ Bd7 7.e5! Ng4 8.e6! (Tactical Crush)",
+              defaultStep: 15,
+              moves: [
+                ...P_AUS,
+                { uci: "g8f6", san: "4...Nf6", note: "Developing." },
+                { uci: "g1f3", san: "5.Nf3", note: "Natural development." },
+                { uci: "c7c5", san: "5...c5", note: "The Dragon Formation—Black strikes before castling!" },
+                { uci: "f1b5", san: "6.Bb5+", note: "Sharpest refutation! Developing with check and disrupting Black's coordination." },
+                { uci: "c8d7", san: "6...Bd7", note: "Blocking check." },
+                { uci: "e4e5", san: "7.e5", note: "Blasting open the center immediately!", arrows: [["e5","f6","red"]] },
+                { uci: "f6g4", san: "7...Ng4", note: "Black tries to stay active (7...Bxb5 8.exf6 wins material!)." },
+                { uci: "e5e6", san: "8.e6", note: "FAMOUS TACTICAL BLOW!! Ripping open Black's uncastled king!", arrows: [["e6","d7","red"], ["e6","f7","red"], ["f3","g5","red"]] },
+                { uci: "f7e6", san: "8...fxe6", note: "Forced (8...Bxb5 9.exf7+ Kf8 10.Nxb5 crushes)." },
+                { uci: "f3g5", san: "9.Ng5", note: "Attacking BOTH e6 AND opening Qd1 onto Black's hanging g4-knight—devastating attack!", arrows: [["g5","e6","red"], ["d1","g4","red"]] }
+              ]
+            }
+          ],
+          blackIdea: "Castle rapidly and challenge White's broad center with ...Nc6, ...Na6+c5, or immediate 5...c5.",
+          whitePlans: [
+            { text: "Weiss Main Line (5.Nf3 O-O 6.Bd3 Nc6 7.e5! dxe5 8.fxe5 Nd5 9.Be4): open the f-file and dominate the center.", branchIdx: 0 },
+            { text: "Against 6...Na6: castle 7.O-O c5 and claim huge Benoni space with 8.d5! followed by Qe1-h4.", branchIdx: 1 },
+            { text: "Against early 5...c5: unleash 6.Bb5+ Bd7 7.e5! Ng4 8.e6! fxe6 9.Ng5! for a legendary tactical knockout!", branchIdx: 2 }
+          ],
+          keyTip: "Remember the 8.e6! tactical blow against 5...c5: if Black delays castling to strike the center, 6.Bb5+ Bd7 7.e5! Ng4 8.e6! punishes it on the spot!"
+        },
+        {
+          id: "aus-c6",
+          label: "4...c6 (Poisoned b2 & d5)",
+          title: "Austrian Attack vs 4...c6 (7.Qd2! & 5...d5)",
+          freq: "Common Anti-Austrian",
+          eco: "ECO B06",
+          branches: [
+            {
+              label: "5.Nf3 Bg4 6.Be3 Qb6 7.Qd2! (Poisoned b2)",
+              defaultStep: 17,
+              moves: [
+                ...P_AUS,
+                { uci: "c7c6", san: "4...c6", note: "Black prepares ...Qb6 or ...d5 to undermine d4 and b2." },
+                { uci: "g1f3", san: "5.Nf3", note: "Developing smoothly." },
+                { uci: "c8g4", san: "5...Bg4", note: "Pinning f3 to weaken d4." },
+                { uci: "c1e3", san: "6.Be3", note: "Reinforcing d4 solidly." },
+                { uci: "d8b6", san: "6...Qb6", note: "Black attacks b2 immediately!" },
+                { uci: "d1d2", san: "7.Qd2", note: "Fearless! Offering the poisoned b2-pawn to seize the b-file and massive development!", arrows: [["a1","b1","green"], ["f1","c4","amber"]] },
+                { uci: "b6b2", san: "7...Qxb2", note: "Black greedily takes b2..." },
+                { uci: "a1b1", san: "8.Rb1", note: "Trapping Black's queen offside while claiming the b-file!" },
+                { uci: "b2a3", san: "8...Qa3", note: "Forced retreat." },
+                { uci: "b1b7", san: "9.Rxb7", note: "White's rook invades the 7th rank, Bc4 + O-O come next, and Black's king is stuck in the center!", arrows: [["f1","c4","green"], ["e1","g1","green"], ["g4","f3","blue"]] }
+              ]
+            },
+            {
+              label: "5.Nf3 d5 6.e5 Bg4 7.h3 (Bishop Pair)",
+              defaultStep: 15,
+              moves: [
+                ...P_AUS,
+                { uci: "c7c6", san: "4...c6", note: "Preparing ...d5." },
+                { uci: "g1f3", san: "5.Nf3", note: "Developing." },
+                { uci: "d6d5", san: "5...d5", note: "Black challenges e4." },
+                { uci: "e4e5", san: "6.e5", note: "Closing the center and locking out Black's g7-bishop!" },
+                { uci: "c8g4", san: "6...Bg4", note: "Black pins f3 before playing ...e6." },
+                { uci: "h2h3", san: "7.h3", note: "Forcing the bishop to concede the bishop pair immediately!" },
+                { uci: "g4f3", san: "7...Bxf3", note: "Black trades." },
+                { uci: "d1f3", san: "8.Qxf3", note: "White has the two bishops, huge kingside space, and easy Be3 + Bd3 + O-O-O (or O-O)!", arrows: [["c1","e3","green"], ["f1","d3","green"]] }
+              ]
+            },
+            {
+              label: "5.Nf3 Nf6 6.Bd3 O-O 7.O-O (Classical Edge)",
+              defaultStep: 15,
+              moves: [
+                ...P_AUS,
+                { uci: "c7c6", san: "4...c6", note: "Solid pawn move." },
+                { uci: "g1f3", san: "5.Nf3", note: "Developing." },
+                { uci: "g8f6", san: "5...Nf6", note: "Developing." },
+                { uci: "f1d3", san: "6.Bd3", note: "Ideal Austrian bishop placement." },
+                { uci: "e8g8", san: "6...O-O", note: "Black castles." },
+                { uci: "e1g1", san: "7.O-O", note: "Fast king safety." },
+                { uci: "c8g4", san: "7...Bg4", note: "Black pins f3." },
+                { uci: "h2h3", san: "8.h3", note: "Putting the question immediately—after 8...Bxf3 9.Qxf3 White rules the center with Be3 and e5/f5!", arrows: [["d1","f3","green"], ["c1","e3","green"]] }
+              ]
+            }
+          ],
+          blackIdea: "Use 4...c6 to launch ...Bg4 + ...Qb6 against b2, or challenge the center with ...d5.",
+          whitePlans: [
+            { text: "Against 5...Bg4 6.Be3 Qb6: play 7.Qd2! Qxb2 8.Rb1 Qa3 9.Rxb7—your rook dominates the 7th rank while Black is undeveloped!", branchIdx: 0 },
+            { text: "Against 5...d5: lock down with 6.e5! Bg4 7.h3 Bxf3 8.Qxf3 for the bishop pair and crushing space.", branchIdx: 1 },
+            { text: "Against 5...Nf6: play 6.Bd3 O-O 7.O-O Bg4 8.h3 with effortless attacking play.", branchIdx: 2 }
+          ],
+          keyTip: "Never play awkward moves like 7.Rb1? to save b2 against ...Qb6—7.Qd2! Qxb2 8.Rb1 Qa3 9.Rxb7 gives White a crushing initiative!"
+        },
+        {
+          id: "aus-a6",
+          label: "4...a6 (Tiger's Modern)",
+          title: "Austrian Attack vs Tiger's Modern (4...a6 & ...b5)",
+          freq: "Sharp Flank Race",
+          eco: "ECO B06",
+          branches: [
+            {
+              label: "5.Nf3 b5 6.Bd3 Nd7 7.e5! (Central Blast)",
+              defaultStep: 15,
+              moves: [
+                ...P_AUS,
+                { uci: "a7a6", san: "4...a6", note: "Tiger's Modern: Black prepares rapid queenside expansion with ...b5 and ...Bb7." },
+                { uci: "g1f3", san: "5.Nf3", note: "Developing smoothly." },
+                { uci: "b7b5", san: "5...b5", note: "Grabbing queenside space." },
+                { uci: "f1d3", san: "6.Bd3", note: "Defending e4 cleanly and aiming at the kingside." },
+                { uci: "b8d7", san: "6...Nd7", note: "Preparing ...c5." },
+                { uci: "e4e5", san: "7.e5", note: "Blasting open the center before Black castles! Now Be4 and Qe2/O-O crush!", arrows: [["d3","e4","green"], ["e1","g1","green"]] },
+                { uci: "c8b7", san: "7...Bb7", note: "Developing the bishop." },
+                { uci: "e1g1", san: "8.O-O", note: "White's king is safe, e5 cramps Black completely, and Be4 + Qe2 + f5 come next!", arrows: [["d3","e4","green"], ["d1","e2","green"], ["c7","c5","blue"]] }
+              ]
+            },
+            {
+              label: "5.Nf3 b5 6.Bd3 Bb7 7.O-O Nd7 8.Qe1! (Qe1-h4)",
+              defaultStep: 15,
+              moves: [
+                ...P_AUS,
+                { uci: "a7a6", san: "4...a6", note: "Tiger's Modern." },
+                { uci: "g1f3", san: "5.Nf3", note: "Developing." },
+                { uci: "b7b5", san: "5...b5", note: "Expanding." },
+                { uci: "f1d3", san: "6.Bd3", note: "Active square." },
+                { uci: "c8b7", san: "6...Bb7", note: "Eyeing e4." },
+                { uci: "e1g1", san: "7.O-O", note: "Fast king safety." },
+                { uci: "b8d7", san: "7...Nd7", note: "Developing." },
+                { uci: "d1e1", san: "8.Qe1", note: "Classic Austrian maneuver! Swinging the queen to h4 to launch f5 and direct kingside mate!", arrows: [["e1","h4","green"], ["f4","f5","red"]] }
+              ]
+            },
+            {
+              label: "5.a4! Nf6 6.Nf3 O-O 7.Bd3 (Stop ...b5!)",
+              defaultStep: 13,
+              moves: [
+                ...P_AUS,
+                { uci: "a7a6", san: "4...a6", note: "Preparing ...b5." },
+                { uci: "a2a4", san: "5.a4", note: "Practical prophylaxis! Completely shuts down 5...b5 and leaves Black's 4...a6 looking silly!", arrows: [["a4","b5","green"], ["g1","f3","green"]] },
+                { uci: "g8f6", san: "5...Nf6", note: "Black switches back to standard Pirc development." },
+                { uci: "g1f3", san: "6.Nf3", note: "Natural development." },
+                { uci: "e8g8", san: "6...O-O", note: "Black castles." },
+                { uci: "f1d3", san: "7.Bd3", note: "White enjoys a super clean Austrian Attack where Black wasted a tempo on ...a6 and has zero ...b5 counterplay!" }
+              ]
+            }
+          ],
+          blackIdea: "Ignore the center temporarily with 4...a6 and 5...b5 to expand on the queenside and pressure e4 with ...Bb7.",
+          whitePlans: [
+            { text: "Central Strike (5.Nf3 b5 6.Bd3 Nd7 7.e5! Bb7 8.O-O): meet a flank attack with a thunderbolt in the center!", branchIdx: 0 },
+            { text: "Kingside Attack (5.Nf3 b5 6.Bd3 Bb7 7.O-O Nd7 8.Qe1!): swing Qh4 + f5 straight at Black's king.", branchIdx: 1 },
+            { text: "Prophylactic 5.a4!: stop ...b5 dead in its tracks and enjoy a clean Austrian Attack with a free tempo.", branchIdx: 2 }
+          ],
+          keyTip: "Classical chess rule in action: when Black pushes flank pawns (4...a6 5...b5) without castling, strike in the center with 7.e5! or kill their plan with 5.a4!."
+        },
+        {
+          id: "aus-hippo",
+          label: "4...e6 / Nc6 / Nd7 (Hippo)",
+          title: "Austrian Attack vs Hippo (4...e6) & 4...Nc6 / 4...Nd7",
+          freq: "Club Favorites",
+          eco: "ECO B06",
+          branches: [
+            {
+              label: "4...e6 5.Nf3 Ne7 6.Bd3 O-O 7.O-O b6 8.Qe1!",
+              defaultStep: 15,
+              moves: [
+                ...P_AUS,
+                { uci: "e7e6", san: "4...e6", note: "The Hippopotamus Defense setup: Black puts pawns on d6, e6, g6, b6 and knights on e7/d7." },
+                { uci: "g1f3", san: "5.Nf3", note: "Smooth central development." },
+                { uci: "g8e7", san: "5...Ne7", note: "Classic Hippo knight placement." },
+                { uci: "f1d3", san: "6.Bd3", note: "Aiming at the kingside." },
+                { uci: "e8g8", san: "6...O-O", note: "Black castles." },
+                { uci: "e1g1", san: "7.O-O", note: "King safe, rook ready on the f-file!" },
+                { uci: "b7b6", san: "7...b6", note: "Black completes the Hippo shell." },
+                { uci: "d1e1", san: "8.Qe1", note: "Textbook anti-Hippo killer! White swings Qh4 and blasts open Black's cramped shell with f5!!", arrows: [["e1","h4","green"], ["f4","f5","red"], ["c8","b7","blue"]] }
+              ]
+            },
+            {
+              label: "4...Nc6 5.Be3 Nf6 6.Nf3 O-O 7.e5! (Space)",
+              defaultStep: 15,
+              moves: [
+                ...P_AUS,
+                { uci: "b8c6", san: "4...Nc6", note: "Pressuring d4 immediately." },
+                { uci: "c1e3", san: "5.Be3", note: "Rock-solid defense of d4." },
+                { uci: "g8f6", san: "5...Nf6", note: "Developing." },
+                { uci: "g1f3", san: "6.Nf3", note: "Developing smoothly." },
+                { uci: "e8g8", san: "6...O-O", note: "Black castles." },
+                { uci: "e4e5", san: "7.e5", note: "Grabbing space and kicking the f6-knight!", arrows: [["e5","f6","red"]] },
+                { uci: "f6g4", san: "7...Ng4", note: "Hunting White's e3-bishop." },
+                { uci: "e3g1", san: "8.Bg1", note: "Neat tuck! White saves the bishop, kicks Ng4 with h3, and dominates the board!", arrows: [["h2","h3","green"], ["f1","e2","green"]] }
+              ]
+            },
+            {
+              label: "4...Nd7 5.Nf3 c5 6.d5! (Benoni Clamp)",
+              defaultStep: 15,
+              moves: [
+                ...P_AUS,
+                { uci: "b8d7", san: "4...Nd7", note: "Preparing a quick ...c5 break." },
+                { uci: "g1f3", san: "5.Nf3", note: "Developing." },
+                { uci: "c7c5", san: "5...c5", note: "Striking at d4." },
+                { uci: "d4d5", san: "6.d5", note: "Claiming a monster Benoni space edge—Black's d7-knight is awkwardly placed!", arrows: [["a2","a4","green"], ["f1","d3","green"]] },
+                { uci: "g8f6", san: "6...Ngf6", note: "Developing." },
+                { uci: "a2a4", san: "7.a4", note: "Preventing ...b5 counterplay completely." },
+                { uci: "e8g8", san: "7...O-O", note: "Black castles." },
+                { uci: "f1d3", san: "8.Bd3", note: "White castles O-O and rolls e5/f5 with total central domination!" }
+              ]
+            }
+          ],
+          blackIdea: "Adopt a solid Hippopotamus shell (4...e6 + ...Ne7) or challenge d4 with 4...Nc6 / 4...Nd7 + ...c5.",
+          whitePlans: [
+            { text: "Against Hippo (4...e6): develop 5.Nf3, 6.Bd3, 7.O-O, and unleash 8.Qe1! followed by Qh4 + f5!!.", branchIdx: 0 },
+            { text: "Against 4...Nc6: reinforce with 5.Be3 Nf6 6.Nf3 O-O and strike 7.e5! Ng4 8.Bg1 + h3.", branchIdx: 1 },
+            { text: "Against 4...Nd7 5.Nf3 c5: clamp down with 6.d5! Ngf6 7.a4! O-O 8.Bd3 for a crushing space edge.", branchIdx: 2 }
+          ],
+          keyTip: "Against any passive Hippo setup, remember the magic 2-move combo: Qe1-h4 + f4-f5! Black's cramped pieces simply cannot defend their king."
+        }
+      ]
+    };
+
+    let state = {
+      section: "attack150",
+      lineIdx: 0,
+      branchIdx: 0,
+      step: 15,
+      showArrows: true,
+      flipped: false
+    };
+
+    function currentLine() {
+      return LINES[state.section][state.lineIdx];
+    }
+
+    function currentBranch() {
+      const line = currentLine();
+      return line.branches[state.branchIdx] || line.branches[0];
+    }
+
+    function initialBoard() {
+      const grid = {};
+      const back = ["R","N","B","Q","K","B","N","R"];
+      for (let i = 0; i < 8; i++) {
+        grid[FILES[i] + "1"] = "w" + back[i];
+        grid[FILES[i] + "2"] = "wP";
+        grid[FILES[i] + "7"] = "bP";
+        grid[FILES[i] + "8"] = "b" + back[i];
+      }
+      return grid;
+    }
+
+    function computePosition(moves, step) {
+      const grid = initialBoard();
+      let lastMove = null;
+      for (let i = 0; i < step && i < moves.length; i++) {
+        const uci = moves[i].uci;
+        const src = uci.slice(0, 2);
+        const dst = uci.slice(2, 4);
+        const promo = uci.length === 5 ? uci[4].toUpperCase() : null;
+        const piece = grid[src];
+        if (!piece) continue;
+        delete grid[src];
+
+        // En passant capture detection
+        if (piece[1] === "P" && src[0] !== dst[0] && !grid[dst]) {
+          delete grid[dst[0] + src[1]];
+        }
+
+        // Castling rook movement
+        if (piece === "wK" && src === "e1" && dst === "g1") { grid["f1"] = grid["h1"]; delete grid["h1"]; }
+        else if (piece === "wK" && src === "e1" && dst === "c1") { grid["d1"] = grid["a1"]; delete grid["a1"]; }
+        else if (piece === "bK" && src === "e8" && dst === "g8") { grid["f8"] = grid["h8"]; delete grid["h8"]; }
+        else if (piece === "bK" && src === "e8" && dst === "c8") { grid["d8"] = grid["a8"]; delete grid["a8"]; }
+
+        grid[dst] = promo ? piece[0] + promo : piece;
+        lastMove = [src, dst];
+      }
+      return { grid, lastMove };
+    }
+
+    function sqToRC(sq) {
+      let c = FILES.indexOf(sq[0]);
+      let r = RANKS.indexOf(sq[1]);
+      if (state.flipped) { c = 7 - c; r = 7 - r; }
+      return [r, c];
+    }
+
+    function arrowSVG(src, dst, color, sqSize) {
+      const [r1, c1] = sqToRC(src);
+      const [r2, c2] = sqToRC(dst);
+      const cx1 = c1 * sqSize + sqSize / 2, cy1 = r1 * sqSize + sqSize / 2;
+      const cx2 = c2 * sqSize + sqSize / 2, cy2 = r2 * sqSize + sqSize / 2;
+      const dx = cx2 - cx1, dy = cy2 - cy1;
+      const dist = Math.hypot(dx, dy);
+      if (dist < 1e-4) return "";
+      const ux = dx / dist, uy = dy / dist;
+      const sx = cx1 + ux * sqSize * 0.22, sy = cy1 + uy * sqSize * 0.22;
+      const ex = cx2 - ux * sqSize * 0.08, ey = cy2 - uy * sqSize * 0.08;
+      const bx = ex - ux * sqSize * 0.34, by = ey - uy * sqSize * 0.34;
+      const px = -uy, py = ux;
+      const sh = sqSize * 0.085, hh = sqSize * 0.22;
+      const pts = [
+        [sx + px * sh, sy + py * sh],
+        [bx + px * sh, by + py * sh],
+        [bx + px * hh, by + py * hh],
+        [ex, ey],
+        [bx - px * hh, by - py * hh],
+        [bx - px * sh, by - py * sh],
+        [sx - px * sh, sy - py * sh]
+      ].map(p => `${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      return `<polygon points="${pts}" fill="${ARROW_HEX[color] || color}" fill-opacity="0.78"/>`;
+    }
+
+    function renderBoard() {
+      const line = currentLine();
+      const branch = currentBranch();
+      const { grid, lastMove } = computePosition(branch.moves, state.step);
+      const lastSet = new Set(lastMove || []);
+      const sq = 52;
+      const size = sq * 8;
+      const scale = sq / 45;
+
+      let out = `<svg viewBox="0 0 ${size} ${size}" class="board-svg" role="img" aria-label="${line.title}">`;
+
+      for (let r = 0; r < 8; r++) {
+        for (let c = 0; c < 8; c++) {
+          const boardR = state.flipped ? 7 - r : r;
+          const boardC = state.flipped ? 7 - c : c;
+          const sqName = FILES[boardC] + RANKS[boardR];
+          const isLight = (boardR + boardC) % 2 === 0;
+          let fill = isLight ? "#f0d9b5" : "#b58863";
+          if (lastSet.has(sqName)) fill = isLight ? "#cdd26a" : "#aaa23a";
+          const x = c * sq, y = r * sq;
+          out += `<rect x="${x}" y="${y}" width="${sq}" height="${sq}" fill="${fill}"/>`;
+          const lblColor = isLight ? "#7c5b3e" : "#f3e3c6";
+          if (c === 0) {
+            out += `<text x="${x + 3}" y="${y + 13}" font-size="12" font-weight="700" fill="${lblColor}">${RANKS[boardR]}</text>`;
+          }
+          if (r === 7) {
+            out += `<text x="${x + sq - 10}" y="${y + sq - 4}" font-size="12" font-weight="700" fill="${lblColor}">${FILES[boardC]}</text>`;
+          }
+        }
+      }
+
+      for (const [sqName, piece] of Object.entries(grid)) {
+        const [r, c] = sqToRC(sqName);
+        out += `<g transform="translate(${c * sq},${r * sq}) scale(${scale.toFixed(4)})">${PIECE_SVG[piece]}</g>`;
+      }
+
+      const curMoveObj = state.step > 0 ? branch.moves[state.step - 1] : null;
+      if (state.showArrows && curMoveObj && curMoveObj.arrows) {
+        for (const [src, dst, color] of curMoveObj.arrows) {
+          out += arrowSVG(src, dst, color, sq);
+        }
+      }
+
+      out += `</svg>`;
+      document.getElementById("board-container").innerHTML = out;
+    }
+
+    function renderAll() {
+      ["attack150", "austrian", "compare"].forEach(sec => {
+        document.getElementById("tab-" + sec).classList.toggle("active", state.section === sec);
+      });
+
+      const isCompare = state.section === "compare";
+      document.getElementById("explorer-view").classList.toggle("hidden", isCompare);
+      document.getElementById("compare-view").classList.toggle("hidden", !isCompare);
+      if (isCompare) return;
+
+      const list = LINES[state.section];
+      document.getElementById("line-selector").innerHTML = list.map((item, idx) =>
+        `<button onclick="selectLine(${idx})" class="line-pill ${idx === state.lineIdx ? 'active' : ''}">${item.label}</button>`
+      ).join("");
+
+      const line = currentLine();
+      const branch = currentBranch();
+
+      const branchBar = document.getElementById("branch-bar");
+      if (line.branches.length > 1) {
+        branchBar.classList.remove("hidden");
+        document.getElementById("branch-selector").innerHTML = line.branches.map((br, bIdx) =>
+          `<button onclick="selectBranch(${bIdx})" class="branch-btn ${bIdx === state.branchIdx ? 'active' : ''}">${br.label}</button>`
+        ).join("");
+      } else {
+        branchBar.classList.add("hidden");
+      }
+
+      document.getElementById("badge-freq").textContent = line.freq;
+      document.getElementById("badge-eco").textContent = line.eco;
+      document.getElementById("board-title").textContent = line.title;
+      document.getElementById("branch-tag").textContent = line.branches.length > 1 ? branch.label : "";
+      document.getElementById("btn-arrows").textContent = state.showArrows ? "Arrows: On" : "Arrows: Off";
+      document.getElementById("step-indicator").textContent = `Ply ${state.step} / ${branch.moves.length}`;
+
+      document.getElementById("move-pills").innerHTML = branch.moves.map((m, idx) => {
+        const ply = idx + 1;
+        return `<button onclick="goStep(${ply})" class="move-pill mono ${ply === state.step ? 'active' : ''}">${m.san}</button>`;
+      }).join("");
+
+      const moveNote = state.step === 0
+        ? "Starting position. Step forward with > or click any move below to walk through the line."
+        : `${branch.moves[state.step - 1].san} — ${branch.moves[state.step - 1].note}`;
+      document.getElementById("move-note").textContent = moveNote;
+      document.getElementById("black-idea").textContent = line.blackIdea;
+
+      document.getElementById("white-plans").innerHTML = line.whitePlans.map(p => {
+        const hasBranch = typeof p.branchIdx === "number";
+        const isLoaded = hasBranch && p.branchIdx === state.branchIdx;
+        const actionBtn = hasBranch
+          ? `<button onclick="loadBranchFromPlan(${p.branchIdx})" class="plan-btn ${isLoaded ? 'loaded' : ''}">${isLoaded ? 'Loaded on board' : 'Step through on board →'}</button>`
+          : "";
+        return `<li class="plan-item ${isLoaded ? 'loaded' : ''}"><div>${p.text}</div>${actionBtn}</li>`;
+      }).join("");
+
+      document.getElementById("key-tip").textContent = line.keyTip;
+      renderBoard();
+    }
+
+    function setSection(sec) {
+      state.section = sec;
+      if (sec !== "compare") {
+        state.lineIdx = 0;
+        state.branchIdx = 0;
+        const br = currentBranch();
+        state.step = br.defaultStep ?? br.moves.length;
+      }
+      renderAll();
+    }
+
+    function selectLine(idx) {
+      state.lineIdx = idx;
+      state.branchIdx = 0;
+      const br = currentBranch();
+      state.step = br.defaultStep ?? br.moves.length;
+      renderAll();
+    }
+
+    function selectBranch(bIdx) {
+      state.branchIdx = bIdx;
+      const br = currentBranch();
+      state.step = br.defaultStep ?? br.moves.length;
+      renderAll();
+    }
+
+    function loadBranchFromPlan(bIdx) {
+      state.branchIdx = bIdx;
+      const br = currentBranch();
+      state.step = Math.min((br.defaultStep ?? 0) + 1, br.moves.length);
+      renderAll();
+    }
+
+    function goStep(n) {
+      const max = currentBranch().moves.length;
+      state.step = Math.max(0, Math.min(max, n));
+      renderAll();
+    }
+
+    function stepBy(delta) {
+      goStep(state.step + delta);
+    }
+
+    function toggleArrows() {
+      state.showArrows = !state.showArrows;
+      renderAll();
+    }
+
+    function toggleFlip() {
+      state.flipped = !state.flipped;
+      renderBoard();
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (state.section === "compare") return;
+      if (e.key === "ArrowRight") stepBy(1);
+      if (e.key === "ArrowLeft") stepBy(-1);
+    });
+
+    applyTheme(localStorage.getItem(THEME_KEY) || "auto");
+    renderAll();
+  </script>
+</body>
+</html>
